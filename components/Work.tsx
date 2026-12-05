@@ -151,7 +151,7 @@ export function Work({ items }: { items: Project[] }) {
           <span className="hint">Drag to explore</span>
           <button type="button" className="arrow" aria-label="Previous project" onClick={() => step(-1)}>←</button>
           <button type="button" className="arrow" aria-label="Next project" onClick={() => step(1)}>→</button>
-          {auto && <button type="button" className="pause" onClick={end}>Pause autoplay</button>}
+          <button type="button" className="pause" onClick={() => { if (auto) end(); else { paused.current = false; setAuto(true); } }}>{auto ? 'Pause autoplay' : 'Play autoplay'}</button>
         </div>
       </div>
       <div

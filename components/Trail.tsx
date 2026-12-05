@@ -20,7 +20,7 @@ export function Trail({ items }: { items: TrailItem[] }) {
     const el = box.current;
     if (!el) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let auto = !reduce;
+    const auto = !reduce;
     let visible = true;
     let hover = false;
     let pos = 0;
@@ -51,11 +51,9 @@ export function Trail({ items }: { items: TrailItem[] }) {
       raf = requestAnimationFrame(tick);
     };
 
-    const hold = () => { auto = false; window.clearTimeout(timer); };
-    const release = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => { pos = el.scrollLeft; auto = !reduce; }, 1200);
-    };
+    // any touch, drag or scroll on the strip pauses it and the button switches to Play
+    const hold = () => { stopped.current = true; setOff(true); };
+    const release = () => { pos = el.scrollLeft; };
 
     const onDown = (e: PointerEvent) => {
       hold();
