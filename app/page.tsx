@@ -35,7 +35,6 @@ export default function Home() {
               I design{' '}
               <span className="thumb ta" aria-hidden="true"><Image src="/img/palette.webp" alt="" width={1100} height={1365} sizes="120px" /></span>{' '}
               <em>brands</em>, then build the{' '}
-              <span className="thumb tb" aria-hidden="true"><Image src="/work/travel-legends.webp" alt="" width={1400} height={538} sizes="120px" /></span>{' '}
               websites they deserve.
             </h1>
             <div className="hero-row">
