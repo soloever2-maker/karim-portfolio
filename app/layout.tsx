@@ -4,6 +4,7 @@ import '@fontsource-variable/dm-sans';
 import './globals.css';
 import { siteUrl } from '@/lib/site';
 import { contact } from '@/data/projects';
+import { WelcomePopup } from '@/components/WelcomePopup';
 
 const description =
   'Karim Rashad is an independent brand identity designer and Next.js web developer in Cairo, Egypt. Identity first, then a website built to match.';
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         {children}
+        <WelcomePopup whatsapp={contact.whatsapp} email={contact.email} />
       </body>
     </html>
   );
