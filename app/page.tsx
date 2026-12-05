@@ -4,8 +4,16 @@ import { FaInstagram, FaFacebookF, FaLinkedinIn } from 'react-icons/fa6';
 import { LuArrowUpRight, LuMail } from 'react-icons/lu';
 import { Work } from '@/components/Work';
 import { Browser } from '@/components/Browser';
+import { Trail, type TrailItem } from '@/components/Trail';
 import { published, concepts, contact } from '@/data/projects';
 import { faqs } from '@/lib/site';
+
+const trail: TrailItem[] = [
+  { src: '/img/palette.webp', color: '#F4B63F', sticker: true },
+  ...published.map((p) => ({ src: p.image as string, color: p.color })),
+  { src: '/img/lets-talk.webp', color: '#7FC8A9', sticker: true },
+  ...concepts.map((c) => ({ src: c.image as string, color: c.color })),
+];
 
 export default function Home() {
   return (
@@ -21,16 +29,29 @@ export default function Home() {
         </nav>
 
         <header className="hero">
-          <div>
-            <h1>I build <em>brands</em> with character and websites with purpose.</h1>
-            <p>I&apos;m Karim, an independent designer and developer based in Cairo, Egypt. I bring brand identities and digital experiences together, from the first idea to the final website.</p>
-            <a className="btn" href="#contact">Have something good in mind? Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
+          <i className="blob b1" aria-hidden="true" />
+          <i className="blob b2" aria-hidden="true" />
+          <div className="hero-text">
+            <p className="eyebrow">Hi, I&apos;m Karim, a designer living in <s>Paris</s> Cairo.</p>
+            <h1>
+              I design{' '}
+              <span className="thumb ta" aria-hidden="true"><Image src="/img/palette.webp" alt="" width={1100} height={1365} sizes="120px" /></span>{' '}
+              <em>brands</em>, then build the{' '}
+              <span className="thumb tb" aria-hidden="true"><Image src="/work/travel-legends.webp" alt="" width={1400} height={538} sizes="120px" /></span>{' '}
+              websites they deserve.
+            </h1>
+            <div className="hero-row">
+              <p>Independent brand identity designer and web developer in Cairo, Egypt. Identity first, then a website built to match, from the first idea to launch.</p>
+              <a className="btn" href="#contact">Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
+            </div>
           </div>
           <div className="hero-img">
-            <Image src="/img/hero-juggle.webp" alt="Cartoon of Karim juggling several website projects at once" width={1100} height={1365} priority sizes="(max-width: 820px) 90vw, 440px" />
+            <Image src="/img/hero-juggle.webp" alt="Cartoon of Karim juggling several website projects at once" width={1100} height={1365} priority sizes="(max-width: 820px) 70vw, 380px" />
           </div>
         </header>
       </div>
+
+      <Trail items={trail} />
 
       <Work items={published} />
 

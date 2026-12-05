@@ -53,7 +53,7 @@ export function Work({ items }: { items: Project[] }) {
 
   const stop = () => { paused.current = true; };
   const go = () => { paused.current = false; };
-  const tint = `color-mix(in srgb, ${items[active]?.color ?? BG} 16%, ${BG})`;
+  const tint = `color-mix(in srgb, ${items[active]?.color ?? BG} 30%, ${BG})`;
 
   return (
     <section id="work" className="work" style={{ background: tint }} aria-label="Selected work">
