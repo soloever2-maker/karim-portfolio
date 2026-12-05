@@ -97,7 +97,7 @@ export default function Home() {
 
       <section id="about" className="wrap about">
         <div className="about-img">
-          <Image src="/img/about-photo.webp" alt="Portrait of Karim Rashad" width={1100} height={825} sizes="(max-width: 820px) 90vw, 420px" />
+          <Image src="/img/hero-juggle.webp" alt="Cartoon portrait of Karim Rashad juggling a palette, a website and a logo" width={1100} height={1365} sizes="(max-width: 820px) 90vw, 420px" />
         </div>
         <div>
           <h2>A website should feel like the brand behind it.</h2>
