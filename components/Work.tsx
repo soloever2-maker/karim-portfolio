@@ -1,22 +1,40 @@
 'use client';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Browser } from './Browser';
 import type { Project } from '@/data/projects';
 
 const BG = '#FBF6EC';
 
+const FILTERS = [
+  { id: 'all', label: 'All', test: () => true },
+  { id: 'identity', label: 'Identity', test: (p: Project) => p.categories.some((c) => c.startsWith('Identity') || c === 'Own brand') },
+  { id: 'websites', label: 'Websites', test: (p: Project) => p.categories.some((c) => c.toLowerCase().includes('website')) },
+];
+
 export function Work({ items }: { items: Project[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
+  const moved = useRef(false);
   const [active, setActive] = useState(0);
+  const [filter, setFilter] = useState('all');
 
-  const goTo = useCallback((i: number) => {
+  const list = useMemo(() => {
+    const f = FILTERS.find((x) => x.id === filter) ?? FILTERS[0];
+    return items.filter(f.test);
+  }, [items, filter]);
+
+  const goTo = useCallback((i: number, smooth = true) => {
     const el = scroller.current;
     const card = el?.children[i] as HTMLElement | undefined;
     if (!el || !card) return;
-    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2, behavior: 'smooth' });
+    el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
   }, []);
+
+  useEffect(() => {
+    setActive(0);
+    goTo(0, false);
+  }, [filter, goTo]);
 
   useEffect(() => {
     const el = scroller.current;
@@ -37,29 +55,94 @@ export function Work({ items }: { items: Project[] }) {
   }, []);
 
   useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    let down = false;
+    let startX = 0;
+    let startLeft = 0;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true;
+      moved.current = false;
+      startX = e.clientX;
+      startLeft = el.scrollLeft;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) {
+        moved.current = true;
+        el.classList.add('dragging');
+      }
+      if (moved.current) el.scrollLeft = startLeft - dx;
+    };
+    const onUp = () => {
+      if (!down) return;
+      down = false;
+      el.classList.remove('dragging');
+      if (moved.current) {
+        const mid = el.scrollLeft + el.clientWidth / 2;
+        let best = 0;
+        let dist = Infinity;
+        Array.from(el.children).forEach((c, i) => {
+          const h = c as HTMLElement;
+          const d = Math.abs(h.offsetLeft + h.clientWidth / 2 - mid);
+          if (d < dist) { dist = d; best = i; }
+        });
+        goTo(best);
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (moved.current) { e.preventDefault(); e.stopPropagation(); moved.current = false; }
+    };
+    el.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    el.addEventListener('click', onClick, true);
+    return () => {
+      el.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      el.removeEventListener('click', onClick, true);
+    };
+  }, [goTo]);
+
+  useEffect(() => {
     const desktop = window.matchMedia('(min-width: 900px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!desktop.matches || reduce.matches) return;
+    if (!desktop.matches || reduce.matches || list.length < 2) return;
     const id = window.setInterval(() => {
       if (paused.current) return;
       setActive((a) => {
-        const next = (a + 1) % items.length;
+        const next = (a + 1) % list.length;
         goTo(next);
         return a;
       });
     }, 4500);
     return () => window.clearInterval(id);
-  }, [goTo, items.length]);
+  }, [goTo, list.length]);
 
   const stop = () => { paused.current = true; };
   const go = () => { paused.current = false; };
-  const tint = `color-mix(in srgb, ${items[active]?.color ?? BG} 30%, ${BG})`;
+  const tint = `color-mix(in srgb, ${list[active]?.color ?? BG} 30%, ${BG})`;
+  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section id="work" className="work" style={{ background: tint }} aria-label="Selected work">
       <div className="wrap work-head">
         <h2>Brands I have built and launched.</h2>
         <p>Each card takes its colors from the brand behind it. Click one to see the full story.</p>
+      </div>
+      <div className="wrap work-bar">
+        <div className="filters" role="group" aria-label="Filter projects">
+          {FILTERS.map((f) => (
+            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>
+          ))}
+        </div>
+        <div className="work-meta">
+          <span className="hint">Drag to explore</span>
+          <span className="counter" aria-live="polite">{pad(Math.min(active + 1, list.length))} / {pad(list.length)}</span>
+        </div>
       </div>
       <div
         className="scroller"
@@ -68,12 +151,13 @@ export function Work({ items }: { items: Project[] }) {
         onTouchStart={stop} onPointerDown={stop}
         role="list"
       >
-        {items.map((p, i) => (
+        {list.map((p, i) => (
           <Link
             key={p.slug}
             href={`/work/${p.slug}`}
             className="card"
             role="listitem"
+            draggable={false}
             style={{ background: p.color, color: p.text }}
             aria-label={`${p.name}, case study`}
           >
@@ -85,7 +169,7 @@ export function Work({ items }: { items: Project[] }) {
         ))}
       </div>
       <div className="dots" role="group" aria-label="Choose project">
-        {items.map((p, i) => (
+        {list.map((p, i) => (
           <button key={p.slug} aria-label={`Show ${p.name}`} aria-current={i === active} onClick={() => goTo(i)} />
         ))}
       </div>

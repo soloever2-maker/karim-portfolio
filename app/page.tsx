@@ -4,6 +4,7 @@ import { FaWhatsapp, FaInstagram, FaFacebookF, FaLinkedinIn } from 'react-icons/
 import { LuArrowUpRight, LuMail } from 'react-icons/lu';
 import { Work } from '@/components/Work';
 import { Browser } from '@/components/Browser';
+import { Consult } from '@/components/Consult';
 import { Trail, type TrailItem } from '@/components/Trail';
 import { published, concepts, contact } from '@/data/projects';
 import { faqs } from '@/lib/site';
@@ -20,7 +21,7 @@ export default function Home() {
     <main>
       <div className="wrap">
         <nav className="nav" aria-label="Main">
-          <Link href="/" className="logo"><span className="logo-dots" aria-hidden="true"><i /><i /><i /></span>Karim Rashad</Link>
+          <Link href="/" className="logo"><span className="logo-dots" aria-hidden="true"><i /><i /><i /></span><span className="logo-text"><b>Solo</b><small>Karim Rashad</small></span></Link>
           <div className="nav-links">
             <a href="#work">Work</a>
             <a href="#about">About</a>
@@ -39,7 +40,7 @@ export default function Home() {
             </h1>
             <div className="hero-row">
               <p>Independent brand identity designer and web developer in Cairo, Egypt. Identity first, then a website built to match, from the first idea to launch.</p>
-              <a className="btn" href="#contact">Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
+              <div className="hero-cta"><a className="btn" href="#consult">Free consultation <LuArrowUpRight aria-hidden="true" /></a><a className="btn ghost" href="#work">See my work</a></div>
             </div>
           </div>
           <div className="hero-photo">
@@ -51,6 +52,20 @@ export default function Home() {
       <Trail items={trail} />
 
       <Work items={published} />
+
+      <section id="services" className="wrap services" aria-labelledby="services-title">
+        <h2 id="services-title">What I can do for you.</h2>
+        <div className="service-grid">
+          <article><span className="n">01</span><h3>Brand identity</h3><p>Logo, colors, typography and tone of voice, built around the real business.</p></article>
+          <article><span className="n">02</span><h3>Website design</h3><p>A website that looks and feels like the brand, on desktop and on mobile.</p></article>
+          <article><span className="n">03</span><h3>Web development</h3><p>Fast, search-friendly sites built with Next.js, with an easy way to edit your content.</p></article>
+        </div>
+        <ol className="steps" aria-label="How I work">
+          <li><b>1. Identity</b><span>We define who the brand is and how it looks.</span></li>
+          <li><b>2. Website</b><span>I design and build the site to match it.</span></li>
+          <li><b>3. Launch</b><span>We go live, and I stay close for what comes next.</span></li>
+        </ol>
+      </section>
 
       <section className="concepts" aria-label="Concepts">
         <div className="wrap">
@@ -100,6 +115,14 @@ export default function Home() {
         />
       </section>
 
+      <section id="consult" className="wrap consult-wrap" aria-labelledby="consult-title">
+        <div>
+          <h2 id="consult-title">Ready to build what&apos;s next?</h2>
+          <p>Book a free consultation. Tell me what you have in mind and we will talk about the best way to start.</p>
+        </div>
+        <Consult whatsapp={contact.whatsapp} />
+      </section>
+
       <section id="contact" className="contact">
         <div className="wrap contact-grid">
           <div>
@@ -117,6 +140,7 @@ export default function Home() {
             <Image src="/img/lets-talk.webp" alt="Karim inviting you to talk" width={1100} height={1365} sizes="(max-width: 820px) 90vw, 440px" />
           </div>
         </div>
+        <p className="slogan" aria-hidden="true">Identity first. Then the website.</p>
         <p className="foot">© {new Date().getFullYear()} Karim Rashad · Cairo, Egypt</p>
       </section>
     </main>
