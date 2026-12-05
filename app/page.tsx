@@ -35,7 +35,6 @@ export default function Home() {
             <a href="#work">Work</a>
             <a href="#approach">Approach</a>
             <a href="#about">About</a>
-            <a className="btn sm" href="#contact">Free consultation</a>
           </div>
         </nav>
 
