@@ -20,7 +20,7 @@ const FILTERS = [
 export function Work({ items }: { items: Project[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
-  const [auto, setAuto] = useState(true);
+  const resumeAt = useRef(0);
   const moved = useRef(false);
   const [active, setActive] = useState(0);
   const [filter, setFilter] = useState('all');
@@ -114,11 +114,10 @@ export function Work({ items }: { items: Project[] }) {
   }, [goTo]);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 900px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!auto || !desktop.matches || reduce.matches || list.length < 2) return;
+    if (reduce.matches || list.length < 2) return;
     const id = window.setInterval(() => {
-      if (paused.current) return;
+      if (paused.current || Date.now() < resumeAt.current) return;
       setActive((a) => {
         const next = (a + 1) % list.length;
         goTo(next);
@@ -126,12 +125,13 @@ export function Work({ items }: { items: Project[] }) {
       });
     }, 4500);
     return () => window.clearInterval(id);
-  }, [goTo, list.length, auto]);
+  }, [goTo, list.length]);
 
   // Autoplay ends for good at the first real interaction.
   const stop = () => { paused.current = true; };
-  const go = () => { paused.current = false; };
-  const end = () => { paused.current = true; setAuto(false); };
+  const go = () => { paused.current = false; resumeAt.current = Date.now() + 5000; };
+  // any touch, drag or click pauses autoplay; it starts again after 5 quiet seconds
+  const end = () => { resumeAt.current = Date.now() + 5000; };
   const step = (d: number) => { end(); const n = (active + d + list.length) % list.length; setActive(n); goTo(n); };
   const tint = `color-mix(in srgb, ${list[active]?.color ?? BG} 30%, ${BG})`;
 
@@ -151,7 +151,6 @@ export function Work({ items }: { items: Project[] }) {
           <span className="hint">Drag to explore</span>
           <button type="button" className="arrow" aria-label="Previous project" onClick={() => step(-1)}>←</button>
           <button type="button" className="arrow" aria-label="Next project" onClick={() => step(1)}>→</button>
-          <button type="button" className="pause" onClick={() => { if (auto) end(); else { paused.current = false; setAuto(true); } }}>{auto ? 'Pause autoplay' : 'Play autoplay'}</button>
         </div>
       </div>
       <div
