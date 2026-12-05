@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaWhatsapp, FaInstagram, FaFacebookF, FaLinkedinIn } from 'react-icons/fa6';
 import { LuArrowUpRight, LuMail } from 'react-icons/lu';
+import { TopOnLoad } from '@/components/TopOnLoad';
 import { Work } from '@/components/Work';
 import { Browser } from '@/components/Browser';
 import { Consult } from '@/components/Consult';
@@ -19,6 +20,7 @@ const trail: TrailItem[] = [
 export default function Home() {
   return (
     <main>
+      <TopOnLoad />
       <div className="wrap">
         <nav className="nav" aria-label="Main">
           <Link href="/" className="logo" aria-label="Solo by Karim Rashad, home"><Image src="/img/logo.webp" alt="Solo, Karim Rashad" width={690} height={200} priority sizes="200px" /></Link>
