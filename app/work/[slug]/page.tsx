@@ -40,7 +40,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
         description: p.detail,
         url: `${siteUrl}/work/${p.slug}`,
         image: `${siteUrl}${p.image}`,
-        sameAs: p.story ? [p.url, p.story.app.appStore, p.story.app.playStore] : p.url,
+        sameAs: p.story?.app ? [p.url, p.story.app.appStore, p.story.app.playStore] : p.url,
         creator: { '@id': `${siteUrl}/#karim` },
       },
       {
@@ -76,55 +76,57 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
           <a className="btn" href={p.url} target="_blank" rel="noopener noreferrer">Visit website <LuArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
-      {p.story && (
-        <>
-          <section className="story wrap" aria-labelledby="story-identity">
-            <h2 id="story-identity">The identity</h2>
-            <div className="story-identity">
-              <div className="story-logo" style={{ background: '#F4EFE5' }}>
-                <Image src={p.story.logo} alt={`${p.name} logo`} width={548} height={700} sizes="260px" />
-              </div>
-              <div>
-                <ul className="swatches" aria-label="Brand palette">
-                  {p.story.palette.map((c) => (
-                    <li key={c.hex}>
-                      <span style={{ background: c.hex }} aria-hidden="true" />
-                      <b>{c.name}</b>
-                      <small>{c.hex}</small>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="fonts" aria-label="Typography">
-                  {p.story.fonts.map((f) => (
-                    <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
-                  ))}
-                </ul>
-              </div>
+      {p.story?.identity && (
+        <section className="story wrap" aria-labelledby="story-identity">
+          <h2 id="story-identity">The identity</h2>
+          <div className="story-identity">
+            <div className="story-logo" style={{ background: '#F4EFE5' }}>
+              <Image src={p.story.identity.logo} alt={`${p.name} logo`} width={p.story.identity.logoWidth} height={p.story.identity.logoHeight} sizes="260px" />
             </div>
-          </section>
-          <section className="story wrap" aria-labelledby="story-site">
-            <h2 id="story-site">The website</h2>
-            <div className="story-split">
-              <ul className="points">{p.story.site.points.map((t) => <li key={t}>{t}</li>)}</ul>
-              <div className="phone"><Image src={p.story.site.mobile} alt={`${p.name} website on a phone`} width={560} height={1211} sizes="260px" /></div>
-            </div>
-          </section>
-          <section className="story wrap" aria-labelledby="story-app">
-            <h2 id="story-app">The apps</h2>
-            <ul className="points">{p.story.app.points.map((t) => <li key={t}>{t}</li>)}</ul>
-            {p.story.app.screens.length > 0 && (
-              <div className="screens">
-                {p.story.app.screens.map((src, n) => (
-                  <div className="phone" key={src}><Image src={src} alt={`${p.name} app screen ${n + 1}`} width={560} height={1211} sizes="220px" /></div>
+            <div>
+              <ul className="swatches" aria-label="Brand palette">
+                {p.story.identity.palette.map((c) => (
+                  <li key={c.hex}>
+                    <span style={{ background: c.hex }} aria-hidden="true" />
+                    <b>{c.name}</b>
+                    <small>{c.hex}</small>
+                  </li>
                 ))}
-              </div>
-            )}
-            <div className="store-row">
-              <a className="btn" href={p.story.app.appStore} target="_blank" rel="noopener noreferrer"><FaApple aria-hidden="true" /> App Store</a>
-              <a className="btn ghost" href={p.story.app.playStore} target="_blank" rel="noopener noreferrer"><FaGooglePlay aria-hidden="true" /> Google Play</a>
+              </ul>
+              <ul className="fonts" aria-label="Typography">
+                {p.story.identity.fonts.map((f) => (
+                  <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
+                ))}
+              </ul>
             </div>
-          </section>
-        </>
+          </div>
+        </section>
+      )}
+      {p.story?.site && (
+        <section className="story wrap" aria-labelledby="story-site">
+          <h2 id="story-site">The website</h2>
+          <div className="story-split">
+            <ul className="points">{p.story.site.points.map((t) => <li key={t}>{t}</li>)}</ul>
+            <div className="phone"><Image src={p.story.site.mobile} alt={`${p.name} website on a phone`} width={560} height={1211} sizes="260px" /></div>
+          </div>
+        </section>
+      )}
+      {p.story?.app && (
+        <section className="story wrap" aria-labelledby="story-app">
+          <h2 id="story-app">The apps</h2>
+          <ul className="points">{p.story.app.points.map((t) => <li key={t}>{t}</li>)}</ul>
+          {p.story.app.screens.length > 0 && (
+            <div className="screens" aria-label="App screens">
+              {p.story.app.screens.map((src, n) => (
+                <div className="phone" key={src}><Image src={src} alt={`${p.name} app screen ${n + 1}`} width={480} height={1040} sizes="220px" /></div>
+              ))}
+            </div>
+          )}
+          <div className="store-row">
+            <a className="btn" href={p.story.app.appStore} target="_blank" rel="noopener noreferrer"><FaApple aria-hidden="true" /> App Store</a>
+            <a className="btn ghost" href={p.story.app.playStore} target="_blank" rel="noopener noreferrer"><FaGooglePlay aria-hidden="true" /> Google Play</a>
+          </div>
+        </section>
       )}
       <div className="wrap next">
         <p style={{ color: 'var(--muted)' }}>Next project</p>

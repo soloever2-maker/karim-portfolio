@@ -66,7 +66,7 @@ img { max-width: 100%; height: auto; display: block; }
 .trail.grabbing { cursor: grabbing; }
 .trail-track { display: flex; width: max-content; }
 .trail-item img { pointer-events: none; }
-.trail-item { position: relative; flex: 0 0 auto; width: 300px; height: 190px; margin-right: 26px; border: 7px solid; border-radius: 22px; overflow: hidden; transition: transform .3s ease; }
+.trail-item { position: relative; flex: 0 0 auto; width: 390px; height: 150px; margin-right: 26px; border: 7px solid; border-radius: 22px; overflow: hidden; transition: transform .3s ease; }
 .trail-item.sticker { width: 170px; height: 190px; }
 
 /* work */
@@ -87,7 +87,7 @@ img { max-width: 100%; height: auto; display: block; }
 .browser { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
 .browser-bar { display: flex; gap: 6px; padding: 9px 12px; background: #ece7dd; }
 .browser-bar span { width: 9px; height: 9px; border-radius: 50%; background: #c9c2b5; }
-.browser-shot { aspect-ratio: 16/10; position: relative; overflow: hidden; }
+.browser-shot { aspect-ratio: 1400 / 538; position: relative; overflow: hidden; }
 .dots { display: flex; gap: 8px; justify-content: center; margin-top: 4px; }
 .dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: rgba(35,31,32,.25); cursor: pointer; }
 .dots button[aria-current='true'] { background: var(--ink); width: 26px; border-radius: 6px; }
@@ -160,7 +160,7 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-row { flex-direction: column; align-items: flex-start; gap: 20px; }
   .hero-photo { justify-self: center; max-width: 320px; }
   .trail { padding: 24px 0; }
-  .trail-item { width: 220px; height: 140px; margin-right: 18px; }
+  .trail-item { width: 270px; height: 104px; margin-right: 18px; }
   .trail-item.sticker { width: 120px; height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -264,3 +264,6 @@ img { max-width: 100%; height: auto; display: block; }
 .solo-line .stop { stroke: var(--ink); stroke-width: 2; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
 .solo-line .stop.on { transform: scale(1); }
 @media print { .solo-line { display: none; } }
+
+.trail-track { align-items: center; }
+.concept .badge + b { margin-top: 2px; }

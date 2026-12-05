@@ -15,7 +15,7 @@ const trail: TrailItem[] = [
   { src: '/img/palette.webp', color: '#F4B63F', sticker: true },
   ...published.map((p) => ({ src: p.image as string, color: p.color })),
   { src: '/img/lets-talk.webp', color: '#7FC8A9', sticker: true },
-  ...concepts.map((c) => ({ src: c.image as string, color: c.color })),
+  ...concepts.filter((c) => c.image).map((c) => ({ src: c.image as string, color: c.color })),
 ];
 
 export default function Home() {
@@ -73,17 +73,24 @@ export default function Home() {
 
       <section className="concepts" aria-label="Concepts">
         <div className="wrap">
-          <h2>Ideas in progress.</h2>
-          <p>Concepts I designed on my own. They are not client work.</p>
+          <h2>Projects in progress.</h2>
+          <p>Real projects I am building now with their owners. Each one has a client and is on its way to launch.</p>
           <div className="concept-row">
-            {concepts.map((c) => (
-              <a key={c.name} className="concept" href={c.url} target="_blank" rel="noopener noreferrer" style={{ background: c.color, color: c.text }}>
-                <Browser src={c.image} alt={`${c.name} concept website`} focus={c.focus} sizes="(max-width: 820px) 90vw, 520px" />
-                <span className="badge">Concept</span>
-                <b>{c.name}</b>
-                <span>{c.line}</span>
-              </a>
-            ))}
+            {concepts.map((c) => {
+              const body = (
+                <>
+                  {c.image && <Browser src={c.image} alt={`${c.name} website in progress`} focus={c.focus} sizes="(max-width: 820px) 90vw, 520px" />}
+                  <span className="badge">{c.status}</span>
+                  <b>{c.name}</b>
+                  <span>{c.line}</span>
+                </>
+              );
+              return c.url ? (
+                <a key={c.name} className="concept" href={c.url} target="_blank" rel="noopener noreferrer" style={{ background: c.color, color: c.text }}>{body}</a>
+              ) : (
+                <div key={c.name} className="concept" style={{ background: c.color, color: c.text }}>{body}</div>
+              );
+            })}
           </div>
         </div>
       </section>

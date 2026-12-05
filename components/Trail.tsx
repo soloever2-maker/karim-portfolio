@@ -109,7 +109,7 @@ export function Trail({ items }: { items: TrailItem[] }) {
             className={it.sticker ? 'trail-item sticker' : 'trail-item'}
             style={{ borderColor: it.color, background: it.color, transform: `rotate(${TILTS[i % TILTS.length]}deg)` }}
           >
-            <Image src={it.src} alt="" fill sizes="300px" draggable={false} style={{ objectFit: 'cover', objectPosition: it.sticker ? 'center 30%' : 'center' }} />
+            <Image src={it.src} alt="" fill sizes="390px" draggable={false} style={{ objectFit: 'cover', objectPosition: it.sticker ? 'center 30%' : 'center' }} />
           </div>
         ))}
       </div>

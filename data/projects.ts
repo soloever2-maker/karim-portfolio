@@ -1,9 +1,7 @@
 export type Story = {
-  palette: { name: string; hex: string }[];
-  fonts: { name: string; role: string }[];
-  logo: string;
-  site: { points: string[]; mobile: string };
-  app: { appStore: string; playStore: string; points: string[]; screens: string[] };
+  identity?: { logo: string; logoWidth: number; logoHeight: number; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
+  site?: { points: string[]; mobile: string };
+  app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
 
 export type Project = {
@@ -36,20 +34,24 @@ export const projects: Project[] = [
     image: '/work/align-with-enjy.webp',
     focus: '50% 0%',
     story: {
-      palette: [
-        { name: 'Deep Sage', hex: '#35483E' },
-        { name: 'Soft Sage', hex: '#A8B59A' },
-        { name: 'Ivory', hex: '#F4EFE5' },
-        { name: 'Dusty Terracotta', hex: '#C58F79' },
-        { name: 'Charcoal', hex: '#35332F' },
-      ],
-      fonts: [
-        { name: 'Playfair Display', role: 'Headlines' },
-        { name: 'Jost', role: 'Body' },
-        { name: 'IBM Plex Sans Arabic', role: 'Arabic body' },
-        { name: 'El Messiri', role: 'Arabic headlines' },
-      ],
-      logo: '/work/align-enjy-logo.webp',
+      identity: {
+        logo: '/work/align-enjy-logo.webp',
+        logoWidth: 548,
+        logoHeight: 700,
+        palette: [
+          { name: 'Deep Sage', hex: '#35483E' },
+          { name: 'Soft Sage', hex: '#A8B59A' },
+          { name: 'Ivory', hex: '#F4EFE5' },
+          { name: 'Dusty Terracotta', hex: '#C58F79' },
+          { name: 'Charcoal', hex: '#35332F' },
+        ],
+        fonts: [
+          { name: 'Playfair Display', role: 'Headlines' },
+          { name: 'Jost', role: 'Body' },
+          { name: 'IBM Plex Sans Arabic', role: 'Arabic body' },
+          { name: 'El Messiri', role: 'Arabic headlines' },
+        ],
+      },
       site: {
         mobile: '/work/align-enjy-mobile.webp',
         points: [
@@ -67,7 +69,12 @@ export const projects: Project[] = [
           'Class reminders and QR check in.',
           'Instructor profiles, package freeze and biometric sign in.',
         ],
-        screens: [],
+        screens: [
+          '/work/align-enjy-app-1.webp',
+          '/work/align-enjy-app-2.webp',
+          '/work/align-enjy-app-3.webp',
+          '/work/align-enjy-app-4.webp',
+        ],
       },
     },
   },
@@ -157,31 +164,44 @@ export const published = projects.filter((p) => p.image);
 export type Concept = {
   name: string;
   line: string;
-  url: string;
+  url: string | null;
   color: string;
   text: string;
-  image: string;
+  image: string | null;
   focus: string;
+  status: string;
 };
 
 export const concepts: Concept[] = [
   {
     name: 'White Desert Trips',
-    line: 'A concept website for a desert tours company.',
+    line: 'A website for a desert tours company, in progress with the client.',
     url: 'https://white-desert-trips-demo.vercel.app',
     color: '#A94F22',
     text: '#FBF6EC',
     image: '/work/white-desert.webp',
     focus: '0% 0%',
+    status: 'In progress',
   },
   {
     name: 'ZAD Speciality Coffee',
-    line: 'A cafe website and brand book concept.',
+    line: 'A website and brand book for a speciality coffee cafe, in progress with the client.',
     url: 'https://zad-site-nine.vercel.app',
     color: '#5C2A35',
     text: '#FBF6EC',
     image: '/work/zad.webp',
     focus: '50% 0%',
+    status: 'In progress',
+  },
+  {
+    name: 'Outfit',
+    line: 'A clothing store brand. The identity comes first, then the website.',
+    url: null,
+    color: '#2B2B2B',
+    text: '#FBF6EC',
+    image: null,
+    focus: '50% 0%',
+    status: 'Identity in progress',
   },
 ];
 
