@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { LuArrowUpRight } from 'react-icons/lu';
-import { SoloLine } from '@/components/SoloLine';
+import { PullCord } from '@/components/PullCord';
 import { TopOnLoad } from '@/components/TopOnLoad';
 import { Work } from '@/components/Work';
 import { Browser } from '@/components/Browser';
@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <main>
       <TopOnLoad />
-      <SoloLine />
+      <PullCord />
       <div className="wrap">
         <nav className="nav" aria-label="Main">
           <Link href="/" className="logo" aria-label="Solo by Karim Rashad, home"><Image src="/img/logo.webp" alt="Solo, Karim Rashad" width={690} height={200} priority sizes="200px" /></Link>
