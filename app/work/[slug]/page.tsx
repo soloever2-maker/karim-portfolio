@@ -100,6 +100,10 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
                   <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
                 ))}
               </ul>
+              {p.story.identity.note && <p className="identity-note">{p.story.identity.note}</p>}
+              {p.story.identity.symbols && (
+                <img className="symbols" src={p.story.identity.symbols.src} alt={p.story.identity.symbols.label} width={1280} height={256} loading="lazy" />
+              )}
               {p.story.identity.pattern && (
                 <div className="pattern" role="img" aria-label={p.story.identity.pattern.label} style={{ backgroundImage: `url(${p.story.identity.pattern.src})` }} />
               )}

@@ -1,5 +1,5 @@
 export type Story = {
-  identity?: { logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
+  identity?: { logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; symbols?: { src: string; label: string }; note?: string; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
   site?: { points: string[]; mobile: string };
   app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
@@ -159,6 +159,25 @@ export const projects: Project[] = [
     text: '#FBF6EC',
     image: '/work/inner-meridian.webp',
     focus: '0% 0%',
+    story: {
+      identity: {
+        symbols: { src: '/work/inner-meridian-symbols.webp', label: 'The symbol family: Seed, Root, Threshold, Alignment and Horizon' },
+        note: 'The Inner Line is the signature of the identity: one continuous line that draws itself down the page and grows into a living network of roots. The client\'s own logo stays unchanged.',
+        palette: [
+          { name: 'Warm Sand', hex: '#F7F1E8' },
+          { name: 'Soft Sand', hex: '#EFE5D6' },
+          { name: 'Clay', hex: '#B4634A' },
+          { name: 'Deep Clay', hex: '#99543F' },
+          { name: 'Roasted Brown', hex: '#3A2A24' },
+          { name: 'Ink Brown', hex: '#2F2420' },
+        ],
+        fonts: [
+          { name: 'Fraunces', role: 'Headlines' },
+          { name: 'Inter', role: 'Body' },
+          { name: 'Aref Ruqaa', role: 'Arabic accents' },
+        ],
+      },
+    },
   },
   {
     slug: 'solo-retreats',
@@ -213,7 +232,7 @@ export const concepts: Concept[] = [
   {
     name: 'Outfit',
     line: 'A website and brand identity for a clothing store, in progress with the client.',
-    url: null,
+    url: 'https://out-fit-nu.vercel.app/en',
     color: '#121212',
     text: '#F4F0E6',
     image: '/work/outfit.webp',
