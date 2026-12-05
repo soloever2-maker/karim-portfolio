@@ -169,6 +169,35 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .browser-shot img { width: 100%; height: 100%; object-fit: cover; }
 
+
+/* case story (identity, website, apps) */
+.story { padding: 20px 24px 50px; }
+.story h2 { font-size: 30px; margin-bottom: 18px; }
+.story-identity { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+.story-logo { border: 2px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); padding: 28px; display: grid; place-items: center; }
+.story-logo img { width: 100%; height: auto; max-width: 190px; }
+.swatches { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
+.swatches li { display: grid; gap: 2px; }
+.swatches span { height: 64px; border-radius: 14px; border: 2px solid var(--ink); margin-bottom: 6px; }
+.swatches small, .fonts small { color: var(--muted); font-size: 13px; }
+.fonts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.fonts li { display: grid; gap: 2px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
+.story-split { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+.points { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 12px; max-width: 520px; }
+.points li { padding: 14px 18px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 4px 4px 0 var(--ink); }
+.story-split .points { margin: 0; }
+.phone { border: 2px solid var(--ink); border-radius: 30px; padding: 8px; background: var(--ink); box-shadow: 5px 5px 0 var(--ink); width: 250px; flex: none; }
+.phone img { width: 100%; height: auto; border-radius: 22px; display: block; }
+.screens { display: flex; gap: 22px; overflow-x: auto; padding: 6px 6px 22px; margin-bottom: 8px; scrollbar-width: none; }
+.screens::-webkit-scrollbar { display: none; }
+.screens .phone { width: 210px; }
+.store-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.store-row .btn { display: inline-flex; align-items: center; gap: 10px; }
+@media (max-width: 820px) {
+  .story-identity, .story-split { grid-template-columns: 1fr; }
+  .story-split .phone { justify-self: center; }
+}
+
 /* faq */
 .faq { padding: 30px 24px 70px; max-width: 820px; }
 .faq h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 22px; }

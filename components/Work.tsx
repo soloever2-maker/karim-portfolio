@@ -6,10 +6,14 @@ import type { Project } from '@/data/projects';
 
 const BG = '#FBF6EC';
 
+const has = (p: Project, word: string) => p.categories.some((c) => c.toLowerCase().includes(word));
+const isIdentity = (p: Project) => p.categories.some((c) => c.startsWith('Identity') || c === 'Own brand');
+
 const FILTERS = [
   { id: 'all', label: 'All', test: () => true },
-  { id: 'identity', label: 'Identity', test: (p: Project) => p.categories.some((c) => c.startsWith('Identity') || c === 'Own brand') },
-  { id: 'websites', label: 'Websites', test: (p: Project) => p.categories.some((c) => c.toLowerCase().includes('website')) },
+  { id: 'identity', label: 'Identity', test: isIdentity },
+  { id: 'websites', label: 'Websites', test: (p: Project) => has(p, 'website') && !isIdentity(p) },
+  { id: 'apps', label: 'Apps', test: (p: Project) => has(p, 'app') },
 ];
 
 export function Work({ items }: { items: Project[] }) {

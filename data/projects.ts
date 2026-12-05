@@ -1,3 +1,11 @@
+export type Story = {
+  palette: { name: string; hex: string }[];
+  fonts: { name: string; role: string }[];
+  logo: string;
+  site: { points: string[]; mobile: string };
+  app: { appStore: string; playStore: string; points: string[]; screens: string[] };
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -11,9 +19,58 @@ export type Project = {
   focus: string;
   seoTitle: string;
   own?: boolean;
+  story?: Story;
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'align-with-enjy',
+    seoTitle: 'Align with Enjy: brand identity, website and apps',
+    name: 'Align with Enjy',
+    line: 'A calm, sage and terracotta identity for a ladies-only yoga and wellness studio, carried through its website and its booking apps.',
+    categories: ['Identity', 'Website', 'App'],
+    detail: 'The full brand for a ladies-only yoga, fitness and wellness studio in Egypt: the identity, an Arabic-first website with an English switch, and booking apps on the App Store and Google Play.',
+    url: 'https://enjy-flow-wa.vercel.app',
+    color: '#35483E',
+    text: '#F4EFE5',
+    image: '/work/align-with-enjy.webp',
+    focus: '50% 0%',
+    story: {
+      palette: [
+        { name: 'Deep Sage', hex: '#35483E' },
+        { name: 'Soft Sage', hex: '#A8B59A' },
+        { name: 'Ivory', hex: '#F4EFE5' },
+        { name: 'Dusty Terracotta', hex: '#C58F79' },
+        { name: 'Charcoal', hex: '#35332F' },
+      ],
+      fonts: [
+        { name: 'Playfair Display', role: 'Headlines' },
+        { name: 'Jost', role: 'Body' },
+        { name: 'IBM Plex Sans Arabic', role: 'Arabic body' },
+        { name: 'El Messiri', role: 'Arabic headlines' },
+      ],
+      logo: '/work/align-enjy-logo.webp',
+      site: {
+        mobile: '/work/align-enjy-mobile.webp',
+        points: [
+          'Arabic first, with a one tap English switch.',
+          'A three step path from first visit to first class.',
+          'Download buttons for both stores, always one tap away.',
+        ],
+      },
+      app: {
+        appStore: 'https://apps.apple.com/eg/app/align-with-enjy/id6789882055',
+        playStore: 'https://play.google.com/store/apps/details?id=com.alignwithenjy.app',
+        points: [
+          'Weekly schedule and one tap class booking.',
+          'Packages with the remaining sessions always visible.',
+          'Class reminders and QR check in.',
+          'Instructor profiles, package freeze and biometric sign in.',
+        ],
+        screens: [],
+      },
+    },
+  },
   {
     slug: 'travel-legends-egypt',
     seoTitle: 'Travel Legends Egypt: brand and website',
