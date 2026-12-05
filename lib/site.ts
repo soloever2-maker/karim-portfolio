@@ -35,6 +35,6 @@ export const faqs = [
   },
   {
     q: 'How can I contact you?',
-    a: 'Email me at Soloever2@gmail.com, or message me on LinkedIn, Instagram or Facebook. The links are in the contact section at the bottom of this page.',
+    a: 'Email me at Soloever2@gmail.com, or message me on WhatsApp, LinkedIn, Instagram or Facebook. The links are in the contact section at the bottom of this page.',
   },
 ];

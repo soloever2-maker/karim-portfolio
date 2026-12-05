@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaInstagram, FaFacebookF, FaLinkedinIn } from 'react-icons/fa6';
+import { FaWhatsapp, FaInstagram, FaFacebookF, FaLinkedinIn } from 'react-icons/fa6';
 import { LuArrowUpRight, LuMail } from 'react-icons/lu';
 import { Work } from '@/components/Work';
 import { Browser } from '@/components/Browser';
@@ -110,9 +110,10 @@ export default function Home() {
             <p>Have a project in mind, or just feel like making something good together? My inbox is open.</p>
             <a className="btn" href={`mailto:${contact.email}`}><LuMail aria-hidden="true" /> Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
             <div className="socials">
-              <a href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
-              <a href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
-              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
+              <a className="wa" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
+              <a className="ig" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
+              <a className="fb" href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
+              <a className="li" href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
             </div>
           </div>
           <div className="contact-img">

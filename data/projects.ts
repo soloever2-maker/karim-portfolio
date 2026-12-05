@@ -130,6 +130,7 @@ export const concepts: Concept[] = [
 
 export const contact = {
   email: 'Soloever2@gmail.com',
+  whatsapp: 'https://wa.me/201111509666',
   linkedin: 'https://www.linkedin.com/in/kareem-rashad-93b258a2',
   instagram: 'https://www.instagram.com/i_am_solo',
   facebook: 'https://www.facebook.com/share/1DhnV4oKgf/',
