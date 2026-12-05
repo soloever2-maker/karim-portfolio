@@ -20,7 +20,7 @@ export default function Home() {
     <main>
       <div className="wrap">
         <nav className="nav" aria-label="Main">
-          <Link href="/" className="logo"><i aria-hidden="true" />Karim Rashad</Link>
+          <Link href="/" className="logo"><span className="logo-dots" aria-hidden="true"><i /><i /><i /></span>Karim Rashad</Link>
           <div className="nav-links">
             <a href="#work">Work</a>
             <a href="#about">About</a>
@@ -29,8 +29,6 @@ export default function Home() {
         </nav>
 
         <header className="hero">
-          <i className="blob b1" aria-hidden="true" />
-          <i className="blob b2" aria-hidden="true" />
           <div className="hero-text">
             <p className="eyebrow">Hi, I&apos;m Karim, a designer living in <u>Cairo</u>, <u>Egypt</u>.</p>
             <h1>
@@ -45,8 +43,8 @@ export default function Home() {
               <a className="btn" href="#contact">Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
             </div>
           </div>
-          <div className="hero-img">
-            <Image src="/img/hero-juggle.webp" alt="Cartoon of Karim juggling several website projects at once" width={1100} height={1365} priority sizes="(max-width: 820px) 70vw, 380px" />
+          <div className="hero-photo">
+            <Image src="/img/karim-hero.webp" alt="Karim Rashad outdoors in a checkered scarf and sunglasses" width={920} height={1150} priority sizes="(max-width: 820px) 80vw, 400px" />
           </div>
         </header>
       </div>
