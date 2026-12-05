@@ -343,12 +343,11 @@ main > section, main > div, main > header { position: relative; z-index: 1; }
 /* pull cord: a yo-yo string on the right edge; pull it and the page goes back to the top */
 .cord { position: fixed; top: 0; right: 14px; width: 92px; z-index: 60; display: flex; flex-direction: column; align-items: center; transition: transform .6s cubic-bezier(.34, 1.4, .64, 1); touch-action: none; }
 .cord.up { transform: translateY(-120%); transition: transform .5s var(--ease); }
-.cord-string { width: 2px; background: var(--ink); height: calc(44px + var(--pull, 0px)); transition: height .3s var(--ease); }
+.cord-string { position: relative; z-index: 0; width: 2px; background: var(--ink); height: calc(94px + var(--pull, 0px)); transition: height .3s var(--ease); }
 .cord.pulling .cord-string { transition: none; }
-.cord-ring { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); margin-top: -1px; }
 .cord-swing { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; animation: cord-swing 4.5s ease-in-out infinite; }
 .cord.pulling .cord-swing { animation: none; }
-.cord-char { display: block; width: 92px; padding: 0; border: 0; background: none; cursor: grab; margin-top: -9px; }
+.cord-char { display: block; width: 92px; padding: 0; border: 0; background: none; cursor: grab; margin-top: -50px; position: relative; z-index: 1; }
 .cord.pulling .cord-char { cursor: grabbing; }
 .cord-char img { width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
 .cord-char:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }

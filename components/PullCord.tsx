@@ -48,7 +48,6 @@ export function PullCord() {
     <div className={cls} style={{ ['--pull' as string]: `${pull}px` }}> 
       <div className="cord-swing" style={reduced ? { animation: 'none' } : undefined}>
       <div className="cord-string" />
-      <div className="cord-ring" />
       <button
         type="button"
         className="cord-char"
