@@ -29,12 +29,6 @@ img { max-width: 100%; height: auto; display: block; }
 /* nav */
 .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
 .logo { font-family: 'Fraunces Variable', serif; font-weight: 700; font-size: 22px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.logo-dots { display: inline-flex; gap: 6px; }
-.logo-dots i { width: 14px; height: 14px; border-radius: 50%; display: block; animation: hop 2.6s ease-in-out infinite; }
-.logo-dots i:nth-child(1) { background: var(--coral); }
-.logo-dots i:nth-child(2) { background: var(--yellow); animation-delay: .25s; }
-.logo-dots i:nth-child(3) { background: var(--cobalt); animation-delay: .5s; }
-@keyframes hop { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
 .nav-links { display: flex; gap: 22px; font-size: 16px; }
 .nav-links a { text-decoration: none; font-weight: 500; }
 .nav-links a:hover { color: var(--cobalt); }
@@ -185,11 +179,6 @@ img { max-width: 100%; height: auto; display: block; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin-top: 10px; color: var(--muted); }
 
-/* logo wordmark */
-.logo-text { display: flex; flex-direction: column; line-height: 1; }
-.logo-text b { font-size: 34px; letter-spacing: -0.02em; }
-.logo-text small { font-family: 'DM Sans Variable', system-ui, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; margin-top: 5px; color: var(--muted); }
-
 /* hero cta */
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 
@@ -230,8 +219,10 @@ img { max-width: 100%; height: auto; display: block; }
 .slogan { font-family: 'Fraunces Variable', serif; font-weight: 700; text-align: center; font-size: clamp(30px, 6vw, 72px); line-height: 1.05; margin-top: 50px; padding: 0 24px; color: var(--yellow); }
 
 @media (max-width: 820px) {
-  .logo-text b { font-size: 30px; }
   .consult-wrap { grid-template-columns: 1fr; padding: 30px 24px 50px; }
   .services { padding: 44px 24px 20px; }
   .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+.logo img { height: 54px; width: auto; }
+@media (max-width: 820px) { .logo img { height: 46px; } }

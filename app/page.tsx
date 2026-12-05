@@ -21,7 +21,7 @@ export default function Home() {
     <main>
       <div className="wrap">
         <nav className="nav" aria-label="Main">
-          <Link href="/" className="logo"><span className="logo-dots" aria-hidden="true"><i /><i /><i /></span><span className="logo-text"><b>Solo</b><small>Karim Rashad</small></span></Link>
+          <Link href="/" className="logo" aria-label="Solo by Karim Rashad, home"><Image src="/img/logo.webp" alt="Solo, Karim Rashad" width={690} height={200} priority sizes="200px" /></Link>
           <div className="nav-links">
             <a href="#work">Work</a>
             <a href="#about">About</a>
