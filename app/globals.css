@@ -119,8 +119,9 @@ img { max-width: 100%; height: auto; display: block; }
 .card:focus-visible { outline-color: var(--ink); outline-offset: 5px; border-radius: var(--r-l); }
 .card h3 { font-size: 34px; }
 .card p { font-size: 16px; opacity: .92; }
-.card-id { position: relative; height: 176px; border-radius: var(--r-m); overflow: hidden; display: grid; place-items: center; padding-bottom: 14px; }
-.card-id-logo { height: 80%; width: auto; max-width: 70%; object-fit: contain; }
+.card-id { position: relative; flex: none; height: 176px; border-radius: var(--r-m); overflow: hidden; display: grid; place-items: center; padding-bottom: 14px; }
+.card-id.bottom { margin-top: auto; }
+.card-id-logo { height: 128px; width: auto; max-width: 70%; object-fit: contain; }
 .card-id-wide { width: 92%; height: auto; }
 .card-id-pattern { position: absolute; inset: 0; background-size: 96px 84px; background-position: center; }
 .card-id-palette { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; gap: 4px; height: 12px; }

@@ -171,11 +171,12 @@ export function Work({ items }: { items: Project[] }) {
             style={{ background: p.color, color: p.text }}
             aria-label={`${p.name}, case study`}
           >
-            {p.story?.identity && <IdentityBlock p={p} />}
+            {p.story?.identity && !p.story.identity.bottom && <IdentityBlock p={p} />}
             <Browser src={p.image!} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 900px) 84vw, 560px" priority={i < 2} />
             <div className="tags">{p.categories.map((c) => <span className="tag" key={c}>{c}</span>)}</div>
             <h3>{p.name}</h3>
             <p>{p.line}</p>
+            {p.story?.identity?.bottom && <IdentityBlock p={p} />}
           </Link>
         ))}
       </div>
@@ -193,7 +194,7 @@ function IdentityBlock({ p }: { p: Project }) {
   const id = p.story!.identity!;
   const tile = id.tile ?? '#F4EFE5';
   return (
-    <div className="card-id" style={{ background: tile }}>
+    <div className={id.bottom ? 'card-id bottom' : 'card-id'} style={{ background: tile }}>
       {id.logo && <Image src={id.logo} alt="" width={id.logoWidth ?? 300} height={id.logoHeight ?? 300} sizes="200px" className="card-id-logo" />}
       {!id.logo && id.symbols && <Image src={id.symbols.src} alt="" width={1280} height={256} sizes="520px" className="card-id-wide" />}
       {!id.logo && !id.symbols && id.pattern && <div className="card-id-pattern" style={{ backgroundImage: `url(${id.pattern.src})` }} />}

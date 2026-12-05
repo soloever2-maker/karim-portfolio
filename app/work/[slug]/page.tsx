@@ -118,11 +118,13 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
                   </li>
                 ))}
               </ul>
-              <ul className="fonts" aria-label="Typography">
-                {id.fonts.map((f) => (
-                  <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
-                ))}
-              </ul>
+              {id.fonts.length > 0 && (
+                <ul className="fonts" aria-label="Typography">
+                  {id.fonts.map((f) => (
+                    <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
+                  ))}
+                </ul>
+              )}
               {id.note && <p className="identity-note">{id.note}</p>}
               {id.symbols && id.logo && (
                 <img className="symbols" src={id.symbols.src} alt={id.symbols.label} width={1280} height={256} loading="lazy" />

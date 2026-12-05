@@ -1,5 +1,5 @@
 export type Story = {
-  identity?: { tile?: string; logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; symbols?: { src: string; label: string }; note?: string; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
+  identity?: { bottom?: boolean; tile?: string; logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; symbols?: { src: string; label: string }; note?: string; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
   site?: { points: string[]; mobile: string };
   app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
@@ -134,6 +134,24 @@ export const projects: Project[] = [
     text: '#FBF6EC',
     image: '/work/nefertiti.webp',
     focus: '50% 0%',
+    story: {
+      identity: {
+        bottom: true,
+        tile: '#F3F0E8',
+        logo: '/work/nefertiti-ankh.svg',
+        logoWidth: 568,
+        logoHeight: 941,
+        note: 'The Ankh, the key of life, opens the website: a scroll introduction built around it.',
+        palette: [
+          { name: 'Plum', hex: '#8D4C65' },
+          { name: 'Deep Plum', hex: '#6B3A4E' },
+          { name: 'Gold', hex: '#F1D288' },
+          { name: 'Mint', hex: '#A2D1B1' },
+          { name: 'Teal', hex: '#65C0B7' },
+        ],
+        fonts: [],
+      },
+    },
   },
   {
     slug: 'leley-camp',
