@@ -32,7 +32,7 @@ export default function Home() {
           <i className="blob b1" aria-hidden="true" />
           <i className="blob b2" aria-hidden="true" />
           <div className="hero-text">
-            <p className="eyebrow">Hi, I&apos;m Karim, a designer living in <s>Paris</s> Cairo.</p>
+            <p className="eyebrow">Hi, I&apos;m Karim, a designer living in <u>Cairo</u>, <u>Egypt</u>.</p>
             <h1>
               I design{' '}
               <span className="thumb ta" aria-hidden="true"><Image src="/img/palette.webp" alt="" width={1100} height={1365} sizes="120px" /></span>{' '}
