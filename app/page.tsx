@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaWhatsapp, FaInstagram, FaFacebookF, FaLinkedinIn } from 'react-icons/fa6';
 import { LuArrowUpRight, LuMail } from 'react-icons/lu';
 import { SoloLine } from '@/components/SoloLine';
 import { TopOnLoad } from '@/components/TopOnLoad';
@@ -60,14 +59,14 @@ export default function Home() {
       <section id="services" className="wrap services" aria-labelledby="services-title">
         <h2 id="services-title">What I can do for you.</h2>
         <div className="service-grid">
-          <article><h3>Brand identity</h3><p>Logo, colors, typography and tone of voice, built around the real business.</p></article>
-          <article><h3>Website design</h3><p>A website that looks and feels like the brand, on desktop and on mobile.</p></article>
-          <article><h3>Web development</h3><p>Fast, search-friendly sites built with Next.js, with an easy way to edit your content.</p></article>
+          <article><img className="svc-icon" src="/icons/svc-identity.webp" alt="" width={96} height={96} loading="lazy" /><h3>Brand identity</h3><p>Logo, colors, typography and tone of voice, built around the real business.</p></article>
+          <article><img className="svc-icon" src="/icons/svc-website.webp" alt="" width={96} height={96} loading="lazy" /><h3>Website design</h3><p>A website that looks and feels like the brand, on desktop and on mobile.</p></article>
+          <article><img className="svc-icon" src="/icons/svc-development.webp" alt="" width={96} height={96} loading="lazy" /><h3>Web development</h3><p>Fast, search-friendly sites built with Next.js, with an easy way to edit your content.</p></article>
         </div>
         <ol className="steps" aria-label="How I work">
-          <li><b>Identity</b><span>We define who the brand is and how it looks.</span></li>
-          <li><b>Website</b><span>I design and build the site to match it.</span></li>
-          <li><b>Launch</b><span>We go live, and I stay close for what comes next.</span></li>
+          <li><img className="step-icon" src="/icons/step-identity-anim.webp" alt="" height={110} loading="lazy" /><b>Identity</b><span>We define who the brand is and how it looks.</span></li>
+          <li><img className="step-icon" src="/icons/step-website-anim.webp" alt="" height={110} loading="lazy" /><b>Website</b><span>I design and build the site to match it.</span></li>
+          <li><img className="step-icon" src="/icons/step-launch-anim.webp" alt="" height={110} loading="lazy" /><b>Launch</b><span>We go live, and I stay close for what comes next.</span></li>
         </ol>
       </section>
 
@@ -141,10 +140,10 @@ export default function Home() {
             <p>Have a project in mind, or just feel like making something good together? My inbox is open.</p>
             <a className="btn" href={`mailto:${contact.email}`}><LuMail aria-hidden="true" /> Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
             <div className="socials">
-              <a className="wa" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
-              <a className="ig" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
-              <a className="fb" href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
-              <a className="li" href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
+              <a className="wa" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="/icons/social-whatsapp.webp" alt="" width={56} height={56} loading="lazy" /></a>
+              <a className="ig" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/icons/social-instagram.webp" alt="" width={56} height={56} loading="lazy" /></a>
+              <a className="fb" href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="/icons/social-facebook.webp" alt="" width={56} height={56} loading="lazy" /></a>
+              <a className="li" href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/icons/social-linkedin.webp" alt="" width={56} height={56} loading="lazy" /></a>
             </div>
           </div>
           <div className="contact-img">

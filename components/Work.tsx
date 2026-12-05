@@ -10,10 +10,10 @@ const has = (p: Project, word: string) => p.categories.some((c) => c.toLowerCase
 const isIdentity = (p: Project) => p.categories.some((c) => c.startsWith('Identity') || c === 'Own brand');
 
 const FILTERS = [
-  { id: 'all', label: 'All', test: () => true },
-  { id: 'identity', label: 'Identity', test: isIdentity },
-  { id: 'websites', label: 'Websites', test: (p: Project) => has(p, 'website') && !isIdentity(p) },
-  { id: 'apps', label: 'Apps', test: (p: Project) => has(p, 'app') },
+  { id: 'all', icon: 'all', label: 'All', test: () => true },
+  { id: 'identity', icon: 'identity', label: 'Identity', test: isIdentity },
+  { id: 'websites', icon: 'websites', label: 'Websites', test: (p: Project) => has(p, 'website') && !isIdentity(p) },
+  { id: 'apps', icon: 'apps', label: 'Apps', test: (p: Project) => has(p, 'app') },
 ];
 
 export function Work({ items }: { items: Project[] }) {
@@ -139,7 +139,7 @@ export function Work({ items }: { items: Project[] }) {
       <div className="wrap work-bar">
         <div className="filters" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
-            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>
+            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}><img src={`/icons/filter-${f.icon}.webp`} alt="" width={22} height={22} />{f.label}</button>
           ))}
         </div>
         <div className="work-meta">
