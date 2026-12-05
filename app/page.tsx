@@ -1,0 +1,84 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { FaInstagram, FaFacebookF, FaLinkedinIn } from 'react-icons/fa6';
+import { LuArrowUpRight, LuMail } from 'react-icons/lu';
+import { Work } from '@/components/Work';
+import { Browser } from '@/components/Browser';
+import { published, concepts, contact } from '@/data/projects';
+
+export default function Home() {
+  return (
+    <main>
+      <div className="wrap">
+        <nav className="nav" aria-label="Main">
+          <Link href="/" className="logo"><i aria-hidden="true" />Karim Rashad</Link>
+          <div className="nav-links">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+
+        <header className="hero">
+          <div>
+            <h1>I build <em>brands</em> with character and websites with purpose.</h1>
+            <p>I&apos;m Karim, an independent designer and developer based in Cairo, Egypt. I bring brand identities and digital experiences together, from the first idea to the final website.</p>
+            <a className="btn" href="#contact">Have something good in mind? Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
+          </div>
+          <div className="hero-img">
+            <Image src="/img/hero-juggle.webp" alt="Cartoon of Karim juggling several website projects at once" width={1100} height={1365} priority sizes="(max-width: 820px) 90vw, 440px" />
+          </div>
+        </header>
+      </div>
+
+      <Work items={published} />
+
+      <section className="concepts" aria-label="Concepts">
+        <div className="wrap">
+          <h2>Ideas in progress.</h2>
+          <p>Concepts I designed on my own. They are not client work.</p>
+          <div className="concept-row">
+            {concepts.map((c) => (
+              <a key={c.name} className="concept" href={c.url} target="_blank" rel="noopener noreferrer" style={{ background: c.color, color: c.text }}>
+                <Browser src={c.image} alt={`${c.name} concept website`} focus={c.focus} sizes="(max-width: 820px) 90vw, 520px" />
+                <span className="badge">Concept</span>
+                <b>{c.name}</b>
+                <span>{c.line}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="wrap about">
+        <div className="about-img">
+          <Image src="/img/about-photo.webp" alt="Portrait of Karim Rashad" width={1100} height={825} sizes="(max-width: 820px) 90vw, 420px" />
+        </div>
+        <div>
+          <h2>A website should feel like the brand behind it.</h2>
+          <p>That&apos;s why I don&apos;t start with layouts or code. I start by understanding the business, finding its visual voice, and building an identity that gives the website something real to say.</p>
+          <p className="bonus">Bonus: since the identity is already built, I can also hand you a few social media ideas that fit it.</p>
+        </div>
+      </section>
+
+      <section id="contact" className="contact">
+        <div className="wrap contact-grid">
+          <div>
+            <h2>Something good starts with a conversation.</h2>
+            <p>Have a project in mind, or just feel like making something good together? My inbox is open.</p>
+            <a className="btn" href={`mailto:${contact.email}`}><LuMail aria-hidden="true" /> Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
+            <div className="socials">
+              <a href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
+              <a href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
+            </div>
+          </div>
+          <div className="contact-img">
+            <Image src="/img/lets-talk.webp" alt="Karim inviting you to talk" width={1100} height={1365} sizes="(max-width: 820px) 90vw, 440px" />
+          </div>
+        </div>
+        <p className="foot">© {new Date().getFullYear()} Karim Rashad · Cairo, Egypt</p>
+      </section>
+    </main>
+  );
+}
