@@ -36,7 +36,10 @@ export function SoloLine() {
 
     const build = () => {
       const vw = document.documentElement.clientWidth;
-      H = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      el.setAttribute('height', '0');
+      topEl.setAttribute('height', '0');
+      const main = document.querySelector('main');
+      H = Math.ceil(main ? main.getBoundingClientRect().bottom + window.scrollY : document.body.scrollHeight);
       const gutter = Math.max(0, (vw - 1120) / 2);
       const wide = gutter >= 70;
       X0 = wide ? gutter * 0.5 : 12;
