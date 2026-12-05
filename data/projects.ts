@@ -48,7 +48,7 @@ export const projects: Project[] = [
     categories: ['Website', 'Booking', 'Menu'],
     detail: 'A hospitality website in Nuweiba, Egypt, with Bedouin rug inspired textures, a booking flow and a food menu.',
     url: 'https://www.leleycamp.com',
-    color: '#A8352C',
+    color: '#0F3A49',
     text: '#FBF6EC',
     image: '/work/leley-camp.webp',
     focus: '50% 0%',
