@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Browser } from './Browser';
@@ -19,6 +20,7 @@ const FILTERS = [
 export function Work({ items }: { items: Project[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
+  const [auto, setAuto] = useState(true);
   const moved = useRef(false);
   const [active, setActive] = useState(0);
   const [filter, setFilter] = useState('all');
@@ -114,7 +116,7 @@ export function Work({ items }: { items: Project[] }) {
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 900px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!desktop.matches || reduce.matches || list.length < 2) return;
+    if (!auto || !desktop.matches || reduce.matches || list.length < 2) return;
     const id = window.setInterval(() => {
       if (paused.current) return;
       setActive((a) => {
@@ -124,16 +126,19 @@ export function Work({ items }: { items: Project[] }) {
       });
     }, 4500);
     return () => window.clearInterval(id);
-  }, [goTo, list.length]);
+  }, [goTo, list.length, auto]);
 
+  // Autoplay ends for good at the first real interaction.
   const stop = () => { paused.current = true; };
   const go = () => { paused.current = false; };
+  const end = () => { paused.current = true; setAuto(false); };
+  const step = (d: number) => { end(); const n = (active + d + list.length) % list.length; setActive(n); goTo(n); };
   const tint = `color-mix(in srgb, ${list[active]?.color ?? BG} 30%, ${BG})`;
 
   return (
     <section id="work" className="work" style={{ background: tint }} aria-label="Selected work">
       <div className="wrap work-head">
-        <h2>Brands I have built and launched.</h2>
+        <h2>Selected work.</h2>
         <p>Each card takes its colors from the brand behind it. Click one to see the full story.</p>
       </div>
       <div className="wrap work-bar">
@@ -144,13 +149,16 @@ export function Work({ items }: { items: Project[] }) {
         </div>
         <div className="work-meta">
           <span className="hint">Drag to explore</span>
+          <button type="button" className="arrow" aria-label="Previous project" onClick={() => step(-1)}>←</button>
+          <button type="button" className="arrow" aria-label="Next project" onClick={() => step(1)}>→</button>
+          {auto && <button type="button" className="pause" onClick={end}>Pause autoplay</button>}
         </div>
       </div>
       <div
         className="scroller"
         ref={scroller}
         onMouseEnter={stop} onMouseLeave={go} onFocus={stop} onBlur={go}
-        onTouchStart={stop} onPointerDown={stop}
+        onTouchStart={end} onPointerDown={end}
         role="list"
       >
         {list.map((p, i) => (
@@ -163,6 +171,7 @@ export function Work({ items }: { items: Project[] }) {
             style={{ background: p.color, color: p.text }}
             aria-label={`${p.name}, case study`}
           >
+            {p.story?.identity && <IdentityBlock p={p} />}
             <Browser src={p.image!} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 900px) 84vw, 560px" priority={i < 2} />
             <div className="tags">{p.categories.map((c) => <span className="tag" key={c}>{c}</span>)}</div>
             <h3>{p.name}</h3>
@@ -176,5 +185,19 @@ export function Work({ items }: { items: Project[] }) {
         ))}
       </div>
     </section>
+  );
+}
+
+// Identity projects lead with the logo, pattern or symbols on the brand's own tile, with its palette beneath.
+function IdentityBlock({ p }: { p: Project }) {
+  const id = p.story!.identity!;
+  const tile = id.tile ?? '#F4EFE5';
+  return (
+    <div className="card-id" style={{ background: tile }}>
+      {id.logo && <Image src={id.logo} alt="" width={id.logoWidth ?? 300} height={id.logoHeight ?? 300} sizes="200px" className="card-id-logo" />}
+      {!id.logo && id.symbols && <Image src={id.symbols.src} alt="" width={1280} height={256} sizes="520px" className="card-id-wide" />}
+      {!id.logo && !id.symbols && id.pattern && <div className="card-id-pattern" style={{ backgroundImage: `url(${id.pattern.src})` }} />}
+      <div className="card-id-palette" aria-hidden="true">{id.palette.map((c) => <span key={c.hex} style={{ background: c.hex }} />)}</div>
+    </div>
   );
 }

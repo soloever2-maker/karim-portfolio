@@ -1,5 +1,5 @@
 export type Story = {
-  identity?: { logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; symbols?: { src: string; label: string }; note?: string; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
+  identity?: { tile?: string; logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; symbols?: { src: string; label: string }; note?: string; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
   site?: { points: string[]; mobile: string };
   app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
@@ -16,6 +16,8 @@ export type Project = {
   image: string | null;
   focus: string;
   seoTitle: string;
+  status: string;
+  sector: string;
   own?: boolean;
   story?: Story;
 };
@@ -23,6 +25,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'align-with-enjy',
+    status: 'Live',
+    sector: 'Wellness',
     seoTitle: 'Align with Enjy: brand identity, website and apps',
     name: 'Align with Enjy',
     line: 'A calm, sage and terracotta identity for a ladies-only yoga and wellness studio, carried through its website and its booking apps.',
@@ -35,6 +39,7 @@ export const projects: Project[] = [
     focus: '50% 0%',
     story: {
       identity: {
+        tile: '#F4EFE5',
         logo: '/work/align-enjy-logo.webp',
         logoWidth: 548,
         logoHeight: 700,
@@ -80,6 +85,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'travel-legends-egypt',
+    status: 'Live',
+    sector: 'Travel',
     seoTitle: 'Travel Legends Egypt: brand and website',
     name: 'Travel Legends Egypt',
     line: 'A distinctive travel identity and a multilingual digital experience inspired by the spirit of Egypt.',
@@ -92,6 +99,7 @@ export const projects: Project[] = [
     focus: '50% 0%',
     story: {
       identity: {
+        tile: '#E8DCC4',
         logo: '/work/travel-legends-falcon-nile.webp',
         logoWidth: 320,
         logoHeight: 294,
@@ -114,6 +122,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'nefertiti-retreats',
+    status: 'Live',
+    sector: 'Retreats',
     seoTitle: 'Nefertiti Retreats: retreat website design',
     name: 'Nefertiti Retreats',
     line: 'A thoughtful digital experience for a retreat brand, shaped by calm visuals and a distinctive Ankh-inspired introduction.',
@@ -127,6 +137,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'leley-camp',
+    status: 'Live',
+    sector: 'Hospitality',
     seoTitle: 'Leley Camp: Nuweiba camp website design',
     name: 'Leley Camp',
     line: 'A digital experience inspired by the textures, colors, and spirit of Bedouin life in Nuweiba.',
@@ -139,6 +151,7 @@ export const projects: Project[] = [
     focus: '50% 0%',
     story: {
       identity: {
+        tile: '#9B2C2C',
         pattern: { src: '/work/leley-rug.svg', label: 'The Bedouin rug band' },
         palette: [
           { name: 'Deep Sea', hex: '#0F3A4A' },
@@ -157,6 +170,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'tima-silver',
+    status: 'Live',
+    sector: 'Jewelry',
     seoTitle: 'Tima Silver: jewelry catalog website',
     name: 'Tima Silver&more',
     line: 'A calm and elegant digital catalog where every detail reflects the character of the jewelry brand.',
@@ -170,6 +185,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'the-inner-meridian',
+    status: 'Identity evolution',
+    sector: 'Coaching',
     seoTitle: 'The Inner Meridian: coaching website design',
     name: 'The Inner Meridian',
     line: 'A personal digital experience built around a signature line that connects the journey through the page.',
@@ -182,6 +199,7 @@ export const projects: Project[] = [
     focus: '0% 0%',
     story: {
       identity: {
+        tile: '#F7F1E8',
         symbols: { src: '/work/inner-meridian-symbols.webp', label: 'The symbol family: Seed, Root, Threshold, Alignment and Horizon' },
         note: 'The Inner Line is the signature of the identity: one continuous line that draws itself down the page and grows into a living network of roots. The client\'s own logo stays unchanged.',
         palette: [
@@ -202,6 +220,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'solo-retreats',
+    status: 'Own brand',
+    sector: 'Retreats',
     seoTitle: 'Solo Retreats: retreat brand and website',
     name: 'Solo Retreats',
     line: 'A small-group retreat brand with a sunset-inspired identity and a digital experience built around its spirit.',

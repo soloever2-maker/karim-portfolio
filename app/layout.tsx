@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/dm-sans';
+import { fraunces, dmSans } from './fonts';
 import './globals.css';
 import { siteUrl } from '@/lib/site';
 import { contact } from '@/data/projects';
-import { WelcomePopup } from '@/components/WelcomePopup';
 
 const description =
   'Karim Rashad is an independent brand identity designer and Next.js web developer in Cairo, Egypt. Identity first, then a website built to match.';
@@ -61,11 +59,10 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         {children}
-        <WelcomePopup whatsapp={contact.whatsapp} email={contact.email} />
       </body>
     </html>
   );

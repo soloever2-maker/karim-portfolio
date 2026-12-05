@@ -53,41 +53,64 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
     ],
   };
 
+  const id = p.story?.identity;
+  const tileBg = id?.tile ?? '#F4EFE5';
+  const lead = id && (id.logo || id.symbols || id.pattern);
+
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <header className="case-nav">
+        <div className="wrap">
+          <Link href="/" className="logo" aria-label="Solo, home"><Image src="/img/logo.webp" alt="" width={690} height={200} /></Link>
+          <nav className="case-nav-links" aria-label="Case navigation">
+            <Link href="/#work" className="back"><LuArrowLeft aria-hidden="true" /> <span>All work</span></Link>
+            <Link href="/#contact" className="btn sm">Free consultation</Link>
+          </nav>
+        </div>
+      </header>
       <section className="case-hero" style={{ background: p.color, color: p.text }}>
         <div className="wrap">
-          <Link href="/#work" className="back"><LuArrowLeft aria-hidden="true" /> All work</Link>
-          <div className="tags">{p.categories.map((c) => <span className="tag" key={c}>{c}</span>)}</div>
-          <h1>{p.name}</h1>
-          <p className="lead">{p.line}</p>
-          <Browser src={p.image!} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 1120px) 90vw, 1070px" priority />
+          <div className={lead ? 'case-hero-grid' : undefined}>
+            <div>
+              <div className="tags">{p.categories.map((c) => <span className="tag" key={c}>{c}</span>)}</div>
+              <h1>{p.name}</h1>
+              <p className="lead">{p.line}</p>
+            </div>
+            {lead && id && (
+              <div className="case-tile" style={{ background: tileBg }}>
+                {id.pattern && <div className="case-tile-pattern" role="img" aria-label={id.pattern.label} style={{ backgroundImage: `url(${id.pattern.src})` }} />}
+                {id.logo && <Image src={id.logo} alt={`${p.name} logo`} width={id.logoWidth ?? 400} height={id.logoHeight ?? 400} sizes="320px" priority />}
+                {!id.logo && id.symbols && <img className="wide" src={id.symbols.src} alt={id.symbols.label} width={1280} height={256} />}
+                <div className="case-tile-palette" aria-hidden="true">{id.palette.map((c) => <span key={c.hex} style={{ background: c.hex }} />)}</div>
+              </div>
+            )}
+          </div>
+          {!lead && p.image && <Browser src={p.image} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 1120px) 90vw, 1070px" priority />}
         </div>
       </section>
+      <dl className="wrap facts">
+        <div><dt>Role</dt><dd>{p.categories.join(' · ')}</dd></div>
+        <div><dt>Status</dt><dd>{p.status}</dd></div>
+        <div><dt>Sector</dt><dd>{p.sector}</dd></div>
+        {!p.own && <div><dt>Live</dt><dd><a href={p.url} target="_blank" rel="noopener noreferrer">Visit website</a></dd></div>}
+      </dl>
       <div className="wrap case-body">
-        <div>
-          <h2>The project</h2>
-          <p>{p.detail}</p>
-        </div>
-        <div>
-          <h2>See it live</h2>
-          <p style={{ marginBottom: 18 }}>Open the real website and click around.</p>
-          <a className="btn" href={p.url} target="_blank" rel="noopener noreferrer">Visit website <LuArrowUpRight aria-hidden="true" /></a>
-        </div>
+        <h2>The project</h2>
+        <p>{p.detail}</p>
       </div>
-      {p.story?.identity && (
+      {id && (
         <section className="story wrap" aria-labelledby="story-identity">
           <h2 id="story-identity">The identity</h2>
-          <div className={p.story.identity.logo ? 'story-identity' : 'story-identity no-logo'}>
-            {p.story.identity.logo && (
-              <div className="story-logo" style={{ background: '#F4EFE5' }}>
-                <Image src={p.story.identity.logo} alt={`${p.name} logo`} width={p.story.identity.logoWidth} height={p.story.identity.logoHeight} sizes="260px" />
+          <div className={id.logo ? 'story-identity' : 'story-identity no-logo'}>
+            {id.logo && (
+              <div className="story-logo" style={{ background: tileBg }}>
+                <Image src={id.logo} alt={`${p.name} logo`} width={id.logoWidth ?? 400} height={id.logoHeight ?? 400} sizes="260px" />
               </div>
             )}
             <div>
               <ul className="swatches" aria-label="Brand palette">
-                {p.story.identity.palette.map((c) => (
+                {id.palette.map((c) => (
                   <li key={c.hex}>
                     <span style={{ background: c.hex }} aria-hidden="true" />
                     <b>{c.name}</b>
@@ -96,27 +119,32 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
                 ))}
               </ul>
               <ul className="fonts" aria-label="Typography">
-                {p.story.identity.fonts.map((f) => (
+                {id.fonts.map((f) => (
                   <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
                 ))}
               </ul>
-              {p.story.identity.note && <p className="identity-note">{p.story.identity.note}</p>}
-              {p.story.identity.symbols && (
-                <img className="symbols" src={p.story.identity.symbols.src} alt={p.story.identity.symbols.label} width={1280} height={256} loading="lazy" />
+              {id.note && <p className="identity-note">{id.note}</p>}
+              {id.symbols && id.logo && (
+                <img className="symbols" src={id.symbols.src} alt={id.symbols.label} width={1280} height={256} loading="lazy" />
               )}
-              {p.story.identity.pattern && (
-                <div className="pattern" role="img" aria-label={p.story.identity.pattern.label} style={{ backgroundImage: `url(${p.story.identity.pattern.src})` }} />
+              {id.pattern && (
+                <div className="pattern" role="img" aria-label={id.pattern.label} style={{ backgroundImage: `url(${id.pattern.src})` }} />
               )}
             </div>
           </div>
         </section>
       )}
-      {p.story?.site && (
+      {(p.story?.site || (lead && p.image)) && (
         <section className="story wrap" aria-labelledby="story-site">
           <h2 id="story-site">The website</h2>
-          <div className="story-split">
-            <ul className="points">{p.story.site.points.map((t) => <li key={t}>{t}</li>)}</ul>
-            <div className="phone"><Image src={p.story.site.mobile} alt={`${p.name} website on a phone`} width={560} height={1211} sizes="260px" /></div>
+          <div className="story-site">
+            {lead && p.image && <Browser src={p.image} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 1120px) 90vw, 1070px" />}
+            {p.story?.site && (
+              <div className="story-split">
+                <ul className="points">{p.story.site.points.map((t) => <li key={t}>{t}</li>)}</ul>
+                <div className="phone"><Image src={p.story.site.mobile} alt={`${p.name} website on a phone`} width={560} height={1211} sizes="260px" /></div>
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -137,10 +165,19 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
           </div>
         </section>
       )}
-      <div className="wrap next">
-        <p style={{ color: 'var(--muted)' }}>Next project</p>
-        <Link href={`/work/${next.slug}`}>{next.name} →</Link>
-      </div>
+      <section className="case-close">
+        <div className="wrap">
+          <p>Want something like this for your brand?</p>
+          <Link href="/#contact" className="btn">Free consultation</Link>
+          {!p.own && <a className="btn ghost" href={p.url} target="_blank" rel="noopener noreferrer">Visit live site <LuArrowUpRight aria-hidden="true" /></a>}
+        </div>
+      </section>
+      <Link href={`/work/${next.slug}`} className="next-band" style={{ background: next.color, color: next.text }}>
+        <div className="wrap">
+          <small>Next project</small>
+          <b>{next.name} →</b>
+        </div>
+      </Link>
     </main>
   );
 }

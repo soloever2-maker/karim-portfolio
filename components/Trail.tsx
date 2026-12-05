@@ -1,21 +1,27 @@
 'use client';
 import Image from 'next/image';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export type TrailItem = { src: string; color: string; sticker?: boolean };
+export type TrailItem =
+  | { kind: 'logo'; src: string; w: number; h: number; bg: string; label: string }
+  | { kind: 'wide'; src: string; w: number; h: number; bg: string; label: string }
+  | { kind: 'pattern'; src: string; label: string }
+  | { kind: 'palette'; name: string; colors: string[] };
 
-const TILTS = [-3, 2, -2, 3];
-const SPEED = 0.6;
+const SPEED = 0.4;
 
 export function Trail({ items }: { items: TrailItem[] }) {
   const box = useRef<HTMLDivElement>(null);
   const row = [...items, ...items, ...items];
+  const stopped = useRef(false);
+  const [off, setOff] = useState(false);
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let auto = !reduce;
+    let visible = true;
     let hover = false;
     let pos = 0;
     let raf = 0;
@@ -35,7 +41,7 @@ export function Trail({ items }: { items: TrailItem[] }) {
     };
 
     const tick = () => {
-      if (auto && !hover && !dragging) {
+      if (auto && visible && !stopped.current && !hover && !dragging) {
         pos += SPEED;
         el.scrollLeft = pos;
       } else {
@@ -84,8 +90,11 @@ export function Trail({ items }: { items: TrailItem[] }) {
     el.addEventListener('touchstart', onTouchStart, { passive: true });
     el.addEventListener('touchend', onTouchEnd, { passive: true });
     el.addEventListener('wheel', onWheel, { passive: true });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(el);
     raf = requestAnimationFrame(tick);
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       window.clearTimeout(timer);
       el.removeEventListener('pointerdown', onDown);
@@ -100,19 +109,36 @@ export function Trail({ items }: { items: TrailItem[] }) {
     };
   }, []);
 
+  const toggle = () => { stopped.current = !stopped.current; setOff(stopped.current); };
+
   return (
-    <div className="trail" ref={box} role="presentation">
-      <div className="trail-track" aria-hidden="true">
-        {row.map((it, i) => (
-          <div
-            key={`${it.src}-${i}`}
-            className={it.sticker ? 'trail-item sticker' : 'trail-item'}
-            style={{ borderColor: it.color, background: it.color, transform: `rotate(${TILTS[i % TILTS.length]}deg)` }}
-          >
-            <Image src={it.src} alt="" fill sizes="390px" draggable={false} style={{ objectFit: 'cover', objectPosition: it.sticker ? 'center 30%' : 'center' }} />
-          </div>
-        ))}
+    <section className="trail-wrap" aria-label="Identity work: logos, patterns and palettes">
+      <div className="trail" ref={box} role="presentation">
+        <div className="trail-track" aria-hidden="true">
+          {row.map((it, i) => {
+            if (it.kind === 'palette') {
+              return (
+                <div key={`p-${it.name}-${i}`} className="tile tile-palette">
+                  <div className="swatch-row">{it.colors.map((c) => <span key={c} style={{ background: c }} />)}</div>
+                  <b>{it.name}</b>
+                </div>
+              );
+            }
+            if (it.kind === 'pattern') {
+              return <div key={`r-${it.src}-${i}`} className="tile tile-pattern" style={{ backgroundImage: `url(${it.src})` }} />;
+            }
+            const wide = it.kind === 'wide';
+            return (
+              <div key={`l-${it.src}-${i}`} className={wide ? 'tile tile-wide' : 'tile tile-logo'} style={{ background: it.bg }}>
+                <Image src={it.src} alt="" width={it.w} height={it.h} sizes={wide ? '420px' : '180px'} draggable={false} />
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
+      <button type="button" className="trail-toggle" onClick={toggle} aria-pressed={off} aria-label={off ? 'Play the moving strip' : 'Pause the moving strip'}>
+        {off ? 'Play' : 'Pause'}
+      </button>
+    </section>
   );
 }

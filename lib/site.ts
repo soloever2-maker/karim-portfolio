@@ -23,11 +23,11 @@ export const faqs = [
   },
   {
     q: 'Do you work with clients outside Egypt?',
-    a: 'Yes. I am based in Cairo and work in English. The Inner Meridian is a website for a coaching client in Switzerland, and Travel Legends Egypt is published in six languages for travelers from around the world.',
+    a: 'Yes. I am based in Cairo and work in English. The Inner Meridian is a website for a coaching client in Switzerland, and Travel Legends Egypt is published in several languages for travelers from around the world.',
   },
   {
     q: 'What kinds of websites have you built?',
-    a: 'Travel and tour brands like Travel Legends Egypt, retreat brands like Nefertiti Retreats and Solo Retreats, a Bedouin camp in Nuweiba called Leley Camp, a jewelry catalog for Tima Silver, and a personal brand website for The Inner Meridian.',
+    a: 'Travel and tour brands like Travel Legends Egypt, retreat brands like Nefertiti Retreats and Solo Retreats, a Bedouin camp in Nuweiba called Leley Camp, and a personal brand website for The Inner Meridian.',
   },
   {
     q: 'Do you also do social media?',

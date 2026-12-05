@@ -1,21 +1,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { LuArrowUpRight, LuMail } from 'react-icons/lu';
+import { LuArrowUpRight } from 'react-icons/lu';
 import { SoloLine } from '@/components/SoloLine';
 import { TopOnLoad } from '@/components/TopOnLoad';
 import { Work } from '@/components/Work';
 import { Browser } from '@/components/Browser';
 import { Consult } from '@/components/Consult';
 import { Trail, type TrailItem } from '@/components/Trail';
+import { LoopVideo } from '@/components/LoopVideo';
 import { published, concepts, contact } from '@/data/projects';
 import { faqs } from '@/lib/site';
 
-const trail: TrailItem[] = [
-  { src: '/img/palette.webp', color: '#F4B63F', sticker: true },
-  ...published.map((p) => ({ src: p.image as string, color: p.color })),
-  { src: '/img/lets-talk.webp', color: '#7FC8A9', sticker: true },
-  ...concepts.filter((c) => c.image).map((c) => ({ src: c.image as string, color: c.color })),
-];
+// Identity artefacts only, from projects where the identity was designed by Karim.
+const trail: TrailItem[] = published.flatMap((p): TrailItem[] => {
+  const id = p.story?.identity;
+  if (!id) return [];
+  const out: TrailItem[] = [];
+  if (id.logo) out.push({ kind: 'logo', src: id.logo, w: id.logoWidth ?? 300, h: id.logoHeight ?? 300, bg: id.tile ?? '#F4EFE5', label: `${p.name} logo` });
+  if (id.symbols) out.push({ kind: 'wide', src: id.symbols.src, w: 1280, h: 256, bg: id.tile ?? '#F4EFE5', label: id.symbols.label });
+  if (id.pattern) out.push({ kind: 'pattern', src: id.pattern.src, label: id.pattern.label });
+  out.push({ kind: 'palette', name: p.name, colors: id.palette.map((c) => c.hex) });
+  return out;
+});
 
 export default function Home() {
   return (
@@ -27,14 +33,15 @@ export default function Home() {
           <Link href="/" className="logo" aria-label="Solo by Karim Rashad, home"><Image src="/img/logo.webp" alt="Solo, Karim Rashad" width={690} height={200} priority sizes="200px" /></Link>
           <div className="nav-links">
             <a href="#work">Work</a>
+            <a href="#approach">Approach</a>
             <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a className="btn sm" href="#contact">Free consultation</a>
           </div>
         </nav>
 
         <header className="hero">
           <div className="hero-text">
-            <p className="eyebrow">Hi, I&apos;m Karim, a designer living in <u>Cairo</u>, <u>Egypt</u>.</p>
+            <p className="eyebrow">Hi, I&apos;m Karim, a brand identity designer and web developer living in <u>Cairo</u>, <u>Egypt</u>.</p>
             <h1>
               I design{' '}
               <span className="thumb ta" aria-hidden="true"><Image src="/img/palette.webp" alt="" width={1100} height={1365} sizes="120px" /></span>{' '}
@@ -43,7 +50,7 @@ export default function Home() {
             </h1>
             <div className="hero-row">
               <p>Independent brand identity designer and web developer in Cairo, Egypt. Identity first, then a website built to match, from the first idea to launch.</p>
-              <div className="hero-cta"><a className="btn" href="#consult">Free consultation <LuArrowUpRight aria-hidden="true" /></a><a className="btn ghost" href="#work">See my work</a></div>
+              <div className="hero-cta"><a className="btn" href="#contact">Free consultation <LuArrowUpRight aria-hidden="true" /></a><a className="text-link" href="#work">See my work</a></div>
             </div>
           </div>
           <div className="hero-photo">
@@ -56,21 +63,42 @@ export default function Home() {
 
       <Work items={published} />
 
-      <section id="services" className="wrap services" aria-labelledby="services-title">
-        <h2 id="services-title">What I can do for you.</h2>
-        <div className="service-grid">
-          <article><img className="svc-icon" src="/icons/svc-identity.webp" alt="" width={96} height={96} loading="lazy" /><h3>Brand identity</h3><p>Logo, colors, typography and tone of voice, built around the real business.</p></article>
-          <article><img className="svc-icon" src="/icons/svc-website.webp" alt="" width={96} height={96} loading="lazy" /><h3>Website design</h3><p>A website that looks and feels like the brand, on desktop and on mobile.</p></article>
-          <article><img className="svc-icon" src="/icons/svc-development.webp" alt="" width={96} height={96} loading="lazy" /><h3>Web development</h3><p>Fast, search-friendly sites built with Next.js, with an easy way to edit your content.</p></article>
-        </div>
+      <section id="approach" className="wrap approach" aria-labelledby="approach-title">
+        <h2 id="approach-title">Identity first. Then the website.</h2>
+        <p className="approach-lead">A website needs something real to say, so the brand is decided before the first page is designed.</p>
         <ol className="steps" aria-label="How I work">
-          <li><img className="step-icon" src="/icons/step-identity-anim.webp" alt="" height={110} loading="lazy" /><b>Identity</b><span>We define who the brand is and how it looks.</span></li>
-          <li><img className="step-icon" src="/icons/step-website-anim.webp" alt="" height={110} loading="lazy" /><b>Website</b><span>I design and build the site to match it.</span></li>
-          <li><img className="step-icon" src="/icons/step-launch-anim.webp" alt="" height={110} loading="lazy" /><b>Launch</b><span>We go live, and I stay close for what comes next.</span></li>
+          <li>
+            <LoopVideo name="identity" width={237} height={230} />
+            <b>Identity</b>
+            <span>We define who the brand is and how it looks.</span>
+            <ul className="gets"><li>Logo</li><li>Colors</li><li>Typography</li><li>Tone of voice</li></ul>
+          </li>
+          <li>
+            <LoopVideo name="website" width={303} height={230} />
+            <b>Website</b>
+            <span>I design and build the site to match it.</span>
+            <ul className="gets"><li>Looks and feels like the brand, on desktop and mobile</li><li>Fast, search-friendly, built with Next.js</li><li>An easy way to edit your content</li></ul>
+          </li>
+          <li>
+            <LoopVideo name="launch" width={196} height={230} />
+            <b>Launch</b>
+            <span>We go live, and I stay close for what comes next.</span>
+          </li>
         </ol>
       </section>
 
-      <section className="concepts" aria-label="Concepts">
+      <section id="about" className="wrap about">
+        <div className="about-img">
+          <Image src="/img/about-photo.webp" alt="Portrait of Karim Rashad" width={1100} height={825} sizes="(max-width: 820px) 90vw, 420px" />
+        </div>
+        <div>
+          <p className="pull">A website should feel like the brand behind it.</p>
+          <p>That&apos;s why I don&apos;t start with layouts or code. I start by understanding the business, finding its visual voice, and building an identity that gives the website something real to say.</p>
+          <p className="worked"><span>Worked in</span> Travel · Retreats · Hospitality · Wellness · Coffee · Fashion</p>
+        </div>
+      </section>
+
+      <section className="concepts" aria-label="Projects in progress">
         <div className="wrap">
           <h2>Projects in progress.</h2>
           <p>Real projects I am building now with their owners. Each one has a client and is on its way to launch.</p>
@@ -94,17 +122,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="wrap about">
-        <div className="about-img">
-          <Image src="/img/about-photo.webp" alt="Portrait of Karim Rashad" width={1100} height={825} sizes="(max-width: 820px) 90vw, 420px" />
-        </div>
-        <div>
-          <h2>A website should feel like the brand behind it.</h2>
-          <p>That&apos;s why I don&apos;t start with layouts or code. I start by understanding the business, finding its visual voice, and building an identity that gives the website something real to say.</p>
-          <p className="bonus">Bonus: since the identity is already built, I can also hand you a few social media ideas that fit it.</p>
-        </div>
-      </section>
-
       <section className="wrap faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions people ask.</h2>
         {faqs.map((f) => (
@@ -125,20 +142,12 @@ export default function Home() {
         />
       </section>
 
-      <section id="consult" className="wrap consult-wrap" aria-labelledby="consult-title">
-        <div>
-          <h2 id="consult-title">Ready to build what&apos;s next?</h2>
-          <p>Book a free consultation. Tell me what you have in mind and we will talk about the best way to start.</p>
-        </div>
-        <Consult whatsapp={contact.whatsapp} />
-      </section>
-
-      <section id="contact" className="contact">
+      <section id="contact" className="contact" aria-labelledby="contact-title">
         <div className="wrap contact-grid">
           <div>
-            <h2>Something good starts with a conversation.</h2>
-            <p>Have a project in mind, or just feel like making something good together? My inbox is open.</p>
-            <a className="btn" href={`mailto:${contact.email}`}><LuMail aria-hidden="true" /> Let&apos;s talk <LuArrowUpRight aria-hidden="true" /></a>
+            <h2 id="contact-title">Something good starts with a conversation.</h2>
+            <p>Tell me what you have in mind and we will talk about the best way to start. Send it on WhatsApp or by email, whichever you prefer.</p>
+            <Consult whatsapp={contact.whatsapp} email={contact.email} />
             <div className="socials">
               <a className="wa" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="/icons/social-whatsapp.webp" alt="" width={56} height={56} loading="lazy" /></a>
               <a className="ig" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/icons/social-instagram.webp" alt="" width={56} height={56} loading="lazy" /></a>
