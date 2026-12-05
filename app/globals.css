@@ -272,3 +272,14 @@ img { max-width: 100%; height: auto; display: block; }
 
 .identity-note { margin: 22px 0 0; max-width: 60ch; color: var(--muted); }
 .symbols { display: block; width: 100%; height: auto; margin-top: 18px; border: 2px solid var(--ink); border-radius: 4px; }
+
+/* Logo colors, in the logo's order: coral, yellow, cobalt */
+.service-grid article::before { content: ''; display: block; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); margin-bottom: 14px; }
+.service-grid article:nth-child(3n+1)::before, .steps li:nth-child(3n+1) { --dot: var(--coral); }
+.service-grid article:nth-child(3n+2)::before, .steps li:nth-child(3n+2) { --dot: var(--yellow); }
+.service-grid article:nth-child(3n+3)::before, .steps li:nth-child(3n+3) { --dot: var(--cobalt); }
+.service-grid article::before { background: var(--dot); }
+.service-grid article:nth-child(3n+1) { --dot: var(--coral); }
+.service-grid article:nth-child(3n+2) { --dot: var(--yellow); }
+.service-grid article:nth-child(3n+3) { --dot: var(--cobalt); }
+.steps li { border-top: 6px solid var(--dot); }

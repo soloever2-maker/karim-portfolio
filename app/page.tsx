@@ -60,14 +60,14 @@ export default function Home() {
       <section id="services" className="wrap services" aria-labelledby="services-title">
         <h2 id="services-title">What I can do for you.</h2>
         <div className="service-grid">
-          <article><span className="n">01</span><h3>Brand identity</h3><p>Logo, colors, typography and tone of voice, built around the real business.</p></article>
-          <article><span className="n">02</span><h3>Website design</h3><p>A website that looks and feels like the brand, on desktop and on mobile.</p></article>
-          <article><span className="n">03</span><h3>Web development</h3><p>Fast, search-friendly sites built with Next.js, with an easy way to edit your content.</p></article>
+          <article><h3>Brand identity</h3><p>Logo, colors, typography and tone of voice, built around the real business.</p></article>
+          <article><h3>Website design</h3><p>A website that looks and feels like the brand, on desktop and on mobile.</p></article>
+          <article><h3>Web development</h3><p>Fast, search-friendly sites built with Next.js, with an easy way to edit your content.</p></article>
         </div>
         <ol className="steps" aria-label="How I work">
-          <li><b>1. Identity</b><span>We define who the brand is and how it looks.</span></li>
-          <li><b>2. Website</b><span>I design and build the site to match it.</span></li>
-          <li><b>3. Launch</b><span>We go live, and I stay close for what comes next.</span></li>
+          <li><b>Identity</b><span>We define who the brand is and how it looks.</span></li>
+          <li><b>Website</b><span>I design and build the site to match it.</span></li>
+          <li><b>Launch</b><span>We go live, and I stay close for what comes next.</span></li>
         </ol>
       </section>
 

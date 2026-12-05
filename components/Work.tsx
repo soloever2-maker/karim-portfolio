@@ -129,7 +129,6 @@ export function Work({ items }: { items: Project[] }) {
   const stop = () => { paused.current = true; };
   const go = () => { paused.current = false; };
   const tint = `color-mix(in srgb, ${list[active]?.color ?? BG} 30%, ${BG})`;
-  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section id="work" className="work" style={{ background: tint }} aria-label="Selected work">
@@ -145,7 +144,6 @@ export function Work({ items }: { items: Project[] }) {
         </div>
         <div className="work-meta">
           <span className="hint">Drag to explore</span>
-          <span className="counter" aria-live="polite">{pad(Math.min(active + 1, list.length))} / {pad(list.length)}</span>
         </div>
       </div>
       <div
