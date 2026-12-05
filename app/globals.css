@@ -258,11 +258,16 @@ img { max-width: 100%; height: auto; display: block; }
 @media (max-width: 820px) { .logo img { height: 46px; } }
 
 /* solo line: one line drawn down the page edge, with the three Solo dots */
-.solo-line { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 40; overflow: visible; }
-.solo-line path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-.solo-line .head { fill: var(--ink); }
-.solo-line .stop { stroke: var(--ink); stroke-width: 2; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+.solo-line { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 0; overflow: visible; }
+.solo-line path { fill: none; stroke: url(#solo-grad); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.solo-line .head { stroke: var(--bg); stroke-width: 2; }
+.solo-line .stop { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
 .solo-line .stop.on { transform: scale(1); }
+.solo-line.solo-top { z-index: 40; }
+.solo-line .handle { stroke-width: 1.5; }
+.solo-line .knob { fill: var(--bg); stroke-width: 1.5; }
+.solo-line .anchor { stroke-width: 2; }
+main > section, main > div, main > header { position: relative; z-index: 1; }
 @media print { .solo-line { display: none; } }
 
 .trail-track { align-items: center; }
