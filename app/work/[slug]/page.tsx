@@ -79,10 +79,12 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
       {p.story?.identity && (
         <section className="story wrap" aria-labelledby="story-identity">
           <h2 id="story-identity">The identity</h2>
-          <div className="story-identity">
-            <div className="story-logo" style={{ background: '#F4EFE5' }}>
-              <Image src={p.story.identity.logo} alt={`${p.name} logo`} width={p.story.identity.logoWidth} height={p.story.identity.logoHeight} sizes="260px" />
-            </div>
+          <div className={p.story.identity.logo ? 'story-identity' : 'story-identity no-logo'}>
+            {p.story.identity.logo && (
+              <div className="story-logo" style={{ background: '#F4EFE5' }}>
+                <Image src={p.story.identity.logo} alt={`${p.name} logo`} width={p.story.identity.logoWidth} height={p.story.identity.logoHeight} sizes="260px" />
+              </div>
+            )}
             <div>
               <ul className="swatches" aria-label="Brand palette">
                 {p.story.identity.palette.map((c) => (
@@ -98,6 +100,9 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
                   <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
                 ))}
               </ul>
+              {p.story.identity.pattern && (
+                <div className="pattern" role="img" aria-label={p.story.identity.pattern.label} style={{ backgroundImage: `url(${p.story.identity.pattern.src})` }} />
+              )}
             </div>
           </div>
         </section>

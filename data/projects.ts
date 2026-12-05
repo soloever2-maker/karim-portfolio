@@ -1,5 +1,5 @@
 export type Story = {
-  identity?: { logo: string; logoWidth: number; logoHeight: number; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
+  identity?: { logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
   site?: { points: string[]; mobile: string };
   app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
@@ -109,13 +109,30 @@ export const projects: Project[] = [
     seoTitle: 'Leley Camp: Nuweiba camp website design',
     name: 'Leley Camp',
     line: 'A digital experience inspired by the textures, colors, and spirit of Bedouin life in Nuweiba.',
-    categories: ['Website', 'Booking', 'Menu'],
+    categories: ['Identity', 'Website', 'Booking', 'Menu'],
     detail: 'A hospitality website in Nuweiba, Egypt, with Bedouin rug inspired textures, a booking flow and a food menu.',
     url: 'https://www.leleycamp.com',
     color: '#0F3A49',
     text: '#FBF6EC',
     image: '/work/leley-camp.webp',
     focus: '50% 0%',
+    story: {
+      identity: {
+        pattern: { src: '/work/leley-rug.svg', label: 'The Bedouin rug band' },
+        palette: [
+          { name: 'Deep Sea', hex: '#0F3A4A' },
+          { name: 'Reef', hex: '#1F8F98' },
+          { name: 'Desert Sand', hex: '#EFE4D2' },
+          { name: 'Bedouin Carpet', hex: '#9B2C2C' },
+          { name: 'Sinai Dawn', hex: '#C9A7A1' },
+        ],
+        fonts: [
+          { name: 'Fraunces', role: 'Headlines' },
+          { name: 'IBM Plex Sans Arabic', role: 'Body and Arabic' },
+          { name: 'Aref Ruqaa', role: 'Arabic headlines' },
+        ],
+      },
+    },
   },
   {
     slug: 'tima-silver',
@@ -195,13 +212,13 @@ export const concepts: Concept[] = [
   },
   {
     name: 'Outfit',
-    line: 'A clothing store brand. The identity comes first, then the website.',
+    line: 'A website and brand identity for a clothing store, in progress with the client.',
     url: null,
-    color: '#2B2B2B',
-    text: '#FBF6EC',
-    image: null,
+    color: '#121212',
+    text: '#F4F0E6',
+    image: '/work/outfit.webp',
     focus: '50% 0%',
-    status: 'Identity in progress',
+    status: 'In progress',
   },
 ];
 

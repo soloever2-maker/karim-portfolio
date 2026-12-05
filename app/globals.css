@@ -267,3 +267,5 @@ img { max-width: 100%; height: auto; display: block; }
 
 .trail-track { align-items: center; }
 .concept .badge + b { margin-top: 2px; }
+.story-identity.no-logo { grid-template-columns: 1fr; }
+.pattern { height: 28px; margin-top: 22px; border-radius: 4px; background-repeat: repeat-x; background-size: 32px 28px; border: 2px solid var(--ink); }
