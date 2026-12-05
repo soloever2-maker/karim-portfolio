@@ -5,6 +5,7 @@ import { LuArrowUpRight, LuMail } from 'react-icons/lu';
 import { Work } from '@/components/Work';
 import { Browser } from '@/components/Browser';
 import { published, concepts, contact } from '@/data/projects';
+import { faqs } from '@/lib/site';
 
 export default function Home() {
   return (
@@ -59,6 +60,26 @@ export default function Home() {
           <p>That&apos;s why I don&apos;t start with layouts or code. I start by understanding the business, finding its visual voice, and building an identity that gives the website something real to say.</p>
           <p className="bonus">Bonus: since the identity is already built, I can also hand you a few social media ideas that fit it.</p>
         </div>
+      </section>
+
+      <section className="wrap faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions people ask.</h2>
+        {faqs.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+            }),
+          }}
+        />
       </section>
 
       <section id="contact" className="contact">

@@ -1,0 +1,20 @@
+# Karim Rashad
+
+> Independent brand identity designer and Next.js web developer based in Cairo, Egypt. Builds the brand identity first, then a website that matches it. Works in English with clients worldwide. Social media is not a main service; content ideas are offered only as a bonus.
+
+## Selected work
+- Travel Legends Egypt: travel brand identity and a six-language website. https://travellegendsegypt.com
+- Nefertiti Retreats: retreat website with an Ankh-inspired introduction (website only). https://nefertitiretreats.com
+- Leley Camp: Bedouin camp website in Nuweiba with booking and menu. https://www.leleycamp.com
+- Tima Silver&more: jewelry catalog website. https://tima-silver.vercel.app
+- The Inner Meridian: identity evolution and website for a coaching client in Switzerland. https://www.theinnermeridian.com
+- Solo Retreats: Karim's own small-group retreat brand. https://solo-retreats.vercel.app
+
+## Concepts (not client work)
+- White Desert Trips: https://white-desert-trips-demo.vercel.app
+- ZAD Speciality Coffee: https://zad-site-nine.vercel.app
+
+## Contact
+- Email: Soloever2@gmail.com
+- LinkedIn: https://www.linkedin.com/in/kareem-rashad-93b258a2
+- Instagram: https://www.instagram.com/i_am_solo

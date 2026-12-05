@@ -9,12 +9,14 @@ export type Project = {
   text: string;
   image: string | null;
   focus: string;
+  seoTitle: string;
   own?: boolean;
 };
 
 export const projects: Project[] = [
   {
     slug: 'travel-legends-egypt',
+    seoTitle: 'Travel Legends Egypt: brand and website',
     name: 'Travel Legends Egypt',
     line: 'A distinctive travel identity and a multilingual digital experience inspired by the spirit of Egypt.',
     categories: ['Identity', 'Website', '6 languages'],
@@ -27,6 +29,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nefertiti-retreats',
+    seoTitle: 'Nefertiti Retreats: retreat website design',
     name: 'Nefertiti Retreats',
     line: 'A thoughtful digital experience for a retreat brand, shaped by calm visuals and a distinctive Ankh-inspired introduction.',
     categories: ['Website'],
@@ -39,6 +42,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'leley-camp',
+    seoTitle: 'Leley Camp: Nuweiba camp website design',
     name: 'Leley Camp',
     line: 'A digital experience inspired by the textures, colors, and spirit of Bedouin life in Nuweiba.',
     categories: ['Website', 'Booking', 'Menu'],
@@ -51,6 +55,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tima-silver',
+    seoTitle: 'Tima Silver: jewelry catalog website',
     name: 'Tima Silver&more',
     line: 'A calm and elegant digital catalog where every detail reflects the character of the jewelry brand.',
     categories: ['Identity', 'Catalog website'],
@@ -63,6 +68,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'the-inner-meridian',
+    seoTitle: 'The Inner Meridian: coaching website design',
     name: 'The Inner Meridian',
     line: 'A personal digital experience built around a signature line that connects the journey through the page.',
     categories: ['Identity evolution', 'Website'],
@@ -75,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'solo-retreats',
+    seoTitle: 'Solo Retreats: retreat brand and website',
     name: 'Solo Retreats',
     line: 'A small-group retreat brand with a sunset-inspired identity and a digital experience built around its spirit.',
     categories: ['Own brand', 'Identity', 'Website'],

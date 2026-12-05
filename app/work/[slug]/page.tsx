@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { LuArrowLeft, LuArrowUpRight } from 'react-icons/lu';
 import { Browser } from '@/components/Browser';
 import { published } from '@/data/projects';
+import { siteUrl, trim } from '@/lib/site';
 
 export function generateStaticParams() {
   return published.map((p) => ({ slug: p.slug }));
@@ -11,7 +12,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = published.find((x) => x.slug === slug);
-  return p ? { title: `${p.name} | Karim Rashad`, description: p.line } : {};
+  if (!p) return {};
+  const description = trim(`${p.line} A case study by Karim Rashad, Cairo.`);
+  return {
+    title: p.seoTitle,
+    description,
+    alternates: { canonical: `/work/${p.slug}` },
+    openGraph: { title: p.seoTitle, description, type: 'article' },
+  };
 }
 
 export default async function Case({ params }: { params: Promise<{ slug: string }> }) {
@@ -21,8 +29,31 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
   const p = published[i];
   const next = published[(i + 1) % published.length];
 
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        name: p.name,
+        description: p.detail,
+        url: `${siteUrl}/work/${p.slug}`,
+        image: `${siteUrl}${p.image}`,
+        sameAs: p.url,
+        creator: { '@id': `${siteUrl}/#karim` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: p.name, item: `${siteUrl}/work/${p.slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="case-hero" style={{ background: p.color, color: p.text }}>
         <div className="wrap">
           <Link href="/#work" className="back"><LuArrowLeft aria-hidden="true" /> All work</Link>
