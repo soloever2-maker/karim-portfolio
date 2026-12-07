@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Browser } from './Browser';
 import type { Project } from '@/data/projects';
+import { WORK_RETURN } from './TopOnLoad';
 
 const BG = '#FBF6EC';
 
@@ -40,9 +41,27 @@ export function Work({ items }: { items: Project[] }) {
   }, []);
 
   useEffect(() => {
+    // coming back from a project: show the same filter and the same card, and keep autoplay off
+    const back = window.__workReturn;
+    if (back) {
+      if (back.filter !== filter && FILTERS.some((f) => f.id === back.filter)) { setFilter(back.filter); return; }
+      window.__workReturn = undefined;
+      const i = Math.max(0, list.findIndex((p) => p.slug === back.slug));
+      stopped.current = true;
+      setActive(i);
+      goTo(i, false);
+      return;
+    }
     setActive(0);
     goTo(0, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter, goTo]);
+
+  const remember = (slug: string) => {
+    const work = document.getElementById('work');
+    const offset = work ? window.scrollY - (work.getBoundingClientRect().top + window.scrollY) : 0;
+    try { sessionStorage.setItem(WORK_RETURN, JSON.stringify({ slug, filter, offset })); } catch {}
+  };
 
   useEffect(() => {
     const el = scroller.current;
@@ -181,6 +200,7 @@ export function Work({ items }: { items: Project[] }) {
             draggable={false}
             style={{ background: p.color, color: p.text }}
             aria-label={`${p.name}, case study`}
+            onClick={() => remember(p.slug)}
           >
             <div className="card-visual">
               <Browser src={p.image!} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 820px) 80vw, 400px" priority={i < 3} />
