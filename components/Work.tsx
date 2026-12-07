@@ -20,9 +20,11 @@ const FILTERS = [
 export function Work({ items }: { items: Project[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
-  const resumeAt = useRef(0);
+  const stopped = useRef(false);
   const moved = useRef(false);
+  const activeRef = useRef(0);
   const [active, setActive] = useState(0);
+  activeRef.current = active;
   const [filter, setFilter] = useState('all');
 
   const list = useMemo(() => {
@@ -66,8 +68,11 @@ export function Work({ items }: { items: Project[] }) {
     let down = false;
     let startX = 0;
     let startLeft = 0;
+    let release = 0;
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      stopped.current = true;
+      window.clearTimeout(release);
       down = true;
       moved.current = false;
       startX = e.clientX;
@@ -75,6 +80,8 @@ export function Work({ items }: { items: Project[] }) {
     };
     const onMove = (e: PointerEvent) => {
       if (!down) return;
+      // the button was released somewhere we did not hear about: end the drag instead of following the mouse
+      if (e.buttons === 0) { onUp(); return; }
       const dx = e.clientX - startX;
       if (Math.abs(dx) > 5) {
         moved.current = true;
@@ -85,8 +92,8 @@ export function Work({ items }: { items: Project[] }) {
     const onUp = () => {
       if (!down) return;
       down = false;
-      el.classList.remove('dragging');
-      if (moved.current) {
+      if (!moved.current) { el.classList.remove('dragging'); return; }
+      {
         const mid = el.scrollLeft + el.clientWidth / 2;
         let best = 0;
         let dist = Infinity;
@@ -96,16 +103,26 @@ export function Work({ items }: { items: Project[] }) {
           if (d < dist) { dist = d; best = i; }
         });
         goTo(best);
+        // keep snapping off until the glide to the nearest card has finished, so the two never fight
+        release = window.setTimeout(() => el.classList.remove('dragging'), 450);
       }
     };
+    const onDragStart = (e: DragEvent) => e.preventDefault();
     const onClick = (e: MouseEvent) => {
       if (moved.current) { e.preventDefault(); e.stopPropagation(); moved.current = false; }
     };
     el.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    window.addEventListener('blur', onUp);
+    el.addEventListener('dragstart', onDragStart);
     el.addEventListener('click', onClick, true);
     return () => {
+      window.clearTimeout(release);
+      window.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('blur', onUp);
+      el.removeEventListener('dragstart', onDragStart);
       el.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
@@ -117,21 +134,16 @@ export function Work({ items }: { items: Project[] }) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduce.matches || list.length < 2) return;
     const id = window.setInterval(() => {
-      if (paused.current || Date.now() < resumeAt.current) return;
-      setActive((a) => {
-        const next = (a + 1) % list.length;
-        goTo(next);
-        return a;
-      });
+      if (stopped.current || paused.current || document.hidden) return;
+      goTo((activeRef.current + 1) % list.length);
     }, 4500);
     return () => window.clearInterval(id);
   }, [goTo, list.length]);
 
-  // Autoplay ends for good at the first real interaction.
+  // Hovering pauses autoplay; the first real interaction (drag, swipe, wheel, arrows, dots) ends it for good.
   const stop = () => { paused.current = true; };
-  const go = () => { paused.current = false; resumeAt.current = Date.now() + 5000; };
-  // any touch, drag or click pauses autoplay; it starts again after 5 quiet seconds
-  const end = () => { resumeAt.current = Date.now() + 5000; };
+  const go = () => { paused.current = false; };
+  const end = () => { stopped.current = true; };
   const step = (d: number) => { end(); const n = (active + d + list.length) % list.length; setActive(n); goTo(n); };
   const tint = `color-mix(in srgb, ${list[active]?.color ?? BG} 30%, ${BG})`;
 
@@ -144,7 +156,7 @@ export function Work({ items }: { items: Project[] }) {
       <div className="wrap work-bar">
         <div className="filters" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
-            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}><img src={`/icons/filter-${f.icon}.webp`} alt="" width={22} height={22} />{f.label}</button>
+            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => { end(); setFilter(f.id); }}><img src={`/icons/filter-${f.icon}.webp`} alt="" width={22} height={22} />{f.label}</button>
           ))}
         </div>
         <div className="work-meta">
@@ -157,7 +169,7 @@ export function Work({ items }: { items: Project[] }) {
         className="scroller"
         ref={scroller}
         onMouseEnter={stop} onMouseLeave={go} onFocus={stop} onBlur={go}
-        onTouchStart={end} onPointerDown={end}
+        onTouchStart={end} onPointerDown={end} onWheel={end}
         role="list"
       >
         {list.map((p, i) => (
@@ -170,36 +182,36 @@ export function Work({ items }: { items: Project[] }) {
             style={{ background: p.color, color: p.text }}
             aria-label={`${p.name}, case study`}
           >
-            {p.story?.identity && !p.story.identity.bottom && <IdentityBlock p={p} />}
-            <Browser src={p.image!} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 900px) 84vw, 560px" priority={i < 2} />
-            <div className="tags">{p.categories.map((c) => <span className="tag" key={c}>{c}</span>)}</div>
-            <h3>{p.name}</h3>
-            <p>{p.line}</p>
-            {p.story?.identity?.bottom && <IdentityBlock p={p} />}
+            <div className="card-visual">
+              <Browser src={p.image!} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 820px) 80vw, 400px" priority={i < 3} />
+              {p.story?.identity && <IdentityBadge p={p} />}
+            </div>
+            <div className="card-body">
+              <h3>{p.name}</h3>
+              <p>{p.line}</p>
+              <div className="card-foot">
+                <span className="card-cats">{p.categories.join(' · ')}</span>
+                {p.story?.identity && <span className="card-palette" aria-hidden="true">{p.story.identity.palette.slice(0, 5).map((c) => <span key={c.hex} style={{ background: c.hex }} />)}</span>}
+              </div>
+            </div>
           </Link>
         ))}
       </div>
       <div className="dots" role="group" aria-label="Choose project">
         {list.map((p, i) => (
-          <button key={p.slug} aria-label={`Show ${p.name}`} aria-current={i === active} onClick={() => goTo(i)} />
+          <button key={p.slug} aria-label={`Show ${p.name}`} aria-current={i === active} onClick={() => { end(); goTo(i); }} />
         ))}
       </div>
     </section>
   );
 }
 
-// Identity projects lead with the logo, pattern or symbols on the brand's own tile, with its palette beneath.
-function IdentityBlock({ p }: { p: Project }) {
+// Identity projects show their mark in a small round badge on the brand's own tile colour.
+function IdentityBadge({ p }: { p: Project }) {
   const id = p.story!.identity!;
   const tile = id.tile ?? '#F4EFE5';
-  return (
-    <div className={id.bottom ? 'card-id bottom' : 'card-id'} style={{ background: tile }}>
-      <div className="card-id-media">
-      {id.logo && <Image src={id.logo} alt="" width={id.logoWidth ?? 300} height={id.logoHeight ?? 300} sizes="200px" className="card-id-logo" />}
-      {!id.logo && id.symbols && <Image src={id.symbols.src} alt="" width={1280} height={256} sizes="520px" className="card-id-wide" />}
-      {!id.logo && !id.symbols && id.pattern && <div className="card-id-pattern" style={{ backgroundImage: `url(${id.pattern.src})` }} />}
-      </div>
-      <div className="card-id-palette" aria-hidden="true">{id.palette.map((c) => <span key={c.hex} style={{ background: c.hex }} />)}</div>
-    </div>
-  );
+  if (id.logo) return <span className="card-badge" style={{ background: tile }}><Image src={id.logo} alt="" width={id.logoWidth ?? 300} height={id.logoHeight ?? 300} sizes="80px" /></span>;
+  if (id.symbols) return <span className="card-badge wide" style={{ background: tile }}><Image src={id.symbols.src} alt="" width={1280} height={256} sizes="120px" /></span>;
+  if (id.pattern) return <span className="card-badge" style={{ background: tile, backgroundImage: `url(${id.pattern.src})`, backgroundSize: '64px 56px', backgroundPosition: 'center' }} />;
+  return null;
 }
