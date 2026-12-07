@@ -119,12 +119,14 @@ img { max-width: 100%; height: auto; display: block; }
 .card:focus-visible { outline-color: var(--ink); outline-offset: 5px; border-radius: var(--r-l); }
 .card h3 { font-size: 34px; }
 .card p { font-size: 16px; opacity: .92; }
-.card-id { position: relative; flex: none; height: 176px; border-radius: var(--r-m); overflow: hidden; display: grid; place-items: center; padding-bottom: 14px; }
+/* identity block: artwork on top, palette in its own row underneath so colours never cover the logo */
+.card-id { position: relative; flex: none; height: 190px; border-radius: var(--r-m); overflow: hidden; display: flex; flex-direction: column; }
+.card-id-media { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; padding: 14px 14px 8px; overflow: hidden; }
 .card-id.bottom { margin-top: auto; }
-.card-id-logo { height: 128px; width: auto; max-width: 70%; object-fit: contain; }
+.card-id-logo { position: absolute; inset: 14px 14px 8px; width: calc(100% - 28px); height: calc(100% - 22px); object-fit: contain; }
 .card-id-wide { width: 92%; height: auto; }
 .card-id-pattern { position: absolute; inset: 0; background-size: 96px 84px; background-position: center; }
-.card-id-palette { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; gap: 4px; height: 12px; }
+.card-id-palette { flex: none; display: flex; gap: 4px; height: 10px; margin: 0 14px 12px; }
 .card-id-palette span { flex: 1; border-radius: 6px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .22); border: 1px solid currentColor; }
@@ -318,7 +320,7 @@ main > section, main > div, main > header { position: relative; z-index: 1; }
   .work { padding: 40px 0 44px; }
   .card { padding: 20px; gap: 14px; }
   .card h3 { font-size: 26px; }
-  .card-id { height: 140px; }
+  .card-id { height: 160px; }
   .approach { padding: 44px 24px 20px; }
   .concepts { padding: 44px 0; }
   .about { padding: 44px 24px; gap: 30px; }

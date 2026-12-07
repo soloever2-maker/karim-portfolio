@@ -194,9 +194,11 @@ function IdentityBlock({ p }: { p: Project }) {
   const tile = id.tile ?? '#F4EFE5';
   return (
     <div className={id.bottom ? 'card-id bottom' : 'card-id'} style={{ background: tile }}>
+      <div className="card-id-media">
       {id.logo && <Image src={id.logo} alt="" width={id.logoWidth ?? 300} height={id.logoHeight ?? 300} sizes="200px" className="card-id-logo" />}
       {!id.logo && id.symbols && <Image src={id.symbols.src} alt="" width={1280} height={256} sizes="520px" className="card-id-wide" />}
       {!id.logo && !id.symbols && id.pattern && <div className="card-id-pattern" style={{ backgroundImage: `url(${id.pattern.src})` }} />}
+      </div>
       <div className="card-id-palette" aria-hidden="true">{id.palette.map((c) => <span key={c.hex} style={{ background: c.hex }} />)}</div>
     </div>
   );
