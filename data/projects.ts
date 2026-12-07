@@ -244,13 +244,34 @@ export const projects: Project[] = [
     name: 'Solo Retreats',
     line: 'A small-group retreat brand with a sunset-inspired identity and a digital experience built around its spirit.',
     categories: ['Own brand', 'Identity', 'Website'],
-    detail: 'My own small-group retreats brand, with a wordmark whose "o" is a setting sun.',
+    detail: 'My own small-group retreats brand: a small figure walking towards a setting sun, and a wordmark whose "o" is that sun going down. Pine green, desert sand and a warm amber, with a calm serif for the headlines.',
     url: 'https://solo-retreats.vercel.app',
-    color: '#E0A25A',
-    text: '#231F20',
+    color: '#D69C55',
+    text: '#24332D',
     image: '/work/solo-retreats.webp',
     focus: '0% 0%',
     own: true,
+    story: {
+      identity: {
+        tile: '#F6F3ED',
+        logo: '/work/solo-retreats-mark.svg',
+        logoWidth: 100,
+        logoHeight: 100,
+        palette: [
+          { name: 'Pine', hex: '#26473D' },
+          { name: 'Amber', hex: '#D69C55' },
+          { name: 'Clay', hex: '#8F5526' },
+          { name: 'Dune', hex: '#E7E1D5' },
+          { name: 'Sand', hex: '#F6F3ED' },
+          { name: 'Ink', hex: '#24332D' },
+        ],
+        fonts: [
+          { name: 'Newsreader', role: 'Headlines' },
+          { name: 'Figtree', role: 'Body' },
+          { name: 'IBM Plex Sans Arabic', role: 'Arabic' },
+        ],
+      },
+    },
   },
 ];
 
