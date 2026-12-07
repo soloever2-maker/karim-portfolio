@@ -221,11 +221,12 @@ img { max-width: 100%; height: auto; display: block; }
 .case-hero .wrap { display: grid; gap: 30px; }
 .case-hero h1 { font-size: clamp(38px, 6vw, 70px); margin: 14px 0; }
 .case-hero .lead { font-size: 21px; max-width: 640px; }
-.case-tile { position: relative; min-height: 300px; border-radius: var(--r-l); overflow: hidden; display: grid; place-items: center; padding: 36px 36px 56px; }
-.case-tile img { max-height: 230px; width: auto; max-width: 100%; object-fit: contain; }
-.case-tile .wide { width: 100%; max-height: none; }
+.case-tile { position: relative; min-height: 300px; border-radius: var(--r-l); overflow: hidden; display: flex; flex-direction: column; }
+.case-tile-media { position: relative; flex: 1; min-height: 240px; display: grid; place-items: center; padding: 28px 28px 14px; overflow: hidden; }
+.case-tile-media img { position: relative; max-height: 230px; width: auto; max-width: 100%; object-fit: contain; }
+.case-tile-media .wide { width: 100%; max-height: none; }
 .case-tile-pattern { position: absolute; inset: 0; background-size: 128px 112px; background-position: center; }
-.case-tile-palette { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; gap: 6px; height: 16px; }
+.case-tile-palette { flex: none; display: flex; gap: 6px; height: 14px; margin: 0 24px 20px; }
 .case-tile-palette span { flex: 1; border-radius: 8px; }
 .facts { padding: 28px 24px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
 .facts div { border-top: 2px solid var(--ink); padding-top: 10px; }

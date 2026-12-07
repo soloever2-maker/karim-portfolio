@@ -79,9 +79,11 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
             </div>
             {lead && id && (
               <div className="case-tile" style={{ background: tileBg }}>
+                <div className="case-tile-media">
                 {id.pattern && <div className="case-tile-pattern" role="img" aria-label={id.pattern.label} style={{ backgroundImage: `url(${id.pattern.src})` }} />}
                 {id.logo && <Image src={id.logo} alt={`${p.name} logo`} width={id.logoWidth ?? 400} height={id.logoHeight ?? 400} sizes="320px" priority />}
                 {!id.logo && id.symbols && <img className="wide" src={id.symbols.src} alt={id.symbols.label} width={1280} height={256} />}
+                </div>
                 <div className="case-tile-palette" aria-hidden="true">{id.palette.map((c) => <span key={c.hex} style={{ background: c.hex }} />)}</div>
               </div>
             )}
