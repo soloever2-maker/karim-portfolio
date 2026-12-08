@@ -244,6 +244,7 @@ img { max-width: 100%; height: auto; display: block; }
 .case-body { padding: 50px 24px 20px; max-width: 760px; }
 .case-body h2 { font-size: 30px; margin-bottom: 12px; }
 .case-body p { color: var(--muted); }
+.case-body p + p { margin-top: 14px; }
 .case-close { margin-top: 30px; }
 .case-close .wrap { display: flex; flex-wrap: wrap; gap: 14px; padding-top: 30px; padding-bottom: 40px; align-items: center; }
 .case-close p { flex: 1 1 100%; font-family: var(--font-display-stack); font-size: clamp(24px, 3.5vw, 36px); font-weight: 600; line-height: 1.1; }

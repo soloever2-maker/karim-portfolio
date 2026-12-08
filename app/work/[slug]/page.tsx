@@ -100,6 +100,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
       <div className="wrap case-body">
         <h2>The project</h2>
         <p>{p.detail}</p>
+        {p.body?.map((t) => <p key={t}>{t}</p>)}
       </div>
       {id && (
         <section className="story wrap" aria-labelledby="story-identity">

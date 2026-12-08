@@ -10,6 +10,7 @@ export type Project = {
   line: string;
   categories: string[];
   detail: string;
+  body?: string[];
   url: string;
   color: string;
   text: string;
@@ -129,6 +130,12 @@ export const projects: Project[] = [
     line: 'A thoughtful digital experience for a retreat brand, shaped by calm visuals and a distinctive Ankh-inspired introduction.',
     categories: ['Website'],
     detail: 'A plum and cream website that opens with an Ankh-inspired scroll introduction.',
+    body: [
+      'The goal was to make visitors feel they are stepping into a different world the moment the site opens, not landing on just another retreat booking page.',
+      'That is why the introduction works differently. Before anything else appears, an Ankh-inspired scroll sequence sets the mood and invites people in.',
+      'The brand identity gave the site its own look. The plum, gold and mint palette and the Ankh carry through every page, so it feels like Nefertiti and nothing else.',
+      'The hardest part was explaining the services. We solved it with a clear design, a clear journey from the first page to booking, and very plain wording, so a visitor always knows what is offered and what to do next.',
+    ],
     url: 'https://nefertitiretreats.com',
     color: '#7E3560',
     text: '#FBF6EC',
@@ -162,6 +169,12 @@ export const projects: Project[] = [
     line: 'A digital experience inspired by the textures, colors, and spirit of Bedouin life in Nuweiba.',
     categories: ['Identity', 'Website', 'Booking', 'Menu'],
     detail: 'A hospitality website in Nuweiba, Egypt, with Bedouin rug inspired textures, a booking flow and a food menu.',
+    body: [
+      'Leley Camp needed to look like itself. The place had a warm, family feeling, but its identity was hard to put across, so we built a friendly new one with colors taken straight from its setting: the deep sea, the reef, the desert sand and the red of a Bedouin carpet.',
+      'The website had to make guests feel they are coming to a place like them, somewhere relaxed and familiar where they belong, before they even arrive.',
+      'Then came the menu. Guests should not have to leave their cabin and walk to the buffet to ask for food or a coffee. With the digital menu they order everything from bed, so the stay stays quiet and fully restful.',
+      'The site was also built for search, so travelers from abroad can find the camp on Google. It worked: Leley Camp now gets foreign guests through the website.',
+    ],
     url: 'https://www.leleycamp.com',
     color: '#0F3A49',
     text: '#FBF6EC',
