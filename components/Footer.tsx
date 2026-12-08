@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { published, contact } from '@/data/projects';
 import { CairoClock, Swatch } from './FootBits';
 
@@ -18,7 +19,7 @@ export function Footer() {
         <div className="foot-top">
           <div className="foot-brand">
             <Link href="/" className="foot-mark" aria-label="Solo by Karim Rashad, home">
-              <span className="dots" aria-hidden="true"><i /><i /><i /></span>Solo
+              <Image src="/img/logo.webp" alt="Solo, Karim Rashad" width={690} height={200} sizes="240px" />
             </Link>
             <p className="foot-line">Brand identities and the websites that grow out of them. Made by one person in Cairo, for brands anywhere.</p>
             <CairoClock />
