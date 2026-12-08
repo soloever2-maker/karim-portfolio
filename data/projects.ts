@@ -276,6 +276,12 @@ export const projects: Project[] = [
     line: 'A small-group retreat brand with a sunset-inspired identity and a digital experience built around its spirit.',
     categories: ['Own brand', 'Identity', 'Website'],
     detail: 'My own small-group retreats brand: a small figure walking towards a setting sun, and a wordmark whose "o" is that sun going down. Pine green, desert sand and a warm amber, with a calm serif for the headlines.',
+    body: [
+      'I wanted to run a different kind of retreat: a trip that feels special, full of small details, where people also get to meet new people.',
+      'From the start I made it clear that we travel with trusted partners, for transport and for the camps, and only to well-known places, never to unknown spots.',
+      'Comfort was planned on purpose. The buses are very comfortable, and we never fill a bus completely: there are always one or two empty seats, so anyone who wants to rest or stretch out can sit as they like.',
+      'People loved it, and the reviews of the retreats have been amazing.',
+    ],
     url: 'https://solo-retreats.vercel.app',
     color: '#D69C55',
     text: '#24332D',
