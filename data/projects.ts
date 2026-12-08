@@ -33,6 +33,12 @@ export const projects: Project[] = [
     line: 'A calm, sage and terracotta identity for a ladies-only yoga and wellness studio, carried through its website and its booking apps.',
     categories: ['Identity', 'Website', 'App'],
     detail: 'The full brand for a ladies-only yoga, fitness and wellness studio in Egypt: the identity, an Arabic-first website with an English switch, and booking apps on the App Store and Google Play.',
+    body: [
+      'The first big question was whether to build a website or an app. Before answering it we had to be clear on what the studio needed to do and who it was really serving.',
+      'Defining the audience settled it. The coach is a yoga teacher who wears the hijab, and the studio is made for women, so every decision was shaped around them.',
+      'We decided to build both, because the studio needed both: a website people find and trust, and an app clients use every week to book.',
+      'The result is a very feminine app that draws women in and still carries the coach\'s own identity. Clients love it, and the app has been a real success.',
+    ],
     url: 'https://enjy-flow-wa.vercel.app',
     color: '#35483E',
     text: '#F4EFE5',
