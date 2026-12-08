@@ -2,6 +2,8 @@
 
 > Independent brand identity designer and Next.js web developer based in Cairo, Egypt. Builds the brand identity first, then a website that matches it. Works in English with clients worldwide. Social media is not a main service; content ideas are offered only as a bonus.
 
+Website: https://madebykarim.com
+
 ## Selected work
 - Travel Legends Egypt: travel brand identity and a six-language website. https://travellegendsegypt.com
 - Nefertiti Retreats: retreat website with an Ankh-inspired introduction (website only). https://nefertitiretreats.com
