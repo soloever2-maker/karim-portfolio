@@ -3,6 +3,8 @@ import { fraunces, dmSans } from './fonts';
 import './globals.css';
 import { siteUrl } from '@/lib/site';
 import { contact } from '@/data/projects';
+import { Footer } from '@/components/Footer';
+import { Analytics } from '@vercel/analytics/next';
 
 const description =
   'Karim Rashad is an independent brand identity designer and Next.js web developer in Cairo, Egypt. Identity first, then a website built to match.';
@@ -63,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         {children}
+        <Footer />
+        <Analytics />
       </body>
     </html>
   );

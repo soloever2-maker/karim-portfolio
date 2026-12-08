@@ -121,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap faq" aria-labelledby="faq-title">
+      <section id="faq" className="wrap faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions people ask.</h2>
         {faqs.map((f) => (
           <details key={f.q}>
@@ -159,7 +159,6 @@ export default function Home() {
           </div>
         </div>
         <p className="slogan" aria-hidden="true">Identity first. Then the website.</p>
-        <p className="foot">© {new Date().getFullYear()} Karim Rashad · Cairo, Egypt</p>
       </section>
     </main>
   );
