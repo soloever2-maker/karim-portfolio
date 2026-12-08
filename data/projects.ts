@@ -27,7 +27,7 @@ export const projects: Project[] = [
     slug: 'align-with-enjy',
     status: 'Live',
     sector: 'Wellness',
-    seoTitle: 'Align with Enjy: brand identity, website and apps',
+    seoTitle: 'Align with Enjy: yoga brand, website, apps',
     name: 'Align with Enjy',
     line: 'A calm, sage and terracotta identity for a ladies-only yoga and wellness studio, carried through its website and its booking apps.',
     categories: ['Identity', 'Website', 'App'],

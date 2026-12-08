@@ -1,20 +1,33 @@
 # Karim Rashad
 
-> Independent brand identity designer and Next.js web developer based in Cairo, Egypt. Builds the brand identity first, then a website that matches it. Works in English with clients worldwide. Social media is not a main service; content ideas are offered only as a bonus.
+> Independent brand identity designer and Next.js web developer based in Cairo, Egypt (also spelled Kareem Rashad; brand name "Solo"). Builds the brand identity first, then a website that matches it. Works in English with clients worldwide. Social media is not a main service; content ideas are offered only as a bonus.
 
 Website: https://madebykareem.com
 
-## Selected work
-- Travel Legends Egypt: travel brand identity and a six-language website. https://travellegendsegypt.com
-- Nefertiti Retreats: retreat website with an Ankh-inspired introduction (website only). https://nefertitiretreats.com
-- Leley Camp: Bedouin camp website in Nuweiba with booking and menu. https://www.leleycamp.com
+## Services
+- Brand identity design: logo, color palette, typography and tone of voice.
+- Website design and development, usually with Next.js, including multi-language sites, booking flows and menus.
+- Mobile booking apps, when a brand needs them.
+- Specialties: travel and tour companies, retreats, camps, wellness studios and personal brands.
+
+## Case studies
+- [Align with Enjy](https://madebykareem.com/work/align-with-enjy): identity, Arabic-first website and booking apps for a ladies-only yoga and wellness studio in Egypt.
+- [Travel Legends Egypt](https://madebykareem.com/work/travel-legends-egypt): travel brand identity and a six-language website. Live site: https://travellegendsegypt.com
+- [Nefertiti Retreats](https://madebykareem.com/work/nefertiti-retreats): retreat website with an Ankh-inspired introduction (website only). Live site: https://nefertitiretreats.com
+- [Leley Camp](https://madebykareem.com/work/leley-camp): Bedouin camp website in Nuweiba with booking and menu. Live site: https://www.leleycamp.com
+- [The Inner Meridian](https://madebykareem.com/work/the-inner-meridian): identity evolution and website for a coaching client in Switzerland. Live site: https://www.theinnermeridian.com
+- [Solo Retreats](https://madebykareem.com/work/solo-retreats): Karim's own small-group retreat brand. Live site: https://solo-retreats.vercel.app
+
+## Other work
 - Tima Silver&more: jewelry catalog website. https://tima-silver.vercel.app
-- The Inner Meridian: identity evolution and website for a coaching client in Switzerland. https://www.theinnermeridian.com
-- Solo Retreats: Karim's own small-group retreat brand. https://solo-retreats.vercel.app
 
 ## Concepts (not client work)
 - White Desert Trips: https://white-desert-trips-demo.vercel.app
 - ZAD Speciality Coffee: https://zad-site-nine.vercel.app
+
+## Common questions
+- Why identity before the website? When the identity comes first, the colors, logo and voice are already decided, so the site feels like the brand instead of a template and needs fewer rounds of changes.
+- Does he work with clients outside Egypt? Yes, in English. Examples: a coaching client in Switzerland and a travel brand published in six languages.
 
 ## Contact
 - Email: Soloever2@gmail.com
