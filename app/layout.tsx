@@ -27,6 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
+  verification: { other: { 'msvalidate.01': 'A4A6A73C6832AA47BEEFE7C40ECF3667' } },
 };
 
 const person = {
