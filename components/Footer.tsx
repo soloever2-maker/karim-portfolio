@@ -30,7 +30,7 @@ export function Footer() {
         <nav className="foot-cols" aria-label="Footer">
           <div>
             <h2>Work</h2>
-            <ul>{published.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.name}</Link></li>)}</ul>
+            <ul className="foot-work">{published.map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}><span className="pdot" style={{ background: p.color }} aria-hidden="true" />{p.name}</Link></li>)}</ul>
           </div>
           <div>
             <h2>Studio</h2>
