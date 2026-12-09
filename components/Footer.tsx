@@ -18,8 +18,8 @@ export function Footer() {
       <div className="wrap">
         <div className="foot-top">
           <div className="foot-brand">
-            <Link href="/" className="foot-mark" aria-label="Solo by Karim Rashad, home">
-              <Image src="/img/logo.webp" alt="Solo, Karim Rashad" width={690} height={200} sizes="240px" />
+            <Link href="/" className="foot-mark" aria-label="Solo by Kareem Rashad, home">
+              <Image src="/img/logo.webp" alt="Solo, Kareem Rashad" width={690} height={200} sizes="240px" />
             </Link>
             <p className="foot-line">Brand identities and the websites that grow out of them. Made by one person in Cairo, for brands anywhere.</p>
             <CairoClock />
@@ -36,7 +36,7 @@ export function Footer() {
             <h2>Studio</h2>
             <ul>
               <li><Link href="/#approach">How I work</Link></li>
-              <li><Link href="/#about">About Karim</Link></li>
+              <li><Link href="/#about">About Kareem</Link></li>
               <li><Link href="/#faq">Questions</Link></li>
               <li><Link href="/#contact">Free consultation</Link></li>
             </ul>
@@ -76,7 +76,7 @@ export function Footer() {
         </section>
 
         <div className="foot-bottom">
-          <p>© {year} Karim Rashad · Cairo, Egypt</p>
+          <p>© {year} Kareem Rashad · Cairo, Egypt</p>
           <a href="#" className="to-top">Back to top ↑</a>
         </div>
       </div>

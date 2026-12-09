@@ -20,7 +20,7 @@ export default function Terms() {
         'Every real project gets its own written agreement.',
       ]}
       sections={[
-        { h: 'About these terms', p: ['These terms cover your use of madebykareem.com, the portfolio of Karim Rashad in Cairo, Egypt. By using the site you accept them.'] },
+        { h: 'About these terms', p: ['These terms cover your use of madebykareem.com, the portfolio of Kareem Rashad in Cairo, Egypt. By using the site you accept them.'] },
         { h: 'The work shown here', p: [
           'The logos, names and designs of client projects belong to the clients. They appear here as examples of my work.',
           'The text, illustrations, photos and code of this site are mine. You are welcome to share links, but please do not copy, resell or present the work as your own.',

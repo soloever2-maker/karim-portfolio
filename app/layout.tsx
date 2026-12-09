@@ -7,22 +7,22 @@ import { Footer } from '@/components/Footer';
 import { Analytics } from '@vercel/analytics/next';
 
 const description =
-  'Karim Rashad is an independent brand identity designer and Next.js web developer in Cairo, Egypt. Identity first, then a website built to match.';
+  'Kareem Rashad is an independent brand identity designer and Next.js web developer in Cairo, Egypt. Identity first, then a website built to match.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Karim Rashad | Brand Identity & Web Design, Cairo',
-    template: '%s | Karim Rashad',
+    default: 'Kareem Rashad | Brand Identity & Web Design, Cairo',
+    template: '%s | Kareem Rashad',
   },
   description,
   alternates: { canonical: '/' },
   keywords: ['brand identity designer Cairo', 'web designer Egypt', 'Next.js developer Egypt', 'travel website design', 'retreat website design'],
   openGraph: {
-    title: 'Karim Rashad | Brand Identity & Web Design, Cairo',
+    title: 'Kareem Rashad | Brand Identity & Web Design, Cairo',
     description,
     type: 'website',
-    siteName: 'Karim Rashad',
+    siteName: 'Kareem Rashad',
     locale: 'en_US',
   },
   twitter: { card: 'summary_large_image' },
@@ -36,8 +36,8 @@ const person = {
     {
       '@type': 'Person',
       '@id': `${siteUrl}/#karim`,
-      name: 'Karim Rashad',
-      alternateName: 'Kareem Rashad',
+      name: 'Kareem Rashad',
+      alternateName: ['Karim Rashad', 'كريم رشاد'],
       jobTitle: 'Brand identity designer and web developer',
       url: siteUrl,
       email: contact.email,
@@ -48,7 +48,7 @@ const person = {
     {
       '@type': 'ProfessionalService',
       '@id': `${siteUrl}/#service`,
-      name: 'Karim Rashad, brand identity and web design',
+      name: 'Kareem Rashad, brand identity and web design',
       url: siteUrl,
       image: `${siteUrl}/opengraph-image.png`,
       provider: { '@id': `${siteUrl}/#karim` },
@@ -56,7 +56,7 @@ const person = {
       address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
       serviceType: ['Brand identity design', 'Website design and development'],
     },
-    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: siteUrl, name: 'Karim Rashad', inLanguage: 'en', publisher: { '@id': `${siteUrl}/#karim` } },
+    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: siteUrl, name: 'Kareem Rashad', inLanguage: 'en', publisher: { '@id': `${siteUrl}/#karim` } },
   ],
 };
 

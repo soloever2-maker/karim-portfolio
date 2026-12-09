@@ -4,7 +4,7 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL ? productionUrl : 'http://localhost:3000');
 
-export const siteName = 'Karim Rashad';
+export const siteName = 'Kareem Rashad';
 
 export function trim(text: string, max = 160) {
   if (text.length <= max) return text;
@@ -14,7 +14,7 @@ export function trim(text: string, max = 160) {
 
 export const faqs = [
   {
-    q: 'What does Karim Rashad do?',
+    q: 'What does Kareem Rashad do?',
     a: "I'm an independent designer and developer based in Cairo, Egypt. I build brand identities and the websites that go with them, so the logo, colors and tone of voice are decided before the first page is designed. The websites are usually built with Next.js.",
   },
   {

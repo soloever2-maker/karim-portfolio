@@ -4,8 +4,8 @@ import { useState } from 'react';
 export function Consult({ whatsapp, email }: { whatsapp: string; email: string }) {
   const [idea, setIdea] = useState('');
   const text = idea.trim()
-    ? `Hi Karim, I'd like a free consultation. About my project: ${idea.trim()}`
-    : "Hi Karim, I'd like a free consultation about my project.";
+    ? `Hi Kareem, I'd like a free consultation. About my project: ${idea.trim()}`
+    : "Hi Kareem, I'd like a free consultation about my project.";
   const waHref = `${whatsapp}?text=${encodeURIComponent(text)}`;
   const mailHref = `mailto:${email}?subject=${encodeURIComponent('Free consultation')}&body=${encodeURIComponent(text)}`;
   return (

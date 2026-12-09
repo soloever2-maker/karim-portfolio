@@ -20,7 +20,7 @@ export default function Privacy() {
         'Your messages stay between us. I never sell or share them.',
       ]}
       sections={[
-        { h: 'Who is behind this site', p: ['This is the portfolio of Karim Rashad, an independent designer and developer in Cairo, Egypt. I am the one responsible for your data here, and the only person who reads your messages.'] },
+        { h: 'Who is behind this site', p: ['This is the portfolio of Kareem Rashad, an independent designer and developer in Cairo, Egypt. I am the one responsible for your data here, and the only person who reads your messages.'] },
         { h: 'What I collect', p: [
           'Anonymous visit statistics through Vercel Web Analytics: which pages are viewed, the country, the type of device and browser, and the site that sent you. It uses no cookies and does not identify you or follow you across sites.',
           'Like every website, the hosting provider (Vercel) keeps short technical logs, such as IP addresses, to keep the site running and safe.',

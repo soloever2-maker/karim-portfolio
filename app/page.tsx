@@ -11,7 +11,7 @@ import { LoopVideo } from '@/components/LoopVideo';
 import { published, concepts, contact } from '@/data/projects';
 import { faqs } from '@/lib/site';
 
-// Identity artefacts only, from projects where the identity was designed by Karim.
+// Identity artefacts only, from projects where the identity was designed by Kareem.
 const trail: TrailItem[] = published.flatMap((p): TrailItem[] => {
   const id = p.story?.identity;
   if (!id) return [];
@@ -30,7 +30,7 @@ export default function Home() {
       <PullCord />
       <div className="wrap">
         <nav className="nav" aria-label="Main">
-          <Link href="/" className="logo" aria-label="Solo by Karim Rashad, home"><Image src="/img/logo.webp" alt="Solo, Karim Rashad" width={690} height={200} priority sizes="200px" /></Link>
+          <Link href="/" className="logo" aria-label="Solo by Kareem Rashad, home"><Image src="/img/logo.webp" alt="Solo, Kareem Rashad" width={690} height={200} priority sizes="200px" /></Link>
           <div className="nav-links">
             <a href="#work">Work</a>
             <a href="#approach">Approach</a>
@@ -40,7 +40,7 @@ export default function Home() {
 
         <header className="hero">
           <div className="hero-text">
-            <p className="eyebrow">Hi, I&apos;m Karim, a brand identity designer and web developer living in <u>Cairo</u>, <u>Egypt</u>.</p>
+            <p className="eyebrow">Hi, I&apos;m Kareem, a brand identity designer and web developer living in <u>Cairo</u>, <u>Egypt</u>.</p>
             <h1>
               I design{' '}
               <span className="thumb ta" aria-hidden="true"><Image src="/img/palette.webp" alt="" width={1100} height={1365} sizes="120px" /></span>{' '}
@@ -53,7 +53,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-photo">
-            <Image src="/img/hero-juggle.webp" alt="Cartoon portrait of Karim Rashad juggling a palette, a website and a logo" width={1100} height={1365} priority sizes="(max-width: 820px) 80vw, 400px" />
+            <Image src="/img/hero-juggle.webp" alt="Cartoon portrait of Kareem Rashad juggling a palette, a website and a logo" width={1100} height={1365} priority sizes="(max-width: 820px) 80vw, 400px" />
           </div>
         </header>
       </div>
@@ -88,7 +88,7 @@ export default function Home() {
 
       <section id="about" className="wrap about">
         <div className="about-img">
-          <Image src="/img/about-photo.webp" alt="Portrait of Karim Rashad" width={1100} height={825} sizes="(max-width: 820px) 90vw, 420px" />
+          <Image src="/img/about-photo.webp" alt="Portrait of Kareem Rashad" width={1100} height={825} sizes="(max-width: 820px) 90vw, 420px" />
         </div>
         <div>
           <p className="pull">A website should feel like the brand behind it.</p>
@@ -155,7 +155,7 @@ export default function Home() {
             </div>
           </div>
           <div className="contact-img">
-            <Image src="/img/lets-talk.webp" alt="Karim inviting you to talk" width={1100} height={1365} sizes="(max-width: 820px) 90vw, 440px" />
+            <Image src="/img/lets-talk.webp" alt="Kareem inviting you to talk" width={1100} height={1365} sizes="(max-width: 820px) 90vw, 440px" />
           </div>
         </div>
         <p className="slogan" aria-hidden="true">Identity first. Then the website.</p>

@@ -1,4 +1,4 @@
-# Karim Rashad
+# Kareem Rashad
 
 > Independent brand identity designer and Next.js web developer based in Cairo, Egypt (also spelled Kareem Rashad; brand name "Solo"). Builds the brand identity first, then a website that matches it. Works in English with clients worldwide. Social media is not a main service; content ideas are offered only as a bonus.
 
@@ -16,7 +16,7 @@ Website: https://madebykareem.com
 - [Nefertiti Retreats](https://madebykareem.com/work/nefertiti-retreats): retreat website with an Ankh-inspired introduction (website only). Live site: https://nefertitiretreats.com
 - [Leley Camp](https://madebykareem.com/work/leley-camp): Bedouin camp website in Nuweiba with booking and menu. Live site: https://www.leleycamp.com
 - [The Inner Meridian](https://madebykareem.com/work/the-inner-meridian): identity evolution and website for a coaching client in Switzerland. Live site: https://www.theinnermeridian.com
-- [Solo Retreats](https://madebykareem.com/work/solo-retreats): Karim's own small-group retreat brand. Live site: https://solo-retreats.vercel.app
+- [Solo Retreats](https://madebykareem.com/work/solo-retreats): Kareem's own small-group retreat brand. Live site: https://solo-retreats.vercel.app
 
 ## Other work
 - Tima Silver&more: jewelry catalog website. https://tima-silver.vercel.app

@@ -17,16 +17,16 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: bg, color: fg, padding: 72 }}>
-        <div style={{ display: 'flex', fontSize: 30, opacity: 0.85 }}>{p ? p.categories.join('  ·  ') : 'Karim Rashad'}</div>
+        <div style={{ display: 'flex', fontSize: 30, opacity: 0.85 }}>{p ? p.categories.join('  ·  ') : 'Kareem Rashad'}</div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.05, display: 'flex' }}>{p?.name ?? 'Karim Rashad'}</div>
+          <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 1.05, display: 'flex' }}>{p?.name ?? 'Kareem Rashad'}</div>
           <div style={{ display: 'flex', gap: 14, marginTop: 36 }}>
             {palette.map((c) => (
               <div key={c.hex} style={{ width: 84, height: 84, borderRadius: 20, background: c.hex, display: 'flex' }} />
             ))}
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 30 }}>Karim Rashad · Brand identity and websites, Cairo</div>
+        <div style={{ display: 'flex', fontSize: 30 }}>Kareem Rashad · Brand identity and websites, Cairo</div>
       </div>
     ),
     size,

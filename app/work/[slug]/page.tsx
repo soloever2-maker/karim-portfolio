@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = published.find((x) => x.slug === slug);
   if (!p) return {};
-  const description = trim(`${p.line} A case study by Karim Rashad, Cairo.`);
+  const description = trim(`${p.line} A case study by Kareem Rashad, Cairo.`);
   return {
     title: p.seoTitle,
     description,
