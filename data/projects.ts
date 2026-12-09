@@ -239,7 +239,7 @@ export const projects: Project[] = [
       'The first thing the coach told me was: this website does not look like me.',
       'Through our conversations and the ideas we shaped together, we built a website that expresses who she is: her own identity and the tone she wants people to hear.',
       'Out of that came The Inner Meridian Line, or simply The Inner Line. It is how the site speaks to clients, showing that we understand their problems and the weight they carry, and that we are reaching out a hand to anyone who needs help.',
-      'It worked. The feedback from her clients, and from the coach herself, has been very, very good.',
+      'The coach loves the design exactly as it is now.',
     ],
     url: 'https://www.theinnermeridian.com',
     color: '#A94B35',
