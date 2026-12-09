@@ -241,7 +241,7 @@ export const projects: Project[] = [
       'Out of that came The Inner Meridian Line, or simply The Inner Line. It is how the site speaks to clients, showing that we understand their problems and the weight they carry, and that we are reaching out a hand to anyone who needs help.',
       'The coach loves the design exactly as it is now.',
     ],
-    url: 'https://www.theinnermeridian.com',
+    url: 'https://the-inner-meridian.vercel.app/',
     color: '#A94B35',
     text: '#FBF6EC',
     image: '/work/inner-meridian.webp',

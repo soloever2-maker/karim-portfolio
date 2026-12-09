@@ -15,7 +15,7 @@ Website: https://madebykareem.com
 - [Travel Legends Egypt](https://madebykareem.com/work/travel-legends-egypt): travel brand identity and a six-language website. Live site: https://travellegendsegypt.com
 - [Nefertiti Retreats](https://madebykareem.com/work/nefertiti-retreats): retreat website with an Ankh-inspired introduction (website only). Live site: https://nefertitiretreats.com
 - [Leley Camp](https://madebykareem.com/work/leley-camp): Bedouin camp website in Nuweiba with booking and menu. Live site: https://www.leleycamp.com
-- [The Inner Meridian](https://madebykareem.com/work/the-inner-meridian): identity evolution and website for a coaching client in Switzerland. Live site: https://www.theinnermeridian.com
+- [The Inner Meridian](https://madebykareem.com/work/the-inner-meridian): identity evolution and website for a coaching client in Switzerland. Live site: https://the-inner-meridian.vercel.app/
 - [Solo Retreats](https://madebykareem.com/work/solo-retreats): Kareem's own small-group retreat brand. Live site: https://solo-retreats.vercel.app
 
 ## Other work
