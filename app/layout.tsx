@@ -47,7 +47,7 @@ const person = {
       knowsAbout: ['Brand identity design', 'Logo design', 'Web design', 'Website development', 'Next.js', 'Travel website design', 'Retreat website design', 'Hospitality website design'],
       knowsLanguage: ['en', 'ar'],
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: contact.email, url: contact.whatsapp, availableLanguage: ['English', 'Arabic'] },
-      sameAs: [contact.linkedin, contact.instagram, contact.facebook],
+      sameAs: [contact.linkedin, contact.behance, contact.instagram, contact.facebook],
     },
     {
       '@type': 'ProfessionalService',
@@ -62,7 +62,7 @@ const person = {
       areaServed: 'Worldwide',
       address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
       serviceType: ['Brand identity design', 'Logo design', 'Website design and development'],
-      sameAs: [contact.linkedin, contact.instagram, contact.facebook],
+      sameAs: [contact.linkedin, contact.behance, contact.instagram, contact.facebook],
     },
     { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: siteUrl, name: 'Kareem Rashad', inLanguage: 'en', publisher: { '@id': `${siteUrl}/#karim` } },
   ],

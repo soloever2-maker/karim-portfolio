@@ -48,6 +48,7 @@ export function Footer() {
               <li><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               <li><a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
               <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href={contact.behance} target="_blank" rel="noopener noreferrer">Behance</a></li>
               <li><a href={contact.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
             </ul>
           </div>
