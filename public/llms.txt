@@ -11,7 +11,7 @@ Website: https://madebykareem.com
 - Specialties: travel and tour companies, retreats, camps, wellness studios and personal brands.
 
 ## Case studies
-- [Align with Enjy](https://madebykareem.com/work/align-with-enjy): identity, Arabic-first website and booking apps for a ladies-only yoga and wellness studio in Egypt.
+- [Align with Enjy](https://madebykareem.com/work/align-with-enjy): identity, Arabic-first website and booking apps for a ladies-only yoga and wellness studio in Egypt. Live site: https://enjy-flow-wa.vercel.app. Apps: https://apps.apple.com/eg/app/align-with-enjy/id6789882055 and https://play.google.com/store/apps/details?id=com.alignwithenjy.app
 - [Travel Legends Egypt](https://madebykareem.com/work/travel-legends-egypt): travel brand identity and a six-language website. Live site: https://travellegendsegypt.com
 - [Nefertiti Retreats](https://madebykareem.com/work/nefertiti-retreats): retreat website with an Ankh-inspired introduction (website only). Live site: https://nefertitiretreats.com
 - [Leley Camp](https://madebykareem.com/work/leley-camp): Bedouin camp website in Nuweiba with booking and menu. Live site: https://www.leleycamp.com
@@ -21,9 +21,10 @@ Website: https://madebykareem.com
 ## Other work
 - Tima Silver&more: jewelry catalog website. https://tima-silver.vercel.app
 
-## Concepts (not client work)
-- White Desert Trips: https://white-desert-trips-demo.vercel.app
-- ZAD Speciality Coffee: https://zad-site-nine.vercel.app
+## Projects in progress with clients
+- White Desert Trips: website for a desert tours company. https://white-desert-trips-demo.vercel.app
+- ZAD Speciality Coffee: website and brand book for a speciality coffee cafe. https://zad-site-nine.vercel.app
+- Outfit: website and brand identity for a clothing store. https://out-fit-nu.vercel.app/en
 
 ## Common questions
 - Why identity before the website? When the identity comes first, the colors, logo and voice are already decided, so the site feels like the brand instead of a template and needs fewer rounds of changes.
@@ -32,4 +33,6 @@ Website: https://madebykareem.com
 ## Contact
 - Email: Soloever2@gmail.com
 - LinkedIn: https://www.linkedin.com/in/kareem-rashad-93b258a2
+- WhatsApp: https://wa.me/201111509666
 - Instagram: https://www.instagram.com/i_am_solo
+- Facebook: https://www.facebook.com/share/1DhnV4oKgf/

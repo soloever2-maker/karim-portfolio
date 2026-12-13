@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: p.seoTitle,
     description,
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: p.seoTitle, description, type: 'article' },
+    openGraph: { title: p.seoTitle, description, type: 'article', url: `/work/${p.slug}` },
+    twitter: { card: 'summary_large_image', title: p.seoTitle, description },
   };
 }
 
@@ -40,6 +41,11 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
         description: p.detail,
         url: `${siteUrl}/work/${p.slug}`,
         image: `${siteUrl}${p.image}`,
+        abstract: p.line,
+        genre: p.sector,
+        keywords: [...p.categories.map((c) => `${c} design`), p.sector],
+        inLanguage: 'en',
+        isPartOf: { '@id': `${siteUrl}/#website` },
         sameAs: p.story?.app ? [p.url, p.story.app.appStore, p.story.app.playStore] : p.url,
         creator: { '@id': `${siteUrl}/#karim` },
       },

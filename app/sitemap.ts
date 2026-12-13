@@ -3,10 +3,11 @@ import { published } from '@/data/projects';
 import { siteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   return [
-    { url: siteUrl, changeFrequency: 'monthly', priority: 1 },
-    { url: `${siteUrl}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${siteUrl}/terms`, changeFrequency: 'yearly', priority: 0.2 },
-    ...published.map((p) => ({ url: `${siteUrl}/work/${p.slug}`, changeFrequency: 'yearly' as const, priority: 0.7 })),
+    { url: `${siteUrl}/`, lastModified, changeFrequency: 'monthly', priority: 1 },
+    ...published.map((p) => ({ url: `${siteUrl}/work/${p.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    { url: `${siteUrl}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${siteUrl}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.2 },
   ];
 }
