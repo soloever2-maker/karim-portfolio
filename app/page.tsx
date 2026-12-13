@@ -152,6 +152,7 @@ export default function Home() {
               <a className="ig" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="/icons/social-instagram.webp" alt="" width={56} height={56} loading="lazy" /></a>
               <a className="fb" href={contact.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="/icons/social-facebook.webp" alt="" width={56} height={56} loading="lazy" /></a>
               <a className="li" href={contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/icons/social-linkedin.webp" alt="" width={56} height={56} loading="lazy" /></a>
+              <a className="be" href={contact.behance} target="_blank" rel="noopener noreferrer" aria-label="Behance"><img src="/icons/social-behance.webp" alt="" width={56} height={56} loading="lazy" /></a>
             </div>
           </div>
           <div className="contact-img">
