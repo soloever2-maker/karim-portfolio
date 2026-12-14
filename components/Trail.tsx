@@ -23,7 +23,7 @@ export function Trail({ items }: { items: TrailItem[] }) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const auto = !reduce;
     let visible = true;
-    let hover = false;
+    let touching = false;
     let pos = 0;
     let raf = 0;
     let timer = 0;
@@ -42,7 +42,7 @@ export function Trail({ items }: { items: TrailItem[] }) {
     };
 
     const tick = () => {
-      if (auto && visible && !stopped.current && !hover && !dragging) {
+      if (auto && visible && !stopped.current && !touching && !dragging) {
         pos += SPEED;
         el.scrollLeft = pos;
       } else {
@@ -52,13 +52,16 @@ export function Trail({ items }: { items: TrailItem[] }) {
       raf = requestAnimationFrame(tick);
     };
 
-    // any touch, drag or scroll on the strip pauses it and the button switches to Play
+    // Only a real sideways drag, swipe or scroll on the strip pauses it (and the button switches to Play).
+    // Scrolling the page up or down while the pointer or finger is over the strip must not stop it.
     const hold = () => { stopped.current = true; setOff(true); };
+    let touchX = 0;
+    let touchY = 0;
+    let touchHeld = false;
     const release = () => { pos = el.scrollLeft; };
 
     const onDown = (e: PointerEvent) => {
-      hold();
-      if (e.pointerType === 'mouse') {
+      if (e.pointerType === 'mouse' && e.button === 0) {
         dragging = true;
         startX = e.clientX;
         startLeft = el.scrollLeft;
@@ -67,27 +70,34 @@ export function Trail({ items }: { items: TrailItem[] }) {
       }
     };
     const onMove = (e: PointerEvent) => {
-      if (dragging) el.scrollLeft = startLeft - (e.clientX - startX);
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!stopped.current && Math.abs(dx) > 5) hold();
+      if (stopped.current) el.scrollLeft = startLeft - dx;
     };
     const onUp = () => {
       dragging = false;
       el.classList.remove('grabbing');
       release();
     };
-    const onEnter = () => { hover = true; };
-    const onLeave = () => { hover = false; };
-    const onTouchStart = () => hold();
-    const onTouchEnd = () => release();
-    const onWheel = () => { hold(); release(); };
+    const onTouchStart = (e: TouchEvent) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; touchHeld = false; touching = true; pos = el.scrollLeft; };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchHeld) return;
+      const dx = Math.abs(e.touches[0].clientX - touchX);
+      const dy = Math.abs(e.touches[0].clientY - touchY);
+      if (dx > 8 && dx > dy) { touchHeld = true; hold(); }
+    };
+    const onTouchEnd = () => { touching = false; release(); };
+    const onWheel = (e: WheelEvent) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { hold(); release(); } };
 
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerup', onUp);
     el.addEventListener('pointercancel', onUp);
-    el.addEventListener('mouseenter', onEnter);
-    el.addEventListener('mouseleave', onLeave);
     el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchmove', onTouchMove, { passive: true });
     el.addEventListener('touchend', onTouchEnd, { passive: true });
+    el.addEventListener('touchcancel', onTouchEnd, { passive: true });
     el.addEventListener('wheel', onWheel, { passive: true });
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
     io.observe(el);
@@ -100,10 +110,10 @@ export function Trail({ items }: { items: TrailItem[] }) {
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerup', onUp);
       el.removeEventListener('pointercancel', onUp);
-      el.removeEventListener('mouseenter', onEnter);
-      el.removeEventListener('mouseleave', onLeave);
       el.removeEventListener('touchstart', onTouchStart);
+      el.removeEventListener('touchmove', onTouchMove);
       el.removeEventListener('touchend', onTouchEnd);
+      el.removeEventListener('touchcancel', onTouchEnd);
       el.removeEventListener('wheel', onWheel);
     };
   }, []);
