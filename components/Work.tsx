@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Browser } from './Browser';
 import type { Project } from '@/data/projects';
+import { fit } from '@/lib/site';
 import { WORK_RETURN } from './TopOnLoad';
 
 const BG = '#FBF6EC';
@@ -230,8 +231,8 @@ export function Work({ items }: { items: Project[] }) {
 function IdentityBadge({ p }: { p: Project }) {
   const id = p.story!.identity!;
   const tile = id.tile ?? '#F4EFE5';
-  if (id.logo) return <span className="card-badge" style={{ background: tile }}><Image src={id.logo} alt="" width={id.logoWidth ?? 300} height={id.logoHeight ?? 300} sizes="80px" /></span>;
-  if (id.symbols) return <span className="card-badge wide" style={{ background: tile }}><Image src={id.symbols.src} alt="" width={1280} height={256} sizes="120px" /></span>;
+  if (id.logo) return <span className="card-badge" style={{ background: tile }}><Image src={id.logo} alt="" {...fit(id.logoWidth ?? 300, id.logoHeight ?? 300, 48)} /></span>;
+  if (id.symbols) return <span className="card-badge wide" style={{ background: tile }}><Image src={id.symbols.src} alt="" {...fit(1280, 256, 84)} /></span>;
   if (id.pattern) return <span className="card-badge" style={{ background: tile, backgroundImage: `url(${id.pattern.src})`, backgroundSize: '64px 56px', backgroundPosition: 'center' }} />;
   return null;
 }

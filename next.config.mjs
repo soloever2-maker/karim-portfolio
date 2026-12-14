@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: { formats: ['image/avif', 'image/webp'] },
+  // Widths capped at 2048: nothing on the site is shown wider than ~1070px, so 2x covers every screen.
+  images: { formats: ['image/avif', 'image/webp'], deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048] },
   async redirects() {
     return [
       {

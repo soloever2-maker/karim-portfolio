@@ -45,7 +45,7 @@ export function Swatch({ name, hex, role }: { name: string; hex: string; role: s
       <span className="chip" style={{ background: hex }} aria-hidden="true" />
       <span className="swatch-text">
         <b>{name}</b>
-        <small>{copied ? 'Copied ✓' : `${hex} · ${role}`}</small>
+        <small>{copied ? 'Copied ✓' : <><span className="swatch-hex">{hex}</span><span className="swatch-role">{role}</span></>}</small>
       </span>
     </button>
   );

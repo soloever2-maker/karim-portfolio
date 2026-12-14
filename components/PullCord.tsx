@@ -2,16 +2,53 @@
 import { useEffect, useRef, useState } from 'react';
 
 // A yo-yo string on the right edge. Pull it (or tap) and the page goes back to the top.
+// It stays out of the way: hidden near the top of the page (where it would sit on the menu), and on screens
+// without a free margin on the right it only drops in when the visitor scrolls back up, never over the footer.
+const WIDE = 1240;
+const TOP_ZONE = 560;
 export function PullCord() {
   const [up, setUp] = useState(false);
   const [pull, setPull] = useState(0);
   const [pulling, setPulling] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [shown, setShown] = useState(false);
   const startY = useRef(0);
   const moved = useRef(0);
 
   useEffect(() => {
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    let footerInView = false;
+    const footer = document.querySelector('.site-foot');
+    const io = footer ? new IntersectionObserver(([e]) => { footerInView = e.isIntersecting; update(); }) : null;
+    function update(dir = 0) {
+      const y = window.scrollY;
+      if (y < TOP_ZONE) return setShown(false);
+      if (window.innerWidth >= WIDE) return setShown(true);
+      if (footerInView) return setShown(false);
+      if (dir < 0) setShown(true);
+      else if (dir > 0) setShown(false);
+    }
+    const onScroll = () => {
+      const y = window.scrollY;
+      const d = y - last;
+      if (Math.abs(d) < 8) return;
+      last = y;
+      update(d);
+    };
+    if (footer && io) io.observe(footer);
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const onResize = () => update();
+    window.addEventListener('resize', onResize);
+    return () => {
+      io?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   const go = () => {
@@ -43,9 +80,9 @@ export function PullCord() {
     if (m > 25 || Math.abs(m) < 6) go();
   };
 
-  const cls = ['cord', up ? 'up' : '', pulling ? 'pulling' : ''].join(' ').trim();
+  const cls = ['cord', up ? 'up' : '', !shown && !pulling ? 'away' : '', pulling ? 'pulling' : ''].join(' ').trim();
   return (
-    <div className={cls} style={{ ['--pull' as string]: `${pull}px` }}> 
+    <div className={cls} style={{ ['--pull' as string]: `${pull}px` }} inert={!shown && !pulling}>
       <div className="cord-swing" style={reduced ? { animation: 'none' } : undefined}>
       <div className="cord-string" />
       <button

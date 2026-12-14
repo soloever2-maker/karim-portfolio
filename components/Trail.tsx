@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { fit } from '@/lib/site';
 import { useEffect, useRef, useState } from 'react';
 
 export type TrailItem =
@@ -128,7 +129,7 @@ export function Trail({ items }: { items: TrailItem[] }) {
             const wide = it.kind === 'wide';
             return (
               <div key={`l-${it.src}-${i}`} className={wide ? 'tile tile-wide' : 'tile tile-logo'} style={{ background: it.bg }}>
-                <Image src={it.src} alt="" width={it.w} height={it.h} sizes={wide ? '420px' : '180px'} draggable={false} />
+                <Image src={it.src} alt="" {...fit(it.w, it.h, wide ? 400 : 140)} draggable={false} />
               </div>
             );
           })}

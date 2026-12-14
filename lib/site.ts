@@ -38,3 +38,10 @@ export const faqs = [
     a: 'Email me at Soloever2@gmail.com, or message me on WhatsApp, LinkedIn, Instagram or Facebook. You can also see more of my work on Behance. The links are in the contact section at the bottom of this page.',
   },
 ];
+
+// Width and height for a next/image shown at a fixed small size: the longest side becomes `box`,
+// so the image gets a 1x/2x srcset close to its real display size instead of every width up to the largest.
+export function fit(w: number, h: number, box: number) {
+  const s = box / Math.max(w, h);
+  return { width: Math.round(w * s), height: Math.round(h * s) };
+}

@@ -19,7 +19,7 @@ export function Footer() {
         <div className="foot-top">
           <div className="foot-brand">
             <Link href="/" className="foot-mark" aria-label="Solo by Kareem Rashad, home">
-              <Image src="/img/logo.webp" alt="Solo, Kareem Rashad" width={690} height={200} sizes="240px" />
+              <Image src="/img/logo.webp" alt="Solo, Kareem Rashad" width={220} height={64} />
             </Link>
             <p className="foot-line">Brand identities and the websites that grow out of them. Made by one person in Cairo, for brands anywhere.</p>
             <CairoClock />

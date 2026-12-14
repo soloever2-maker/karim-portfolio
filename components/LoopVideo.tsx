@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 // A short animation that plays once when it scrolls into view and replays on tap or hover.
 // Under reduced motion, or before it loads, the still poster is shown.
+// preload="none": nothing is fetched until the video is about to play, so no request is started and then cancelled.
 export function LoopVideo({ name, width, height }: { name: string; width: number; height: number }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [reduce, setReduce] = useState(true);
@@ -43,7 +44,7 @@ export function LoopVideo({ name, width, height }: { name: string; width: number
       height={height}
       muted
       playsInline
-      preload="metadata"
+      preload="none"
       poster={`/icons/step-${name}-poster.webp`}
       aria-hidden="true"
       tabIndex={-1}

@@ -5,7 +5,8 @@ import { LuArrowLeft, LuArrowUpRight } from 'react-icons/lu';
 import { FaApple, FaGooglePlay } from 'react-icons/fa6';
 import { Browser } from '@/components/Browser';
 import { published } from '@/data/projects';
-import { siteUrl, trim } from '@/lib/site';
+import { siteUrl, trim, fit } from '@/lib/site';
+import { fontFamilyFor } from '@/lib/caseFonts';
 
 export function generateStaticParams() {
   return published.map((p) => ({ slug: p.slug }));
@@ -31,6 +32,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
   if (i < 0) notFound();
   const p = published[i];
   const next = published[(i + 1) % published.length];
+  const prev = published[(i - 1 + published.length) % published.length];
 
   const ld = {
     '@context': 'https://schema.org',
@@ -68,9 +70,9 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="case-nav">
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="Solo, home"><Image src="/img/logo.webp" alt="" width={690} height={200} /></Link>
+          <Link href="/" className="logo" aria-label="Solo, home"><Image src="/img/logo.webp" alt="" width={138} height={40} /></Link>
           <nav className="case-nav-links" aria-label="Case navigation">
-            <Link href="/#work" className="back"><LuArrowLeft aria-hidden="true" /> <span>All work</span></Link>
+            <Link href="/#work" className="back" aria-label="Back to all work"><LuArrowLeft aria-hidden="true" /> <span>All work</span></Link>
             <Link href="/#contact" className="btn sm">Free consultation</Link>
           </nav>
         </div>
@@ -87,7 +89,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
               <div className="case-tile" style={{ background: tileBg }}>
                 <div className="case-tile-media">
                 {id.pattern && <div className="case-tile-pattern" role="img" aria-label={id.pattern.label} style={{ backgroundImage: `url(${id.pattern.src})` }} />}
-                {id.logo && <Image src={id.logo} alt={`${p.name} logo`} width={id.logoWidth ?? 400} height={id.logoHeight ?? 400} sizes="320px" priority />}
+                {id.logo && <Image src={id.logo} alt={`${p.name} logo`} {...fit(id.logoWidth ?? 400, id.logoHeight ?? 400, 260)} priority />}
                 {!id.logo && id.symbols && <img className="wide" src={id.symbols.src} alt={id.symbols.label} width={1280} height={256} />}
                 </div>
                 <div className="case-tile-palette" aria-hidden="true">{id.palette.map((c) => <span key={c.hex} style={{ background: c.hex }} />)}</div>
@@ -114,11 +116,11 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
           <div className={id.logo ? 'story-identity' : 'story-identity no-logo'}>
             {id.logo && (
               <div className="story-logo" style={{ background: tileBg }}>
-                <Image src={id.logo} alt={`${p.name} logo`} width={id.logoWidth ?? 400} height={id.logoHeight ?? 400} sizes="260px" />
+                <Image src={id.logo} alt={`${p.name} logo`} {...fit(id.logoWidth ?? 400, id.logoHeight ?? 400, 200)} />
               </div>
             )}
             <div>
-              <ul className="swatches" aria-label="Brand palette">
+              <ul className="swatches" data-count={id.palette.length} aria-label="Brand palette">
                 {id.palette.map((c) => (
                   <li key={c.hex}>
                     <span style={{ background: c.hex }} aria-hidden="true" />
@@ -130,7 +132,11 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
               {id.fonts.length > 0 && (
                 <ul className="fonts" aria-label="Typography">
                   {id.fonts.map((f) => (
-                    <li key={f.name}><b>{f.name}</b><small>{f.role}</small></li>
+                    <li key={f.name}>
+                      <b style={{ fontFamily: fontFamilyFor(f.name) }}>{f.name}</b>
+                      {/arabic/i.test(f.role) && <span className="font-sample" lang="ar" dir="rtl" style={{ fontFamily: fontFamilyFor(f.name) }}>أهلاً بكم</span>}
+                      <small>{f.role}</small>
+                    </li>
                   ))}
                 </ul>
               )}
@@ -153,7 +159,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
             {p.story?.site && (
               <div className="story-split">
                 <ul className="points">{p.story.site.points.map((t) => <li key={t}>{t}</li>)}</ul>
-                <div className="phone"><Image src={p.story.site.mobile} alt={`${p.name} website on a phone`} width={560} height={1211} sizes="260px" /></div>
+                <div className="phone"><Image src={p.story.site.mobile} alt={`${p.name} website on a phone`} width={234} height={506} /></div>
               </div>
             )}
           </div>
@@ -166,7 +172,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
           {p.story.app.screens.length > 0 && (
             <div className="screens" aria-label="App screens">
               {p.story.app.screens.map((src, n) => (
-                <div className="phone" key={src}><Image src={src} alt={`${p.name} app screen ${n + 1}`} width={480} height={1040} sizes="220px" /></div>
+                <div className="phone" key={src}><Image src={src} alt={`${p.name} app screen ${n + 1}`} width={194} height={420} /></div>
               ))}
             </div>
           )}
@@ -183,12 +189,16 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
           {!p.own && <a className="btn ghost" href={p.url} target="_blank" rel="noopener noreferrer">Visit live site <LuArrowUpRight aria-hidden="true" /></a>}
         </div>
       </section>
-      <Link href={`/work/${next.slug}`} className="next-band" style={{ background: next.color, color: next.text }}>
-        <div className="wrap">
+      <nav className="case-pager" aria-label="More projects">
+        <Link href={`/work/${prev.slug}`} className="pager-link pager-prev" rel="prev" style={{ background: prev.color, color: prev.text }}>
+          <small>Previous project</small>
+          <b>←&nbsp;{prev.name}</b>
+        </Link>
+        <Link href={`/work/${next.slug}`} className="pager-link pager-next" rel="next" style={{ background: next.color, color: next.text }}>
           <small>Next project</small>
-          <b>{next.name} →</b>
-        </div>
-      </Link>
+          <b>{next.name}&nbsp;→</b>
+        </Link>
+      </nav>
     </main>
   );
 }

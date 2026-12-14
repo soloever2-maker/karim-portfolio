@@ -9,9 +9,9 @@ export function Legal({ kicker, title, tldr, sections, updated, tone }: { kicker
     <main>
       <header className="case-nav">
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="Solo, home"><Image src="/img/logo.webp" alt="" width={690} height={200} /></Link>
+          <Link href="/" className="logo" aria-label="Solo, home"><Image src="/img/logo.webp" alt="" width={138} height={40} /></Link>
           <nav className="case-nav-links" aria-label="Page navigation">
-            <Link href="/" className="back"><LuArrowLeft aria-hidden="true" /> <span>Home</span></Link>
+            <Link href="/" className="back" aria-label="Back to home"><LuArrowLeft aria-hidden="true" /> <span>Home</span></Link>
             <Link href="/#contact" className="btn sm">Free consultation</Link>
           </nav>
         </div>
