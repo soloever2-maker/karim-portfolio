@@ -268,6 +268,47 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'white-desert-trips',
+    status: 'In progress',
+    sector: 'Travel',
+    seoTitle: 'White Desert Trips: desert safari website',
+    name: 'White Desert Trips',
+    line: 'A warm, sun-baked website for a Bedouin-run desert safari company in Egypt\'s Bahariya Oasis, built to turn a first look into a WhatsApp booking.',
+    categories: ['Website', 'Booking', 'Admin dashboard'],
+    detail: 'A tours website for a desert safari company in the Bahariya Oasis: one to eight day trips to the White Desert, the Black Desert, Siwa and Fayoum, with day-by-day itineraries, a booking form, WhatsApp on every page, a blog, and a private dashboard where the owners manage bookings, trips, posts and reviews.',
+    body: [
+      'The trips are led by Bedouin guides who were born in the oasis, so the site had to feel like the desert itself: sand and clay colours, a hand-drawn badge of the White Desert rocks, a tent and a campfire, and big photos of the real camp under the stars.',
+      'Most travelers find the trip from abroad and want to talk to a person before they book. So WhatsApp sits on every page, and the booking form can send the request straight to WhatsApp, already filled in with the trip, the dates and the group size, so the conversation starts in the right place.',
+      'Each trip has its own page with a day-by-day plan, what is included and the best months to go. Travelers can save the trips they like and come back to compare them later.',
+      'Behind the site is a simple dashboard. The owners add and edit trips, write blog posts, manage reviews and follow every booking request without touching any code.',
+    ],
+    url: 'https://white-desert-trips-demo.vercel.app',
+    color: '#A94F22',
+    text: '#FBF6EC',
+    image: '/work/white-desert.webp',
+    focus: '0% 0%',
+    story: {
+      identity: {
+        tile: '#F6EFE3',
+        logo: '/work/white-desert-logo.webp',
+        logoWidth: 480,
+        logoHeight: 480,
+        palette: [
+          { name: 'Sand', hex: '#F6EFE3' },
+          { name: 'Dune', hex: '#EFE4D0' },
+          { name: 'Desert Sun', hex: '#E3A857' },
+          { name: 'Canyon', hex: '#C2622D' },
+          { name: 'Burnt Clay', hex: '#9C4A1D' },
+          { name: 'Campfire Ink', hex: '#2A1F17' },
+        ],
+        fonts: [
+          { name: 'Alegreya', role: 'Headlines' },
+          { name: 'Inter', role: 'Navigation and labels' },
+        ],
+      },
+    },
+  },
+  {
     slug: 'solo-retreats',
     status: 'Own brand',
     sector: 'Retreats',
@@ -326,16 +367,6 @@ export type Concept = {
 };
 
 export const concepts: Concept[] = [
-  {
-    name: 'White Desert Trips',
-    line: 'A website for a desert tours company, in progress with the client.',
-    url: 'https://white-desert-trips-demo.vercel.app',
-    color: '#A94F22',
-    text: '#FBF6EC',
-    image: '/work/white-desert.webp',
-    focus: '0% 0%',
-    status: 'In progress',
-  },
   {
     name: 'ZAD Speciality Coffee',
     line: 'A website and brand book for a speciality coffee cafe, in progress with the client.',

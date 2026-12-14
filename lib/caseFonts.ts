@@ -1,4 +1,4 @@
-import { Playfair_Display, Jost, IBM_Plex_Sans_Arabic, El_Messiri, Marcellus, Cinzel, Cormorant_Garamond, Aref_Ruqaa, Inter, Newsreader, Figtree } from 'next/font/google';
+import { Playfair_Display, Jost, IBM_Plex_Sans_Arabic, El_Messiri, Marcellus, Cinzel, Cormorant_Garamond, Aref_Ruqaa, Inter, Newsreader, Figtree, Alegreya } from 'next/font/google';
 
 // The client typefaces named in each case study, so every font name is shown in its own face.
 // Not preloaded: the browser only fetches a face when a case page actually uses it.
@@ -14,6 +14,7 @@ const arefRuqaa = Aref_Ruqaa({ display: 'swap', preload: false, subsets: ['latin
 const inter = Inter({ display: 'swap', preload: false, subsets: ['latin'] });
 const newsreader = Newsreader({ display: 'swap', preload: false, subsets: ['latin'] });
 const figtree = Figtree({ display: 'swap', preload: false, subsets: ['latin'] });
+const alegreya = Alegreya({ display: 'swap', preload: false, subsets: ['latin'] });
 
 const families: Record<string, string> = {
   'Playfair Display': playfair.style.fontFamily,
@@ -27,6 +28,7 @@ const families: Record<string, string> = {
   Inter: inter.style.fontFamily,
   Newsreader: newsreader.style.fontFamily,
   Figtree: figtree.style.fontFamily,
+  Alegreya: alegreya.style.fontFamily,
   Fraunces: 'var(--font-display-stack)',
 };
 
