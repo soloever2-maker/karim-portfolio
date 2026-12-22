@@ -91,11 +91,20 @@ export default function TravelWebsiteDesign() {
         </div>
       </header>
       <section className="case-hero" style={{ background: 'var(--yellow)', color: 'var(--ink)' }}>
-        <div className="wrap">
+        <div className="wrap case-hero-grid">
           <div>
             <h1>Travel website design</h1>
             <p className="lead">Websites for tour companies, camps and retreat brands, built around their own identity and made to turn a first look into a booking.</p>
           </div>
+          <Image
+            src="/img/karim-traveler.webp"
+            alt="Cartoon of Kareem as a traveler, holding a map and a phone showing a travel website"
+            width={769}
+            height={1135}
+            sizes="(max-width: 820px) 70vw, 340px"
+            priority
+            style={{ width: '100%', maxWidth: 340, height: 'auto', justifySelf: 'center' }}
+          />
         </div>
       </section>
       <section className="story wrap" aria-labelledby="decide-title">
