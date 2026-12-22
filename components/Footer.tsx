@@ -35,6 +35,7 @@ export function Footer() {
           <div>
             <h2>Studio</h2>
             <ul>
+              <li><Link href="/travel-website-design">Travel website design</Link></li>
               <li><Link href="/#approach">How I work</Link></li>
               <li><Link href="/#about">About Kareem</Link></li>
               <li><Link href="/#faq">Questions</Link></li>
