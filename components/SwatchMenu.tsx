@@ -193,7 +193,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
             {results ? (
               <>
                 <p className="sr-only" aria-live="polite">{results.length} results</p>
-                {results.length === 0 && <p className="sm-none">Nothing by that name. Ask Kareem directly, the address is just below.</p>}
+                {results.length === 0 && <div className="sm-none"><Image src="/char/karim-search.webp" alt="" width={190} height={320} /><p>Nothing by that name. Ask Kareem directly, the address is just below.</p></div>}
                 <ul className="sm-results">
                   {results.map((r) => (
                     <li key={r.key}><Link {...go(r.href, r.top)} className="sm-row"><span className="sm-chip" style={{ background: r.paint }} aria-hidden="true" /><span className="sm-name">{r.label}<small>{r.kind}</small></span></Link></li>
@@ -250,7 +250,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
             )}
             <div className="sm-write">
               <a href={`mailto:${email}`} className="sm-mail" aria-label={slim ? `Email ${email}` : undefined} title={slim ? email : undefined}>
-                <span className="sm-face" aria-hidden="true"><Image src="/char/karim-static.webp" alt="" width={112} height={150} /></span>
+                <span className="sm-face" aria-hidden="true"><Image src="/char/karim-hello.webp" alt="" width={48} height={48} /></span>
                 {!slim && <span className="sm-name">Write to Kareem<small>{email}</small></span>}
               </a>
               {!slim && (

@@ -1,24 +1,24 @@
 // The three dots of the Solo logo walk the page, mark something and say one line about it.
 export type DotName = 'coral' | 'yellow' | 'cobalt';
-export type Note = { at: string; dot: DotName; mark: 'loop' | 'line'; say: string };
+// before: something beside the words that the note must not reach. gap: extra distance from the words.
+export type Note = { at: string; dot: DotName; mark: 'loop' | 'line'; say: string; before?: string; gap?: number };
 
-// Drawn characters for the dots. Put the file in public/char and its path here;
-// while a dot has no drawing it is shown as a plain dot with two eyes.
-export const dotArt: Record<DotName, string | null> = {
-  coral: null,
-  yellow: null,
-  cobalt: null,
+// The dots as drawn characters. They all point left, at the word they mark.
+export const dotArt: Record<DotName, string> = {
+  coral: '/char/dot-coral.webp',
+  yellow: '/char/dot-yellow.webp',
+  cobalt: '/char/dot-cobalt.webp',
 };
 
 export const homeNotes: Note[] = [
   { at: '.hero h1 em', dot: 'coral', mark: 'loop', say: 'We rolled out of the logo. Follow us.' },
-  { at: '.work-head h2', dot: 'yellow', mark: 'line', say: 'Every card wears its own brand’s colors.' },
+  { at: '.work-head h2', dot: 'yellow', mark: 'line', say: 'Every card wears its own brand’s colors.', before: '.work-head p' },
   { at: '#approach-title', dot: 'coral', mark: 'line', say: 'The order matters. Logo before layout.' },
   { at: '.about .text-link', dot: 'cobalt', mark: 'line', say: 'Selling trips? This page is for you.' },
   { at: '#in-progress h2', dot: 'yellow', mark: 'line', say: 'Careful, the paint is still wet here.' },
   { at: '#faq-title', dot: 'coral', mark: 'line', say: 'Not on the list? Just ask him.' },
   { at: '.contact .socials', dot: 'yellow', mark: 'line', say: 'One line is enough to start.' },
-  { at: '.site-foot .clock', dot: 'coral', mark: 'line', say: 'A real clock. That is his time now.' },
+  { at: '.site-foot .clock', dot: 'coral', mark: 'line', say: 'A real clock. That is his time now.', gap: 16 },
 ];
 
 export const caseNotes: Note[] = [

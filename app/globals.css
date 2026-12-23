@@ -544,7 +544,8 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 .sm-projects a[aria-current] { font-weight: 700; }
 .sm-stripes { flex: none; width: 36px; height: 20px; border-radius: 6px; transition: transform .25s var(--ease); }
 .sm-projects a:hover .sm-stripes { transform: scaleX(1.18); }
-.sm-none { padding: 12px 0 12px 20px; color: var(--muted); font-size: 16px; }
+.sm-none { padding: 18px 0 12px 20px; color: var(--muted); font-size: 16px; }
+.sm-none img { margin: 0 auto 18px; }
 .sm-foot { border-top: 2px solid var(--ink); padding: 8px 12px 12px 20px; }
 .sm-notes { display: none; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0 8px 0 0; cursor: pointer; }
 .sm-switch { width: 46px; height: 24px; padding: 3px; border: 2px solid var(--ink); border-radius: var(--r-pill); background: transparent; transition: background .2s; }
@@ -554,8 +555,8 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 .sm-write { display: flex; align-items: center; }
 .sm-mail { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 56px; text-decoration: none; }
 .sm-mail .sm-name { font-size: 17px; }
-.sm-face { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); overflow: hidden; }
-.sm-face img { width: 88px; max-width: none; height: auto; margin: 0 0 0 -24px; }
+.sm-face { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); overflow: hidden; }
+.sm-face img { width: 100%; height: 100%; object-fit: cover; }
 
 /* colors only: the same chips as a narrow strip, the current one pulled out like a leaf of the book */
 .sm-sheet.slim { width: 84px; }
@@ -583,20 +584,12 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 .dn-ink-yellow { stroke: var(--yellow); }
 .dn-ink-cobalt { stroke: var(--cobalt); }
 .dn-mark path { stroke-dasharray: 1; animation: dn-draw .7s .55s var(--ease) backwards; }
-.dn-say { position: absolute; z-index: 41; height: 46px; display: flex; align-items: flex-end; gap: 12px; }
-.dn-dot { flex: none; width: 46px; height: 46px; animation: dn-roll .7s var(--ease) backwards; }
-.dn-face { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 50%; border: 2px solid var(--ink); }
-.dn-coral { background: var(--coral); }
-.dn-yellow { background: var(--yellow); }
-.dn-cobalt { background: var(--cobalt); }
-.dn-eye { width: 7px; height: 11px; border-radius: 50%; background: var(--ink); animation: dn-blink 4.2s 1.6s infinite; }
-.dn-cobalt .dn-eye { background: #fff; }
-.dn-art { width: 100%; height: 100%; object-fit: contain; }
-.dn-bubble { position: relative; width: max-content; max-width: 216px; padding: 9px 34px 10px 15px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 4px var(--r-m) var(--r-m) var(--r-m); font-size: 15px; font-weight: 500; line-height: 1.35; animation: dn-pop .35s .6s var(--ease) backwards; transform-origin: 0 50%; }
+.dn-say { position: absolute; z-index: 41; height: 61px; display: flex; align-items: center; gap: 8px; }
+.dn-dot { flex: none; width: 84px; height: auto; transform-origin: 50% 100%; animation: dn-walk .7s linear backwards; }
+.dn-bubble { position: relative; width: max-content; max-width: 200px; padding: 9px 34px 10px 15px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 4px var(--r-m) var(--r-m) var(--r-m); font-size: 15px; font-weight: 500; line-height: 1.35; animation: dn-pop .35s .6s var(--ease) backwards; transform-origin: 0 50%; }
 .dn-bubble button { position: absolute; top: 2px; right: 4px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 14px; cursor: pointer; }
 .dn-bubble button:hover { background: var(--tint-peach); color: var(--ink); }
 @keyframes dn-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes dn-roll { from { transform: translateX(150px) rotate(300deg); opacity: 0; } }
+@keyframes dn-walk { 0% { transform: translateX(120px) rotate(7deg); opacity: 0; } 25% { transform: translate(84px, -5px) rotate(-6deg); opacity: 1; } 50% { transform: translateX(48px) rotate(6deg); } 75% { transform: translate(18px, -4px) rotate(-5deg); } 100% { transform: none; } }
 @keyframes dn-pop { from { transform: scale(.7); opacity: 0; } }
-@keyframes dn-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
 @media print { .sm-tab, .dn { display: none; } }
