@@ -19,10 +19,9 @@ function readReturn(): WorkReturn | null {
   }
 }
 
-function scrollToWork(offset: number) {
-  const work = document.getElementById('work');
-  if (!work) return;
-  const go = () => window.scrollTo(0, work.getBoundingClientRect().top + window.scrollY + offset);
+function scrollToSection(el: HTMLElement | null, offset = 0) {
+  if (!el) return;
+  const go = () => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: 'instant' });
   go();
   // once more after layout settles (fonts, images), so we land on the same spot
   requestAnimationFrame(() => requestAnimationFrame(go));
@@ -38,15 +37,21 @@ export function TopOnLoad() {
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
     const viaBack = Date.now() - poppedAt < 3000 || (firstMount && nav?.type === 'back_forward');
     const viaHash = window.location.hash === '#work';
+    // A link from another page of this site (/#contact, /#faq) goes to that section. A page loaded with a #hash still opens at the top.
+    const freshLoad = firstMount && !!nav && new URL(nav.name).pathname === window.location.pathname;
+    const section = !freshLoad && window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
     firstMount = false;
     if (window.location.hash) history.replaceState(history.state, '', window.location.pathname + window.location.search);
 
     const back = viaBack || viaHash ? readReturn() : null;
     if (back) {
       window.__workReturn = back;
-      scrollToWork(back.offset);
+      scrollToSection(document.getElementById('work'), back.offset);
     } else if (viaHash) {
-      scrollToWork(0);
+      scrollToSection(document.getElementById('work'));
+    } else if (section) {
+      if (section instanceof HTMLDetailsElement) section.open = true;
+      scrollToSection(section);
     } else {
       window.scrollTo(0, 0);
     }
@@ -54,7 +59,7 @@ export function TopOnLoad() {
     const onShow = (e: PageTransitionEvent) => {
       if (!e.persisted) return;
       const r = readReturn();
-      if (r) scrollToWork(r.offset);
+      if (r) scrollToSection(document.getElementById('work'), r.offset);
       else window.scrollTo(0, 0);
     };
     const onClick = (e: MouseEvent) => {
@@ -63,6 +68,7 @@ export function TopOnLoad() {
       const target = document.getElementById(a.getAttribute('href')!.slice(1));
       if (!target) return;
       e.preventDefault();
+      if (target instanceof HTMLDetailsElement) target.open = true;
       target.scrollIntoView();
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });

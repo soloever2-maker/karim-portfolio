@@ -99,7 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="concepts" aria-label="Projects in progress">
+      <section id="in-progress" className="concepts" aria-label="Projects in progress">
         <div className="wrap">
           <h2>Projects in progress.</h2>
           <p>Real projects I am building now with their owners. Each one has a client and is on its way to launch.</p>
@@ -125,7 +125,7 @@ export default function Home() {
 
       <section id="faq" className="wrap faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions people ask.</h2>
-        {faqs.map((f) => <FaqItem key={f.q} q={f.q} a={f.a} />)}
+        {faqs.map((f, i) => <FaqItem key={f.q} id={`faq-${i + 1}`} q={f.q} a={f.a} />)}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

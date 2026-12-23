@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { fraunces, dmSans } from './fonts';
 import './globals.css';
-import { siteUrl } from '@/lib/site';
-import { contact } from '@/data/projects';
+import { faqs, siteUrl } from '@/lib/site';
+import { contact, published } from '@/data/projects';
 import { Footer } from '@/components/Footer';
+import { SwatchMenu } from '@/components/SwatchMenu';
+import { DotNotes } from '@/components/DotNotes';
 import { Analytics } from '@vercel/analytics/next';
 
 const description =
@@ -29,6 +31,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   verification: { other: { 'msvalidate.01': ['A4A6A73C6832AA47BEEFE7C40ECF3667', 'F044CC451A8F104345E24347D82D3EFD'] } },
 };
+
+// Only what the menu needs travels to the browser, not the full case studies.
+const menuProjects = published.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  words: `${p.sector} ${p.categories.join(' ')}`,
+  colors: (p.story?.identity?.palette.map((c) => c.hex) ?? [p.color]).slice(0, 4),
+}));
 
 const person = {
   '@context': 'https://schema.org',
@@ -75,6 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         {children}
         <Footer />
+        <DotNotes />
+        <SwatchMenu projects={menuProjects} questions={faqs.map((f) => f.q)} email={contact.email} whatsapp={contact.whatsapp} />
         <Analytics />
       </body>
     </html>
