@@ -5,7 +5,7 @@ import { faqs, siteUrl } from '@/lib/site';
 import { contact, published } from '@/data/projects';
 import { Footer } from '@/components/Footer';
 import { SwatchMenu } from '@/components/SwatchMenu';
-import { DotNotes } from '@/components/DotNotes';
+import { Guide } from '@/components/Guide';
 import { Analytics } from '@vercel/analytics/next';
 
 const description =
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
         {children}
         <Footer />
-        <DotNotes />
+        <Guide />
         <SwatchMenu projects={menuProjects} questions={faqs.map((f) => f.q)} email={contact.email} whatsapp={contact.whatsapp} />
         <Analytics />
       </body>

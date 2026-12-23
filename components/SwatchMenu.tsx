@@ -9,7 +9,7 @@ import {
   LuPanelLeftClose, LuPanelLeftOpen, LuSearch, LuSmile, LuX,
 } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
-import { notesOn, setNotes, subscribeNotes } from '@/lib/notesPref';
+import { guideOn, setGuide, subscribeGuide } from '@/lib/guidePref';
 
 type MenuProject = { slug: string; name: string; words: string; colors: string[] };
 type Props = { projects: MenuProject[]; questions: string[]; email: string; whatsapp: string };
@@ -47,7 +47,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
   const [tucked, setTucked] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
   const [atTop, setAtTop] = useState(true);
-  const notes = useSyncExternalStore(subscribeNotes, notesOn, () => true);
+  const guide = useSyncExternalStore(subscribeGuide, guideOn, () => true);
   const pinned = slim && canPin;
 
   const project = projects.find((p) => path === `/work/${p.slug}`);
@@ -247,7 +247,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
 
           <div className="sm-foot">
             {!slim && (
-              <button type="button" className="sm-notes" role="switch" aria-checked={notes} onClick={() => setNotes(!notes)}>
+              <button type="button" className="sm-guide" role="switch" aria-checked={guide} onClick={() => setGuide(!guide)}>
                 Guide <span className="sm-switch" aria-hidden="true"><i /></span>
               </button>
             )}

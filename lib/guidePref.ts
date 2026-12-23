@@ -3,7 +3,7 @@ const KEY = 'solo-guide';
 const EVENT = 'solo-guide-change';
 let memory = true;
 
-export function notesOn() {
+export function guideOn() {
   try {
     const saved = localStorage.getItem(KEY);
     return saved === null ? memory : saved !== 'off';
@@ -12,13 +12,13 @@ export function notesOn() {
   }
 }
 
-export function setNotes(on: boolean) {
+export function setGuide(on: boolean) {
   memory = on;
   try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch {}
   window.dispatchEvent(new Event(EVENT));
 }
 
-export function subscribeNotes(fn: () => void) {
+export function subscribeGuide(fn: () => void) {
   window.addEventListener(EVENT, fn);
   window.addEventListener('storage', fn);
   return () => {
