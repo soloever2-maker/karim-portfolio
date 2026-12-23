@@ -1,6 +1,6 @@
-// On/off state of the dots' notes, shared by the notes themselves and the switch in the menu.
-const KEY = 'solo-notes';
-const EVENT = 'solo-notes-change';
+// On/off state of the guide, shared by its own button and the switch in the menu.
+const KEY = 'solo-guide';
+const EVENT = 'solo-guide-change';
 let memory = true;
 
 export function notesOn() {

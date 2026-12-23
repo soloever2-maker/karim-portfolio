@@ -248,7 +248,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
           <div className="sm-foot">
             {!slim && (
               <button type="button" className="sm-notes" role="switch" aria-checked={notes} onClick={() => setNotes(!notes)}>
-                Notes from the dots <span className="sm-switch" aria-hidden="true"><i /></span>
+                Guide <span className="sm-switch" aria-hidden="true"><i /></span>
               </button>
             )}
             <div className="sm-write">
