@@ -4,8 +4,8 @@ export type Story = {
   app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
 
-// Copied word for word from the client's public post. Do not edit the wording.
-export type ClientQuote = { thanks: string; arabic: string; result: string; by: string; role: string; url: string };
+// Copied word for word from what the client wrote. Do not edit the wording. `url` is the public post, when there is one.
+export type ClientQuote = { thanks: string; arabic?: string; result: string; by: string; role: string; url?: string };
 
 export type Project = {
   slug: string;
@@ -153,6 +153,12 @@ export const projects: Project[] = [
       'The hardest part was explaining the services. We solved it with a clear design, a clear journey from the first page to booking, and very plain wording, so a visitor always knows what is offered and what to do next.',
     ],
     url: 'https://nefertitiretreats.com',
+    quote: {
+      thanks: "Thanks Kareem I couldn't do it without you.",
+      result: "I had such a great experience working with him on my business website! He was always there whenever I had a comment or wanted to make a change, and he got things done quickly. He also shared lots of helpful tips to make the site look and work even better. I’m really happy with how it turned out and would definitely ask for professional help in any future projects.",
+      by: 'Azza',
+      role: 'Founder, Nefertiti Retreats',
+    },
     color: '#7E3560',
     text: '#FBF6EC',
     image: '/work/nefertiti.webp',

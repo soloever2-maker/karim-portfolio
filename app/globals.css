@@ -633,6 +633,17 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 .words figcaption b { display: block; font-size: 18px; }
 .words-links { display: flex; flex-wrap: wrap; gap: 14px 24px; }
 .words-links .text-link { text-decoration-color: var(--words); }
+.words-row { display: grid; gap: 28px; }
+@media (min-width: 900px) {
+  .words-row { grid-template-columns: 1fr 1fr; }
+  .words-row .words { display: flex; flex-direction: column; padding: 44px 36px 34px 72px; }
+  .words-row .words-line { left: 34px; }
+  .words-row .words-line::after { top: 50px; }
+  .words-row .words-main { font-size: 30px; }
+  .words-row .words-ar { font-size: 30px; }
+  .words-row .words-more { font-size: 17px; }
+  .words-row figcaption { margin-top: auto; padding-top: 28px; }
+}
 @media (max-width: 640px) {
   .words-sec { padding-top: 56px; }
   .words { padding: 32px 22px 28px 46px; }

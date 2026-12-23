@@ -25,7 +25,7 @@ const trail: TrailItem[] = published.flatMap((p): TrailItem[] => {
   return out;
 });
 
-const praised = published.find((p) => p.quote);
+const praised = published.filter((p) => p.quote).reverse();
 
 export default function Home() {
   return (
@@ -66,10 +66,12 @@ export default function Home() {
 
       <Work items={published} />
 
-      {praised?.quote && (
+      {praised.length > 0 && (
         <section id="words" className="wrap words-sec" aria-labelledby="words-title">
-          <h2 id="words-title">In a client&apos;s words.</h2>
-          <ClientWords quote={praised.quote} color={praised.color} tile={praised.story?.identity?.tile ?? '#F4EFE5'} story={`/work/${praised.slug}`} />
+          <h2 id="words-title">In my clients&apos; words.</h2>
+          <div className="words-row">
+            {praised.map((p) => p.quote && <ClientWords key={p.slug} quote={p.quote} color={p.color} tile={p.story?.identity?.tile ?? '#F4EFE5'} story={`/work/${p.slug}`} />)}
+          </div>
         </section>
       )}
 

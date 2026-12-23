@@ -24,7 +24,8 @@ export const homeStops: Stop[] = [
   { at: '.filters button:last-child', dot: 'yellow', say: 'Looking for something specific? Filter the projects here.' },
   { at: '.scroller', dot: 'yellow', on: true, say: 'Each card is a real project. Tap it to read the full story.' },
   { at: '.work .dots', dot: 'yellow', up: true, say: 'Swipe the cards, there are more projects.' },
-  { at: '.words-links a:last-child', dot: 'coral', say: 'Elisa wrote this after her website went live. Tap to read her full post.' },
+  { at: '.words-links a[target]', dot: 'coral', say: 'Elisa wrote this after her website went live. Tap to read her full post.' },
+  { at: '.words.plain figcaption span', dot: 'coral', say: 'Azza runs Nefertiti Retreats. This is how she found working with Kareem.' },
   { at: '.steps > li:nth-child(1) h3', dot: 'coral', mark: true, say: 'Step one: decide who your brand is and how it looks.' },
   { at: '.steps > li:nth-child(2) h3', dot: 'yellow', mark: true, say: 'Step two: Kareem designs and builds your website himself.' },
   { at: '.steps > li:nth-child(3) h3', dot: 'cobalt', mark: true, say: 'Step three: it goes live, and he stays around to help.' },
@@ -48,7 +49,8 @@ export const caseStops: Stop[] = [
   { at: '#story-site', dot: 'cobalt', mark: true, say: 'The website that grew out of that identity.' },
   { at: '.story-split .phone', dot: 'cobalt', on: true, say: 'And this is how it looks on a phone.' },
   { at: '#story-app', dot: 'yellow', mark: true, say: 'The same brand, as an app you can download.' },
-  { at: '.words-links a:last-child', dot: 'yellow', say: 'These are the client’s own words. Tap to read her full post.' },
+  { at: '.words-links a[target]', dot: 'yellow', say: 'These are the client’s own words. Tap to read her full post.' },
+  { at: '.words.plain figcaption span', dot: 'yellow', say: 'These are the client’s own words about working with Kareem.' },
   { at: '.case-close p', dot: 'coral', mark: true, up: true, say: 'Like it? Ask Kareem for a free consultation.' },
 ];
 
