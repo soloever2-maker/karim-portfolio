@@ -619,3 +619,23 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
   .gd-bubble p { font-size: 15px; }
 }
 @media print { .sm-tab, .gd, .gd-mark, .gd-toggle { display: none; } }
+
+/* A client's own words, in their brand's colours */
+.words-sec { padding-top: 70px; padding-bottom: 10px; }
+.words-sec h2 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 28px; }
+.words { position: relative; border-radius: var(--r-l); padding: 48px 56px 40px 92px; color: var(--ink); box-shadow: var(--soft); }
+.words-line { position: absolute; left: 44px; top: 0; bottom: 0; width: 2px; background: var(--words); }
+.words-line::after { content: ''; position: absolute; left: -8px; top: 60px; width: 18px; height: 18px; border-radius: 50%; background: var(--words); }
+.words-main { font-family: var(--font-display-stack); font-weight: 600; font-size: clamp(25px, 3.6vw, 42px); line-height: 1.18; text-wrap: balance; }
+.words-ar { font-size: clamp(27px, 3.4vw, 38px); line-height: 1.5; color: var(--words); margin-top: 12px; }
+.words-more { max-width: 640px; margin-top: 16px; font-size: 18px; line-height: 1.6; }
+.words figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 28px; margin-top: 30px; }
+.words figcaption b { display: block; font-size: 18px; }
+.words-links { display: flex; flex-wrap: wrap; gap: 14px 24px; }
+.words-links .text-link { text-decoration-color: var(--words); }
+@media (max-width: 640px) {
+  .words-sec { padding-top: 56px; }
+  .words { padding: 32px 22px 28px 46px; }
+  .words-line { left: 22px; }
+  .words-line::after { top: 38px; }
+}

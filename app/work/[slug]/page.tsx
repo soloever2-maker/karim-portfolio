@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { LuArrowLeft, LuArrowUpRight } from 'react-icons/lu';
 import { FaApple, FaGooglePlay } from 'react-icons/fa6';
 import { Browser } from '@/components/Browser';
+import { ClientWords } from '@/components/ClientWords';
 import { published } from '@/data/projects';
 import { siteUrl, trim, fit } from '@/lib/site';
 import { fontFamilyFor } from '@/lib/caseFonts';
@@ -180,6 +181,12 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
             <a className="btn" href={p.story.app.appStore} target="_blank" rel="noopener noreferrer"><FaApple aria-hidden="true" /> App Store</a>
             <a className="btn ghost" href={p.story.app.playStore} target="_blank" rel="noopener noreferrer"><FaGooglePlay aria-hidden="true" /> Google Play</a>
           </div>
+        </section>
+      )}
+      {p.quote && (
+        <section className="story wrap" aria-labelledby="story-words">
+          <h2 id="story-words">In the client&apos;s words</h2>
+          <ClientWords quote={p.quote} color={p.color} tile={tileBg} />
         </section>
       )}
       <section className="case-close">

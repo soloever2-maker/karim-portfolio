@@ -4,6 +4,9 @@ export type Story = {
   app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
 
+// Copied word for word from the client's public post. Do not edit the wording.
+export type ClientQuote = { thanks: string; arabic: string; result: string; by: string; role: string; url: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -21,6 +24,7 @@ export type Project = {
   sector: string;
   own?: boolean;
   story?: Story;
+  quote?: ClientQuote;
 };
 
 export const projects: Project[] = [
@@ -242,6 +246,14 @@ export const projects: Project[] = [
       'The coach loves the design exactly as it is now.',
     ],
     url: 'https://www.theinnermeridian.com/',
+    quote: {
+      thanks: 'A HUGE thank you to my friend Kareem Rashad - for the support, the dedication and for being you 🤍',
+      arabic: 'تسلم إيدك يا كابتن!',
+      result: 'So the new Inner Meridian is genuinely me, inviting you into my world, with no performance mask. Just me, between my worlds, and the richness that comes with it.',
+      by: 'Elisa Papi',
+      role: 'The Inner Meridian',
+      url: 'https://lnkd.in/p/e3Z2wcAT',
+    },
     color: '#A94B35',
     text: '#FBF6EC',
     image: '/work/inner-meridian.webp',

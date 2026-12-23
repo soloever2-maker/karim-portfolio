@@ -8,6 +8,7 @@ import { Browser } from '@/components/Browser';
 import { Consult } from '@/components/Consult';
 import { Trail, type TrailItem } from '@/components/Trail';
 import { LoopVideo } from '@/components/LoopVideo';
+import { ClientWords } from '@/components/ClientWords';
 import { FaqItem } from '@/components/FaqItem';
 import { published, concepts, contact } from '@/data/projects';
 import { faqs } from '@/lib/site';
@@ -23,6 +24,8 @@ const trail: TrailItem[] = published.flatMap((p): TrailItem[] => {
   out.push({ kind: 'palette', name: p.name, colors: id.palette.map((c) => c.hex) });
   return out;
 });
+
+const praised = published.find((p) => p.quote);
 
 export default function Home() {
   return (
@@ -62,6 +65,13 @@ export default function Home() {
       <Trail items={trail} />
 
       <Work items={published} />
+
+      {praised?.quote && (
+        <section id="words" className="wrap words-sec" aria-labelledby="words-title">
+          <h2 id="words-title">In a client&apos;s words.</h2>
+          <ClientWords quote={praised.quote} color={praised.color} tile={praised.story?.identity?.tile ?? '#F4EFE5'} story={`/work/${praised.slug}`} />
+        </section>
+      )}
 
       <section id="approach" className="wrap approach" aria-labelledby="approach-title">
         <h2 id="approach-title">Identity first. Then the website.</h2>
