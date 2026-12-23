@@ -46,12 +46,13 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
   const [copied, setCopied] = useState(false);
   const [tucked, setTucked] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const notes = useSyncExternalStore(subscribeNotes, notesOn, () => true);
   const pinned = slim && canPin;
 
   const project = projects.find((p) => path === `/work/${p.slug}`);
   const here = home ? SECTIONS.find((s) => s.id === section)?.label ?? 'Start'
-    : project ? 'Work' : path === TRAVEL.href ? TRAVEL.label : 'Menu';
+    : project ? 'Work' : path === TRAVEL.href ? TRAVEL.label : null;
 
   useEffect(() => {
     try { setSlim(localStorage.getItem(SLIM_KEY) === '1'); } catch {}
@@ -70,6 +71,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
       frame = 0;
       const y = window.scrollY;
       if (Math.abs(y - last) > 8) { setTucked(y > last && y > 200); last = y; }
+      setAtTop(y < 160);
       const end = document.querySelector('.foot-bottom');
       setAtEnd(!!end && end.getBoundingClientRect().top < window.innerHeight);
       if (!home) return;
@@ -155,14 +157,15 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
       <button
         ref={tab}
         type="button"
-        className={`sm-tab${tucked ? ' tucked' : ''}${open || atEnd ? ' away' : ''}`}
+        className={`sm-tab${home && atTop ? ' first' : ''}${tucked ? ' tucked' : ''}${open || atEnd ? ' away' : ''}`}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={`Open the menu. You are at: ${here}`}
+        aria-label={here ? `Menu. You are at: ${here}` : 'Menu'}
         inert={open || atEnd}
         onClick={() => setOpen(true)}
       >
         <span className="sm-dots" aria-hidden="true"><i /><i /><i /></span>
+        <b aria-hidden="true">Menu</b>
         <span className="sm-here" aria-hidden="true"><span>{here}</span></span>
       </button>
 
