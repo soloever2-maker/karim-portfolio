@@ -170,7 +170,7 @@ img { max-width: 100%; height: auto; display: block; }
 .concepts > .wrap::before { content: ''; display: block; height: 4px; border-radius: 4px; background: var(--coral); margin-bottom: 44px; }
 .concepts h2 { font-size: clamp(28px, 4vw, 44px); }
 .concepts > .wrap > p { color: var(--muted); margin: 10px 0 30px; max-width: 520px; }
-.concept-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.concept-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; }
 .concept { border-radius: var(--r-m); padding: 22px; text-decoration: none; display: flex; flex-direction: column; gap: 14px; border: 2px dashed currentColor; }
 .concept:focus-visible { outline-color: var(--ink); }
 .concept h3 { font-size: 24px; line-height: 1.15; }
@@ -219,7 +219,7 @@ img { max-width: 100%; height: auto; display: block; }
 .socials a img { display: block; width: 100%; height: 100%; }
 .socials a:hover { transform: translate(0, -3px) rotate(-4deg); }
 @media (max-width: 480px) { .socials { gap: 10px; } .socials a { width: 48px; height: 48px; } }
-.contact-img { max-width: 420px; justify-self: center; border-radius: var(--r-l); overflow: hidden; transform: rotate(-2deg); background: var(--yellow); }
+.contact-img { max-width: min(420px, 100%); justify-self: center; border-radius: var(--r-l); overflow: hidden; transform: rotate(-2deg); background: var(--yellow); }
 .slogan { font-family: var(--font-display-stack); font-weight: 700; text-align: center; font-size: clamp(30px, 6vw, 72px); line-height: 1.05; margin-top: 50px; padding: 0 24px; color: var(--yellow); }
 
 /* case page */
@@ -558,9 +558,14 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 .sm-face img { width: 100%; height: 100%; object-fit: cover; }
 
 /* colors only: the same chips as a narrow strip, the current one pulled out like a leaf of the book */
-.sm-sheet.slim { width: 84px; }
+:root { --dock: 84px; }
+.sm-sheet.slim { width: var(--dock); }
+/* where the page has no free margin for the strip, it moves aside so nothing is covered */
+@media (max-width: 1359px) {
+  html.sm-dock body { padding-left: var(--dock); }
+}
 .slim .sm-head { flex-direction: column; padding: 14px 0 6px; }
-.slim .sm-scroll { padding: 4px 0; scrollbar-width: none; }
+.slim .sm-scroll { padding: 4px 0; scrollbar-width: none; overscroll-behavior: auto; }
 .slim .sm-line::before { content: none; }
 .slim .sm-row { padding: 4px 0; min-height: 48px; }
 .slim .sm-chip { width: 50px; height: 40px; border-left: 0; border-radius: 0 10px 10px 0; font-size: 18px; transition: width .3s var(--ease); }
@@ -576,6 +581,17 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
   .sm-tab.first .sm-here, .sm-tab.first .sm-dots { display: none; }
   .sm-tab.first { padding: 6px 20px; }
   .sm-tab.first b { margin-left: 0; }
+  :root { --dock: 60px; }
+  .slim .sm-chip { width: 42px; }
+  .slim .sm-line.current .sm-chip { width: 54px; }
+  .slim .sm-row:hover .sm-chip { width: 48px; }
+}
+/* a phone with the strip open: its Work chip already goes back to all work, so the header keeps the logo and the main button */
+@media (max-width: 480px) {
+  html.sm-dock .case-nav .back { display: none; }
+  html.sm-dock .contact, html.sm-dock .site-foot { overflow-x: clip; }
+  html.sm-dock .phone { width: min(250px, 100%); }
+  html.sm-dock .colophon { padding: 28px 14px; }
 }
 @media (max-width: 1560px) {
   .sm-tab.tucked:not(:hover) .sm-here { grid-template-columns: 0fr; }
@@ -591,6 +607,8 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
   .sm-mail .sm-name small { font-size: 13px; }
 }
 /* guide: a dot of the logo walks to things on the page, points at them and explains them */
+/* cuts what sticks out sideways while the dot walks: on a phone that would widen the whole page */
+.gd-lane { position: absolute; left: 0; right: 0; top: 0; height: 1px; overflow-x: clip; overflow-y: visible; }
 .gd-mark { position: absolute; z-index: 40; pointer-events: none; overflow: visible; fill: none; stroke-width: 5; stroke-linecap: round; }
 .gd-ink-coral { stroke: var(--coral); }
 .gd-ink-yellow { stroke: var(--yellow); }

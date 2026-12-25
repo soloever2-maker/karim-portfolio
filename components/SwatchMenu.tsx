@@ -27,7 +27,6 @@ const SECTIONS: Section[] = [
 ];
 const TRAVEL = { href: '/travel-website-design', label: 'Travel websites', words: 'tours camps retreats booking service' };
 const SLIM_KEY = 'solo-menu-slim';
-const PINNABLE = '(min-width: 1360px)'; // enough free margin for the slim strip to stay open beside the page
 
 const stripes = (colors: string[]) =>
   `linear-gradient(90deg, ${colors.map((c, i) => `${c} ${(i / colors.length) * 100}% ${((i + 1) / colors.length) * 100}%`).join(', ')})`;
@@ -39,7 +38,6 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
   const tab = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [slim, setSlim] = useState(false);
-  const [canPin, setCanPin] = useState(false);
   const [section, setSection] = useState('top');
   const [workOpen, setWorkOpen] = useState(true);
   const [query, setQuery] = useState('');
@@ -48,7 +46,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
   const [atEnd, setAtEnd] = useState(false);
   const [atTop, setAtTop] = useState(true);
   const guide = useSyncExternalStore(subscribeGuide, guideOn, () => true);
-  const pinned = slim && canPin;
+  const pinned = slim; // the slim strip stands beside the page, which keeps scrolling
 
   const project = projects.find((p) => path === `/work/${p.slug}`);
   const here = home ? SECTIONS.find((s) => s.id === section)?.label ?? 'Start'
@@ -56,11 +54,6 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
 
   useEffect(() => {
     try { setSlim(localStorage.getItem(SLIM_KEY) === '1'); } catch {}
-    const mq = window.matchMedia(PINNABLE);
-    const update = () => setCanPin(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
   }, []);
 
   // Which section the visitor is in, and whether the tab should tuck in (scrolling down on a small screen) or leave (end of the page).
@@ -101,8 +94,13 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
     if (d.open) d.close();
     if (pinned) d.show();
     else d.showModal();
-    document.documentElement.classList.toggle('sm-lock', !pinned);
-    return () => document.documentElement.classList.remove('sm-lock');
+    const root = document.documentElement.classList;
+    root.add(pinned ? 'sm-dock' : 'sm-lock');
+    if (pinned) window.dispatchEvent(new Event('resize')); // the page moved aside, so the guide has to find its place again
+    return () => {
+      root.remove('sm-dock', 'sm-lock');
+      if (pinned) window.dispatchEvent(new Event('resize'));
+    };
   }, [open, pinned]);
 
   const close = useCallback((moving = false) => {

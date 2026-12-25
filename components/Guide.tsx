@@ -39,6 +39,7 @@ function place(stop: Stop, from: Spot | null): Spot | null {
   if (!el) return null;
   const r = boxOf(el, stop);
   const vw = document.documentElement.clientWidth;
+  const start = parseFloat(getComputedStyle(document.body).paddingLeft) || 0; // room taken by the slim menu
   const size = vw < 821 ? 82 : 100;
   const tall = size * 0.77;
   const down = window.scrollY;
@@ -50,11 +51,11 @@ function place(stop: Stop, from: Spot | null): Spot | null {
     x = Math.min(r.right, vw) - size - Math.min(40, r.width * 0.08);
     y = r.top + r.height * 0.5 - tall / 2;
   } else if (x + size > vw - EDGE) {
-    if (r.left - size - 6 > EDGE) { x = r.left - size - 6; flip = true; }
+    if (r.left - size - 6 > start + EDGE) { x = r.left - size - 6; flip = true; }
     else { x = vw - size - EDGE; y = r.bottom + 4; }
   }
-  const width = Math.min(vw < 821 ? 226 : 250, vw - EDGE * 2);
-  const left = Math.max(EDGE, Math.min(x + size - width * 0.72, vw - width - EDGE)) - x;
+  const width = Math.min(vw < 821 ? 226 : 250, vw - start - EDGE * 2);
+  const left = Math.max(start + EDGE, Math.min(x + size - width * 0.72, vw - width - EDGE)) - x;
   return {
     stop, x: Math.round(x), y: Math.round(y + down), size, flip,
     far: !from || Math.abs(from.y - (y + down)) > window.innerHeight * 1.6,
@@ -145,7 +146,7 @@ export function Guide() {
   return (
     <>
       {on && spot && (
-        <>
+        <div className="gd-lane">
           {spot.line && (
             <svg key={spot.stop.at} className={`gd-mark gd-ink-${spot.stop.dot}`} aria-hidden="true" width={spot.line.w} height={14} style={{ left: spot.line.x, top: spot.line.y }}>
               <path d={linePath(spot.line.w)} pathLength={1} />
@@ -163,7 +164,7 @@ export function Guide() {
               </button>
             </div>
           </aside>
-        </>
+        </div>
       )}
       <button type="button" className="gd-toggle" role="switch" aria-checked={on} onClick={() => setGuide(!on)}>
         Guide <span className="sm-switch" aria-hidden="true"><i /></span>
