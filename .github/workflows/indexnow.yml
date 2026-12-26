@@ -1,0 +1,40 @@
+name: IndexNow portfolio updates
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'data/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'next.config.*'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/indexnow.mjs'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  statuses: read
+concurrency:
+  group: indexnow-portfolio
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Submit updated portfolio URLs after production deploy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.before || '' }}
+          INDEXNOW_ALL: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: node scripts/indexnow.mjs "${BASE_SHA:-HEAD~1}" "$GITHUB_SHA"
