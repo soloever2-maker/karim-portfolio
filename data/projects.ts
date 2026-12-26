@@ -18,6 +18,7 @@ export type Project = {
   color: string;
   text: string;
   image: string | null;
+  imageAlt?: string;
   focus: string;
   seoTitle: string;
   status: string;
@@ -93,6 +94,28 @@ export const projects: Project[] = [
         ],
       },
     },
+  },
+  {
+    slug: 'harmony-breath',
+    status: 'Live',
+    sector: 'Wellness',
+    seoTitle: 'Harmony Breath: Squarespace website refresh in Zürich',
+    name: 'Harmony Breath',
+    line: 'A calmer, more personal Squarespace website for a breathwork and yoga practitioner in Zürich, with an easier way to discover sessions and events.',
+    categories: ['Website refresh', 'Squarespace'],
+    detail: 'Harmony Breath is Lara’s breathwork and yoga practice in Zürich, Switzerland. The project was a visual and structural refresh of her existing Squarespace website, retaining her existing brand and content while making the experience feel warmer, clearer and more cohesive.',
+    body: [
+      'The aim was to help visitors find the right way to begin, whether they were looking for a private breathwork session, a group session, a yoga class or an upcoming workshop.',
+      'A softer, more natural visual language carries through the pages: an earthy palette, generous typography, a flowing line inspired by the rhythm of breathing, and photography from Lara’s own practice.',
+      'The sessions and events were reorganised into clear pathways, with upcoming dates on the homepage and categorised event listings that Lara can maintain in Squarespace herself.',
+      'The work also refined navigation, the mobile experience and contact pathways, preserving direct enquiries through WhatsApp and keeping the site manageable without a platform migration.',
+    ],
+    url: 'https://www.harmonybreath.ch/',
+    color: '#E1E5D6',
+    text: '#34352D',
+    image: '/work/harmony-breath.webp',
+    imageAlt: 'Lara guiding a breathwork participant, from the Harmony Breath website',
+    focus: '50% 42%',
   },
   {
     slug: 'travel-legends-egypt',

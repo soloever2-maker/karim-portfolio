@@ -204,7 +204,7 @@ export function Work({ items }: { items: Project[] }) {
             onClick={() => remember(p.slug)}
           >
             <div className="card-visual">
-              <Browser src={p.image!} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 820px) 80vw, 400px" priority={i < 3} />
+              <Browser src={p.image!} alt={p.imageAlt ?? `${p.name} website`} focus={p.focus} sizes="(max-width: 820px) 80vw, 400px" priority={i < 3} />
               {p.story?.identity && <IdentityBadge p={p} />}
             </div>
             <div className="card-body">

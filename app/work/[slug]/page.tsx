@@ -97,7 +97,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
               </div>
             )}
           </div>
-          {!lead && p.image && <Browser src={p.image} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 1120px) 90vw, 1070px" priority />}
+          {!lead && p.image && <Browser src={p.image} alt={p.imageAlt ?? `${p.name} website`} focus={p.focus} sizes="(max-width: 1120px) 90vw, 1070px" priority />}
         </div>
       </section>
       <dl className="wrap facts">
@@ -156,7 +156,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
         <section className="story wrap" aria-labelledby="story-site">
           <h2 id="story-site">The website</h2>
           <div className="story-site">
-            {lead && p.image && <Browser src={p.image} alt={`${p.name} website`} focus={p.focus} sizes="(max-width: 1120px) 90vw, 1070px" />}
+            {lead && p.image && <Browser src={p.image} alt={p.imageAlt ?? `${p.name} website`} focus={p.focus} sizes="(max-width: 1120px) 90vw, 1070px" />}
             {p.story?.site && (
               <div className="story-split">
                 <ul className="points">{p.story.site.points.map((t) => <li key={t}>{t}</li>)}</ul>
