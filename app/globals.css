@@ -668,3 +668,31 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
   .words-line { left: 22px; }
   .words-line::after { top: 38px; }
 }
+
+
+/* A brand-led, editorial cover for a website project whose original hero photo is portrait.
+   Keep the ordinary screenshot treatment unchanged for all other work. */
+.browser-brand-preview {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 4%;
+  padding: 5% 7%;
+  container-type: inline-size;
+  align-items: stretch;
+}
+.card .browser-brand-preview { aspect-ratio: 16 / 10; }
+.browser-brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  justify-content: center;
+  gap: 4%;
+  line-height: 1.05;
+}
+.browser-brand-name { font-family: Georgia, serif; font-size: clamp(11px, 4cqw, 30px); margin-bottom: 8%; }
+.browser-brand-label { font-size: clamp(7px, 1.6cqw, 13px); letter-spacing: .1em; line-height: 1.35; }
+.browser-brand-title { font-family: Georgia, serif; font-size: clamp(17px, 6cqw, 70px); line-height: 1.05; text-wrap: balance; }
+.browser-brand-title em { font-weight: inherit; }
+.browser-brand-photo { position: relative; overflow: hidden; min-width: 0; border-radius: 50% 50% 16% 16% / 34% 34% 10% 10%; }
+.browser-brand-photo img { object-fit: cover; }

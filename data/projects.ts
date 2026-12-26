@@ -19,6 +19,7 @@ export type Project = {
   text: string;
   image: string | null;
   imageAlt?: string;
+  websitePreview?: { brand: string; label: string; headline: string; accent: string; background: string; ink: string; accentColor: string };
   focus: string;
   seoTitle: string;
   status: string;
@@ -115,7 +116,16 @@ export const projects: Project[] = [
     text: '#34352D',
     image: '/work/harmony-breath.webp',
     imageAlt: 'Lara guiding a breathwork participant, from the Harmony Breath website',
-    focus: '50% 42%',
+    websitePreview: {
+      brand: 'Harmonybreath',
+      label: 'BREATHWORK & YOGA · ZÜRICH',
+      headline: 'Balance beginnt im',
+      accent: 'Atem.',
+      background: '#E1E5D6',
+      ink: '#34352D',
+      accentColor: '#A56B4E',
+    },
+    focus: '50% 22%',
   },
   {
     slug: 'travel-legends-egypt',
