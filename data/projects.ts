@@ -333,7 +333,7 @@ export const projects: Project[] = [
       'Each trip has its own page with a day-by-day plan, what is included and the best months to go. Travelers can save the trips they like and come back to compare them later.',
       'Behind the site is a simple dashboard. The owners add and edit trips, write blog posts, manage reviews and follow every booking request without touching any code.',
     ],
-    url: 'https://white-desert-trips-demo.vercel.app',
+    url: 'https://white-desert-trips.vercel.app',
     color: '#A94F22',
     text: '#FBF6EC',
     image: '/work/white-desert.webp',
