@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/twitter-image.png'] },
 };
 
-const work = ['travel-legends-egypt', 'white-desert-trips', 'nefertiti-retreats', 'solo-retreats', 'leley-camp']
+const work = ['white-desert-trips', 'nefertiti-retreats', 'solo-retreats', 'leley-camp', 'travel-legends-egypt']
   .flatMap((slug) => published.filter((p) => p.slug === slug));
 
 const points = [

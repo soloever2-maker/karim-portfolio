@@ -25,6 +25,8 @@ export type Project = {
   status: string;
   sector: string;
   own?: boolean;
+  // The live site is offline: keep the case study, hide every link to the site. Remove the flag to bring the links back.
+  paused?: boolean;
   story?: Story;
   quote?: ClientQuote;
 };
@@ -126,49 +128,6 @@ export const projects: Project[] = [
       accentColor: '#A56B4E',
     },
     focus: '50% 22%',
-  },
-  {
-    slug: 'travel-legends-egypt',
-    status: 'Live',
-    sector: 'Travel',
-    seoTitle: 'Travel Legends Egypt: brand and website',
-    name: 'Travel Legends Egypt',
-    line: 'A distinctive travel identity and a multilingual digital experience inspired by the spirit of Egypt.',
-    categories: ['Identity', 'Website', 'Multilingual'],
-    detail: 'A Nile blue and gold identity built around a Horus falcon, with a multilingual travel website.',
-    body: [
-      'We took the website down and rebuilt it three times. Each version taught us more about how the travel market in Egypt really works.',
-      'Along the way we did deep research into every competitor and where each one stands, which let us decide exactly where Travel Legends Egypt should sit in the market.',
-      'From there the question changed: what do we give travelers so a trip is not just an experience? The aim was loyal clients who come back and bring others with them.',
-      'So everything is built around comfort and trust. When travelers feel safe and looked after from the first page to the last day of the trip, they become the brand\'s best marketing by word of mouth. That is what happened.',
-    ],
-    url: 'https://travellegendsegypt.com',
-    color: '#1C4A6B',
-    text: '#FBF6EC',
-    image: '/work/travel-legends.webp',
-    focus: '50% 0%',
-    story: {
-      identity: {
-        tile: '#E8DCC4',
-        logo: '/work/travel-legends-falcon-nile.webp',
-        logoWidth: 320,
-        logoHeight: 294,
-        palette: [
-          { name: 'Gold', hex: '#B8954F' },
-          { name: 'Lapis', hex: '#1F4E6B' },
-          { name: 'Turquoise', hex: '#2E8C86' },
-          { name: 'Deep Nile', hex: '#10303F' },
-          { name: 'Sand', hex: '#E8DCC4' },
-          { name: 'Ivory', hex: '#F6F0E4' },
-        ],
-        fonts: [
-          { name: 'Marcellus', role: 'Headlines' },
-          { name: 'Cinzel', role: 'Wordmark' },
-          { name: 'Cormorant Garamond', role: 'Slogan and pull quotes' },
-          { name: 'Jost', role: 'Body' },
-        ],
-      },
-    },
   },
   {
     slug: 'nefertiti-retreats',
@@ -398,6 +357,50 @@ export const projects: Project[] = [
           { name: 'Newsreader', role: 'Headlines' },
           { name: 'Figtree', role: 'Body' },
           { name: 'IBM Plex Sans Arabic', role: 'Arabic' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'travel-legends-egypt',
+    status: 'Case study',
+    paused: true,
+    sector: 'Travel',
+    seoTitle: 'Travel Legends Egypt: brand and website',
+    name: 'Travel Legends Egypt',
+    line: 'A distinctive travel identity and a multilingual digital experience inspired by the spirit of Egypt.',
+    categories: ['Identity', 'Website', 'Multilingual'],
+    detail: 'A Nile blue and gold identity built around a Horus falcon, with a multilingual travel website.',
+    body: [
+      'We took the website down and rebuilt it three times. Each version taught us more about how the travel market in Egypt really works.',
+      'Along the way we did deep research into every competitor and where each one stands, which let us decide exactly where Travel Legends Egypt should sit in the market.',
+      'From there the question changed: what do we give travelers so a trip is not just an experience? The aim was loyal clients who come back and bring others with them.',
+      'So everything is built around comfort and trust. When travelers feel safe and looked after from the first page to the last day of the trip, they become the brand\'s best marketing by word of mouth. That is what happened.',
+    ],
+    url: 'https://travellegendsegypt.com',
+    color: '#1C4A6B',
+    text: '#FBF6EC',
+    image: '/work/travel-legends.webp',
+    focus: '50% 0%',
+    story: {
+      identity: {
+        tile: '#E8DCC4',
+        logo: '/work/travel-legends-falcon-nile.webp',
+        logoWidth: 320,
+        logoHeight: 294,
+        palette: [
+          { name: 'Gold', hex: '#B8954F' },
+          { name: 'Lapis', hex: '#1F4E6B' },
+          { name: 'Turquoise', hex: '#2E8C86' },
+          { name: 'Deep Nile', hex: '#10303F' },
+          { name: 'Sand', hex: '#E8DCC4' },
+          { name: 'Ivory', hex: '#F6F0E4' },
+        ],
+        fonts: [
+          { name: 'Marcellus', role: 'Headlines' },
+          { name: 'Cinzel', role: 'Wordmark' },
+          { name: 'Cormorant Garamond', role: 'Slogan and pull quotes' },
+          { name: 'Jost', role: 'Body' },
         ],
       },
     },

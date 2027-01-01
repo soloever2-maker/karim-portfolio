@@ -49,7 +49,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
         keywords: [...p.categories.map((c) => `${c} design`), p.sector],
         inLanguage: 'en',
         isPartOf: { '@id': `${siteUrl}/#website` },
-        sameAs: p.story?.app ? [p.url, p.story.app.appStore, p.story.app.playStore] : p.url,
+        sameAs: p.paused ? undefined : p.story?.app ? [p.url, p.story.app.appStore, p.story.app.playStore] : p.url,
         creator: { '@id': `${siteUrl}/#karim` },
       },
       {
@@ -104,7 +104,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
         <div><dt>Role</dt><dd>{p.categories.join(' · ')}</dd></div>
         <div><dt>Status</dt><dd>{p.status}</dd></div>
         <div><dt>Sector</dt><dd>{p.sector}</dd></div>
-        {!p.own && <div><dt>Live</dt><dd><a href={p.url} target="_blank" rel="noopener noreferrer">Visit website</a></dd></div>}
+        {!p.own && !p.paused && <div><dt>Live</dt><dd><a href={p.url} target="_blank" rel="noopener noreferrer">Visit website</a></dd></div>}
       </dl>
       <div className="wrap case-body">
         <h2>The project</h2>
@@ -193,7 +193,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
         <div className="wrap">
           <p>Want something like this for your brand?</p>
           <Link href="/#contact" className="btn">Free consultation</Link>
-          {!p.own && <a className="btn ghost" href={p.url} target="_blank" rel="noopener noreferrer">Visit live site <LuArrowUpRight aria-hidden="true" /></a>}
+          {!p.own && !p.paused && <a className="btn ghost" href={p.url} target="_blank" rel="noopener noreferrer">Visit live site <LuArrowUpRight aria-hidden="true" /></a>}
         </div>
       </section>
       <nav className="case-pager" aria-label="More projects">

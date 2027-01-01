@@ -23,7 +23,7 @@ export const faqs = [
   },
   {
     q: 'Do you work with clients outside Egypt?',
-    a: 'Yes. I am based in Cairo and work in English. The Inner Meridian is a website for a coaching client in Switzerland, and Travel Legends Egypt is published in several languages for travelers from around the world.',
+    a: 'Yes. I am based in Cairo and work in English. The Inner Meridian is a website for a coaching client in Switzerland, and Travel Legends Egypt was designed in several languages for travelers from around the world.',
   },
   {
     q: 'What kinds of websites have you built?',
