@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { IconType } from 'react-icons';
 import {
-  LuBrush, LuChevronDown, LuSend, LuCopy, LuCheck, LuHammer, LuHand, LuLayers, LuMessageCircle, LuSunrise, LuTreePalm,
+  LuBrush, LuChevronDown, LuSend, LuCopy, LuCheck, LuHammer, LuHand, LuLayers, LuMessageCircle, LuMonitorSmartphone, LuSunrise, LuTreePalm,
   LuPanelLeftClose, LuPanelLeftOpen, LuSearch, LuSmile,
 } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
@@ -20,6 +20,7 @@ type Section = { id: string; label: string; words: string; paint: string; light?
 const SECTIONS: Section[] = [
   { id: 'top', label: 'Start', words: 'home hero intro', paint: 'var(--coral)', Icon: LuHand },
   { id: 'work', label: 'Work', words: 'projects portfolio case studies', paint: 'var(--yellow)', Icon: LuLayers },
+  { id: 'systems', label: 'Systems', words: 'b2b internal tools portals dashboards call center', paint: '#0B1220', light: true, Icon: LuMonitorSmartphone },
   { id: 'approach', label: 'Approach', words: 'process steps identity website launch how i work experience', paint: 'var(--mint)', Icon: LuBrush },
   { id: 'about', label: 'About', words: 'kareem rashad cairo who', paint: 'var(--lilac)', Icon: LuSmile },
   { id: 'in-progress', label: 'In progress', words: 'building now concepts zad outfit', paint: 'var(--peach)', Icon: LuHammer },

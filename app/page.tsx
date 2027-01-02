@@ -4,6 +4,7 @@ import { LuArrowUpRight } from 'react-icons/lu';
 import { PullCord } from '@/components/PullCord';
 import { TopOnLoad } from '@/components/TopOnLoad';
 import { Work } from '@/components/Work';
+import { Systems } from '@/components/Systems';
 import { Browser } from '@/components/Browser';
 import { Consult } from '@/components/Consult';
 import { Trail, type TrailItem } from '@/components/Trail';
@@ -65,7 +66,9 @@ export default function Home() {
 
       <Trail items={trail} />
 
-      <Work items={published} />
+      <Work items={published.filter((p) => !p.internal)} />
+
+      <Systems items={published.filter((p) => p.internal)} />
 
       {praised.length > 0 && (
         <section id="words" className="wrap words-sec" aria-labelledby="words-title">

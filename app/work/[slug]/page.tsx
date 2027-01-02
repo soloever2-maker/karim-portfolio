@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { LuArrowLeft, LuArrowUpRight } from 'react-icons/lu';
 import { FaApple, FaGooglePlay } from 'react-icons/fa6';
 import { Browser } from '@/components/Browser';
+import { SystemHero, SystemStory } from '@/components/SystemStory';
 import { ClientWords } from '@/components/ClientWords';
 import { published } from '@/data/projects';
 import { siteUrl, trim, fit } from '@/lib/site';
@@ -49,7 +50,7 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
         keywords: [...p.categories.map((c) => `${c} design`), p.sector],
         inLanguage: 'en',
         isPartOf: { '@id': `${siteUrl}/#website` },
-        sameAs: p.paused ? undefined : p.story?.app ? [p.url, p.story.app.appStore, p.story.app.playStore] : p.url,
+        sameAs: p.paused || p.internal ? undefined : p.story?.app ? [p.url, p.story.app.appStore, p.story.app.playStore] : p.url,
         creator: { '@id': `${siteUrl}/#karim` },
       },
       {
@@ -62,6 +63,8 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
     ],
   };
 
+  const system = p.story?.system;
+  const live = !p.own && !p.paused && !p.internal;
   const id = p.story?.identity;
   const tileBg = id?.tile ?? '#F4EFE5';
   const lead = id && (id.logo || id.symbols || id.pattern);
@@ -97,20 +100,24 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
               </div>
             )}
           </div>
-          {!lead && p.image && <Browser src={p.image} alt={p.imageAlt ?? `${p.name} website`} focus={p.focus} preview={p.websitePreview} sizes="(max-width: 1120px) 90vw, 1070px" priority />}
+          {system && <SystemHero story={system} />}
+          {!system && !lead && p.image && <Browser src={p.image} alt={p.imageAlt ?? `${p.name} website`} focus={p.focus} preview={p.websitePreview} sizes="(max-width: 1120px) 90vw, 1070px" priority />}
         </div>
       </section>
       <dl className="wrap facts">
         <div><dt>Role</dt><dd>{p.categories.join(' · ')}</dd></div>
         <div><dt>Status</dt><dd>{p.status}</dd></div>
         <div><dt>Sector</dt><dd>{p.sector}</dd></div>
-        {!p.own && !p.paused && <div><dt>Live</dt><dd><a href={p.url} target="_blank" rel="noopener noreferrer">Visit website</a></dd></div>}
+        {p.internal && <div><dt>Client</dt><dd>{p.internal.client}</dd></div>}
+        {p.internal && <div><dt>Team</dt><dd>{p.internal.team}</dd></div>}
+        {live && <div><dt>Live</dt><dd><a href={p.url} target="_blank" rel="noopener noreferrer">Visit website</a></dd></div>}
       </dl>
       <div className="wrap case-body">
         <h2>The project</h2>
         <p>{p.detail}</p>
         {p.body?.map((t) => <p key={t}>{t}</p>)}
       </div>
+      {system && <SystemStory story={system} />}
       {id && (
         <section className="story wrap" aria-labelledby="story-identity">
           <h2 id="story-identity">The identity</h2>
@@ -191,9 +198,9 @@ export default async function Case({ params }: { params: Promise<{ slug: string 
       )}
       <section className="case-close">
         <div className="wrap">
-          <p>Want something like this for your brand?</p>
+          <p>Want something like this for your {system ? 'team' : 'brand'}?</p>
           <Link href="/#contact" className="btn">Free consultation</Link>
-          {!p.own && !p.paused && <a className="btn ghost" href={p.url} target="_blank" rel="noopener noreferrer">Visit live site <LuArrowUpRight aria-hidden="true" /></a>}
+          {live && <a className="btn ghost" href={p.url} target="_blank" rel="noopener noreferrer">Visit live site <LuArrowUpRight aria-hidden="true" /></a>}
         </div>
       </section>
       <nav className="case-pager" aria-label="More projects">

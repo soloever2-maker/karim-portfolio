@@ -16,6 +16,7 @@ Website: https://madebykareem.com
 
 ## Case studies
 - [Align with Enjy](https://madebykareem.com/work/align-with-enjy): identity, Arabic-first website and booking apps for a ladies-only yoga and wellness studio in Egypt. Live site: https://enjy-flow-wa.vercel.app. Apps: https://apps.apple.com/eg/app/align-with-enjy/id6789882055 and https://play.google.com/store/apps/details?id=com.alignwithenjy.app
+- [Call Center System](https://madebykareem.com/work/call-center-system): two connected web portals, for agents and admins, built for the customer service team of a real estate company in Egypt (internal tool, no public site).
 - [Nefertiti Retreats](https://madebykareem.com/work/nefertiti-retreats): retreat website with an Ankh-inspired introduction (website only). Live site: https://nefertitiretreats.com
 - [Leley Camp](https://madebykareem.com/work/leley-camp): Bedouin camp website in Nuweiba with booking and menu. Live site: https://www.leleycamp.com
 - [The Inner Meridian](https://madebykareem.com/work/the-inner-meridian): identity evolution and website for a coaching client in Switzerland. Live site: https://www.theinnermeridian.com/
@@ -36,7 +37,7 @@ Website: https://madebykareem.com
 
 ## Contact
 - Email: Soloever2@gmail.com
-- LinkedIn: https://www.linkedin.com/in/kareem-rashad-93b258a2
+- LinkedIn: https://www.linkedin.com/in/madebykareem
 - Behance: https://www.behance.net/kareemsolo
 - WhatsApp: https://wa.me/201111509666
 - Instagram: https://www.instagram.com/i_am_solo

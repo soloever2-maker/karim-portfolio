@@ -1,6 +1,18 @@
+export type Screen = { side: 'agent' | 'admin'; device: 'phone' | 'desktop'; src: string; alt: string; caption?: string };
+
+// An internal tool shown from both sides. Every screen uses invented data.
+export type SystemStory = {
+  hero: [Screen, Screen];
+  dayIntro: string;
+  moments: { title: string; text: string; screens: [Screen, Screen] }[];
+  portals: { id: string; title: string; points: string[]; screens: Screen[] }[];
+  note: string;
+};
+
 export type Story = {
   identity?: { bottom?: boolean; tile?: string; logo?: string; logoWidth?: number; logoHeight?: number; pattern?: { src: string; label: string }; symbols?: { src: string; label: string }; note?: string; palette: { name: string; hex: string }[]; fonts: { name: string; role: string }[] };
   site?: { points: string[]; mobile: string };
+  system?: SystemStory;
   app?: { appStore: string; playStore: string; points: string[]; screens: string[] };
 };
 
@@ -27,6 +39,8 @@ export type Project = {
   own?: boolean;
   // The live site is offline: keep the case study, hide every link to the site. Remove the flag to bring the links back.
   paused?: boolean;
+  // Internal tool with no public site: no live links, and the facts show who it was made for.
+  internal?: { client: string; team: string };
   story?: Story;
   quote?: ClientQuote;
 };
@@ -405,6 +419,93 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    slug: 'call-center-system',
+    status: 'In use',
+    sector: 'Real estate',
+    internal: { client: 'Real estate company in Egypt', team: '8 to 20 agents' },
+    seoTitle: 'Call Center System: agent and admin portals',
+    name: 'Call Center System',
+    line: 'Two connected portals that run a call center\'s day: one for the agents, and one for the people who manage them.',
+    categories: ['Web app', 'Dashboards'],
+    detail: 'An internal system for the customer service team of a real estate company in Egypt. Agents see their shift, log their calls and send requests in one portal. Managers plan the week, follow performance and answer those requests in the other.',
+    body: [
+      'The team used to run on Google Sheets. As the data grew, the sheets started to freeze, and the work slowed down with them.',
+      'I take calls on that same team, so I built the system around how a shift really goes. Teams of 8 to 20 agents have worked on it.',
+    ],
+    url: '',
+    color: '#0B1220',
+    text: '#F4EFE5',
+    image: '/work/call-center-admin-dashboard.webp',
+    imageAlt: 'Admin dashboard with agents on shift, calls today and pending requests',
+    focus: '0% 0%',
+    story: {
+      system: {
+        hero: [
+          { side: 'admin', device: 'desktop', src: '/work/call-center-admin-dashboard.webp', alt: 'Admin dashboard with agents on shift, calls today and pending requests' },
+          { side: 'agent', device: 'phone', src: '/work/call-center-agent-day.webp', alt: 'Agent portal on a phone, showing today\'s shift and break times' },
+        ],
+        dayIntro: 'Both portals share one database. What happens on one side shows up on the other, with no file to send and nothing to copy.',
+        moments: [
+          {
+            title: 'The week is published',
+            text: 'The admin fills the week and publishes it. Break times are then set for every agent, spread out to keep people on the queue.',
+            screens: [
+              { side: 'admin', device: 'desktop', src: '/work/call-center-admin-schedule.webp', alt: 'Weekly schedule with a shift or day off for each agent', caption: 'plans the whole team in one table.' },
+              { side: 'agent', device: 'phone', src: '/work/call-center-agent-schedule.webp', alt: 'An agent\'s own week on a phone, with today highlighted', caption: 'opens the phone and sees the week.' },
+            ],
+          },
+          {
+            title: 'A customer calls',
+            text: 'The agent logs the call while it is still fresh: who called, which project and why. The same call is counted on the admin dashboard, sorted by reason.',
+            screens: [
+              { side: 'agent', device: 'desktop', src: '/work/call-center-agent-call.webp', alt: 'Call log form with the project, category and customer filled in', caption: 'logs the call in one form.' },
+              { side: 'admin', device: 'desktop', src: '/work/call-center-admin-dashboard.webp', alt: 'Admin dashboard with calls by reason for the month', caption: 'sees why people are calling.' },
+            ],
+          },
+          {
+            title: 'Plans change',
+            text: 'An agent asks to move a break, swap a shift or take a day off. The admin approves or rejects it, and the answer appears on the agent\'s side.',
+            screens: [
+              { side: 'agent', device: 'phone', src: '/work/call-center-agent-requests.webp', alt: 'An agent\'s requests, one pending and two approved', caption: 'sends it and follows the status.' },
+              { side: 'admin', device: 'desktop', src: '/work/call-center-admin-requests.webp', alt: 'All agent requests in one inbox with filters by type', caption: 'answers every request from one inbox.' },
+            ],
+          },
+        ],
+        portals: [
+          {
+            id: 'agent',
+            title: 'The agent portal',
+            points: [
+              'Today\'s shift, break times and who else is available.',
+              'A break timer that counts against the daily allowance.',
+              'Call and WhatsApp logs, with reminders to follow up.',
+              'Calls can still be logged when the internet drops.',
+            ],
+            screens: [
+              { side: 'agent', device: 'phone', src: '/work/call-center-agent-day.webp', alt: 'Today\'s shift, breaks and break timer' },
+              { side: 'agent', device: 'phone', src: '/work/call-center-agent-log.webp', alt: 'Follow-up reminders and the agent\'s own call log' },
+            ],
+          },
+          {
+            id: 'admin',
+            title: 'The admin portal',
+            points: [
+              'Monthly performance for every agent in one table.',
+              'Call quality reviews that turn into a monthly score.',
+              'Break coverage checked before it becomes a problem.',
+              'Each manager opens only the pages they are allowed to.',
+            ],
+            screens: [
+              { side: 'admin', device: 'desktop', src: '/work/call-center-admin-kpis.webp', alt: 'Monthly performance table for all agents' },
+              { side: 'admin', device: 'desktop', src: '/work/call-center-admin-quality.webp', alt: 'Call quality review with star ratings and a live score' },
+            ],
+          },
+        ],
+        note: 'These are the real screens, filled with invented names and numbers.',
+      },
+    },
+  },
 ];
 
 export const published = projects.filter((p) => p.image);
@@ -446,7 +547,7 @@ export const concepts: Concept[] = [
 export const contact = {
   email: 'Soloever2@gmail.com',
   whatsapp: 'https://wa.me/201111509666',
-  linkedin: 'https://www.linkedin.com/in/kareem-rashad-93b258a2',
+  linkedin: 'https://www.linkedin.com/in/madebykareem',
   behance: 'https://www.behance.net/kareemsolo',
   instagram: 'https://www.instagram.com/i_am_solo',
   facebook: 'https://www.facebook.com/share/1DhnV4oKgf/',
