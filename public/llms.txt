@@ -10,6 +10,10 @@ Website: https://madebykareem.com
 - Mobile booking apps, when a brand needs them.
 - Specialties: travel and tour companies, retreats, camps, wellness studios and personal brands.
 
+## Service pages
+- [Travel website design](https://madebykareem.com/travel-website-design): for tour companies, camps and retreat brands.
+- [Retreat website design](https://madebykareem.com/retreat-website-design): for retreat hosts, by a designer who runs his own retreats.
+
 ## Case studies
 - [Align with Enjy](https://madebykareem.com/work/align-with-enjy): identity, Arabic-first website and booking apps for a ladies-only yoga and wellness studio in Egypt. Live site: https://enjy-flow-wa.vercel.app. Apps: https://apps.apple.com/eg/app/align-with-enjy/id6789882055 and https://play.google.com/store/apps/details?id=com.alignwithenjy.app
 - [Nefertiti Retreats](https://madebykareem.com/work/nefertiti-retreats): retreat website with an Ankh-inspired introduction (website only). Live site: https://nefertitiretreats.com

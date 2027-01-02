@@ -11,6 +11,7 @@ import { LoopVideo } from '@/components/LoopVideo';
 import { ClientWords } from '@/components/ClientWords';
 import { FaqItem } from '@/components/FaqItem';
 import { published, concepts, contact } from '@/data/projects';
+import { services } from '@/data/services';
 import { faqs } from '@/lib/site';
 
 // Identity artefacts only, from projects where the identity was designed by Kareem.
@@ -107,7 +108,7 @@ export default function Home() {
           <p className="pull">A website should feel like the brand behind it.</p>
           <p>That&apos;s why I don&apos;t start with layouts or code. I start by understanding the business, finding its visual voice, and building an identity that gives the website something real to say.</p>
           <p className="worked"><span>Worked in</span> Travel · Retreats · Hospitality · Wellness · Coffee · Fashion</p>
-          <p><Link className="text-link" href="/travel-website-design">Travel website design <LuArrowUpRight aria-hidden="true" /></Link></p>
+          <p className="service-links">{services.map((s) => <Link key={s.path} className="text-link" href={s.path}>{s.heading} <LuArrowUpRight aria-hidden="true" /></Link>)}</p>
         </div>
       </section>
 

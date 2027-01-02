@@ -30,7 +30,7 @@ export const homeStops: Stop[] = [
   { at: '.steps > li:nth-child(2) h3', dot: 'yellow', mark: true, say: 'Step two: Kareem designs and builds your website himself.' },
   { at: '.steps > li:nth-child(3) h3', dot: 'cobalt', mark: true, say: 'Step three: it goes live, and he stays around to help.' },
   { at: '.about-img', dot: 'cobalt', on: true, say: 'This is Kareem. He works from Cairo with clients anywhere.' },
-  { at: '.about .text-link', dot: 'cobalt', say: 'Have a travel company? Tap here, this page is for you.' },
+  { at: '.about .text-link:last-child', dot: 'cobalt', say: 'Have a travel company or host retreats? These pages are for you.' },
   { at: '#in-progress .concept:nth-child(1) h3', dot: 'yellow', say: 'This one is still being built with its owner.' },
   { at: '#faq-1 summary', dot: 'coral', say: 'Tap any question to open its answer.' },
   { at: '#faq-6 summary', dot: 'coral', say: 'Something else on your mind? This one tells you how to reach him.' },
@@ -61,3 +61,8 @@ export const travelStops: Stop[] = [
   { at: '.faq details:nth-of-type(1) summary', dot: 'coral', say: 'Tap any question to open its answer.' },
   { at: '.case-close p', dot: 'yellow', mark: true, up: true, say: 'Ready? The first talk with Kareem is free.' },
 ];
+
+export const retreatStops: Stop[] = travelStops.map((s) =>
+  s.at === '.case-hero h1' ? { ...s, say: 'This page is for retreat hosts. Tap me to go on.' }
+    : s.at === '#work-title' ? { ...s, say: 'Real retreat and wellness projects. Tap one to read its story.' }
+      : s);

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { published, contact } from '@/data/projects';
+import { services } from '@/data/services';
 import { CairoClock, Swatch } from './FootBits';
 
 const palette = [
@@ -35,7 +36,7 @@ export function Footer() {
           <div>
             <h2>Studio</h2>
             <ul>
-              <li><Link href="/travel-website-design">Travel website design</Link></li>
+              {services.map((s) => <li key={s.path}><Link href={s.path}>{s.heading}</Link></li>)}
               <li><Link href="/#approach">How I work</Link></li>
               <li><Link href="/#about">About Kareem</Link></li>
               <li><Link href="/#faq">Questions</Link></li>

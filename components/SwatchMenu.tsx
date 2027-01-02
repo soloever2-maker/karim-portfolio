@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { IconType } from 'react-icons';
 import {
-  LuBrush, LuChevronDown, LuSend, LuCopy, LuCheck, LuHammer, LuHand, LuLayers, LuMessageCircle, LuTreePalm,
+  LuBrush, LuChevronDown, LuSend, LuCopy, LuCheck, LuHammer, LuHand, LuLayers, LuMessageCircle, LuSunrise, LuTreePalm,
   LuPanelLeftClose, LuPanelLeftOpen, LuSearch, LuSmile, LuX,
 } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
+import { retreatService, travelService } from '@/data/services';
 import { guideOn, setGuide, subscribeGuide } from '@/lib/guidePref';
 
 type MenuProject = { slug: string; name: string; words: string; colors: string[] };
@@ -25,7 +26,10 @@ const SECTIONS: Section[] = [
   { id: 'faq', label: 'Questions', words: 'faq answers help', paint: '#FFF1CF', Icon: LuMessageCircle },
   { id: 'contact', label: 'Contact', words: 'consultation hire whatsapp email', paint: 'var(--cobalt)', light: true, Icon: LuSend },
 ];
-const TRAVEL = { href: '/travel-website-design', label: 'Travel websites', words: 'tours camps retreats booking service' };
+const SERVICES = [
+  { ...travelService, Icon: LuTreePalm },
+  { ...retreatService, Icon: LuSunrise },
+];
 const SLIM_KEY = 'solo-menu-slim';
 
 const stripes = (colors: string[]) =>
@@ -50,7 +54,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
 
   const project = projects.find((p) => path === `/work/${p.slug}`);
   const here = home ? SECTIONS.find((s) => s.id === section)?.label ?? 'Start'
-    : project ? 'Work' : path === TRAVEL.href ? TRAVEL.label : null;
+    : project ? 'Work' : SERVICES.find((s) => s.path === path)?.menuLabel ?? null;
 
   useEffect(() => {
     try { setSlim(localStorage.getItem(SLIM_KEY) === '1'); } catch {}
@@ -140,7 +144,7 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
     if (!words.length) return null;
     const all = [
       ...SECTIONS.map((s) => ({ key: s.id, label: s.label, kind: 'Section', text: `${s.label} ${s.words}`, href: sectionHref(s.id), paint: s.paint, top: s.id === 'top' })),
-      { key: 'travel', label: TRAVEL.label, kind: 'Page', text: `${TRAVEL.label} ${TRAVEL.words}`, href: TRAVEL.href, paint: 'var(--yellow)', top: false },
+      ...SERVICES.map((s) => ({ key: s.path, label: s.menuLabel, kind: 'Page', text: `${s.menuLabel} ${s.menuWords}`, href: s.path, paint: 'var(--yellow)', top: false })),
       ...projects.map((p) => ({ key: p.slug, label: p.name, kind: 'Project', text: `${p.name} ${p.words}`, href: `/work/${p.slug}`, paint: stripes(p.colors), top: false })),
       ...questions.map((q, i) => ({ key: `q${i}`, label: q, kind: 'Question', text: q, href: sectionHref(`faq-${i + 1}`), paint: '#FFF1CF', top: false })),
     ];
@@ -231,14 +235,16 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
                     </li>
                   );
                 })}
-                <li style={{ ['--paint' as string]: 'var(--bg)', ['--on' as string]: 'var(--ink)' }}>
-                  <div className={`sm-line${path === TRAVEL.href ? ' current' : ''}`}>
-                    <Link {...go(TRAVEL.href, false)} className="sm-row" aria-current={path === TRAVEL.href ? 'page' : undefined} aria-label={slim ? TRAVEL.label : undefined} title={slim ? TRAVEL.label : undefined}>
-                      <span className="sm-chip" aria-hidden="true"><LuTreePalm /></span>
-                      {!slim && <span className="sm-name">{TRAVEL.label}</span>}
-                    </Link>
-                  </div>
-                </li>
+                {SERVICES.map(({ path, menuLabel, Icon }) => (
+                  <li key={path} style={{ ['--paint' as string]: 'var(--bg)', ['--on' as string]: 'var(--ink)' }}>
+                    <div className={`sm-line${here === menuLabel ? ' current' : ''}`}>
+                      <Link {...go(path, false)} className="sm-row" aria-current={here === menuLabel ? 'page' : undefined} aria-label={slim ? menuLabel : undefined} title={slim ? menuLabel : undefined}>
+                        <span className="sm-chip" aria-hidden="true"><Icon /></span>
+                        {!slim && <span className="sm-name">{menuLabel}</span>}
+                      </Link>
+                    </div>
+                  </li>
+                ))}
               </ul>
             )}
           </nav>

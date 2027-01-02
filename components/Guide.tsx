@@ -2,7 +2,8 @@
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { LuArrowRight, LuRotateCcw } from 'react-icons/lu';
-import { caseStops, dotArt, homeStops, travelStops, type Stop } from '@/data/guide';
+import { caseStops, dotArt, homeStops, retreatStops, travelStops, type Stop } from '@/data/guide';
+import { retreatService, travelService } from '@/data/services';
 import { guideOn, setGuide, subscribeGuide } from '@/lib/guidePref';
 
 const EDGE = 12; // free space kept at the sides of the screen
@@ -15,7 +16,7 @@ type Spot = {
 };
 
 const stopsFor = (path: string) =>
-  path === '/' ? homeStops : path.startsWith('/work/') ? caseStops : path === '/travel-website-design' ? travelStops : null;
+  path === '/' ? homeStops : path.startsWith('/work/') ? caseStops : path === travelService.path ? travelStops : path === retreatService.path ? retreatStops : null;
 
 const targetOf = (s: Stop) => document.querySelector((window.innerWidth >= 1000 && s.wideAt) || s.at);
 
