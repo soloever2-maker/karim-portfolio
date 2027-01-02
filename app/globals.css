@@ -495,17 +495,6 @@ main > section, main > div, main > header { position: relative; z-index: 1; }
 @media (max-width: 520px) { .legal-sec { grid-template-columns: 1fr; gap: 4px; } }
 
 /* site menu: a swatch book on the left edge. Every section is a paint chip; the current one is painted across. */
-.sm-tab { position: fixed; left: 0; bottom: 28px; z-index: 58; display: flex; align-items: center; min-height: 52px; padding: 8px 18px 8px 16px; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-left: 0; border-radius: 0 var(--r-m) var(--r-m) 0; box-shadow: var(--hard); cursor: pointer; transition: transform .35s var(--ease), box-shadow .15s var(--ease); }
-.sm-tab:hover { box-shadow: var(--hard-press); }
-.sm-tab.away { transform: translateX(-115%); }
-.sm-dots { display: flex; gap: 5px; }
-.sm-dots i { width: 13px; height: 13px; border-radius: 50%; background: var(--coral); transition: transform .3s var(--ease); }
-.sm-dots i:nth-child(2) { background: var(--yellow); transition-delay: .04s; }
-.sm-dots i:nth-child(3) { background: var(--cobalt); transition-delay: .08s; }
-.sm-tab:hover .sm-dots i { transform: translateY(-4px); }
-.sm-here { display: grid; grid-template-columns: 1fr; transition: grid-template-columns .35s var(--ease); }
-.sm-tab b { margin-left: 12px; font-family: var(--font-display-stack); font-weight: 700; font-size: 19px; line-height: 1.3; }
-.sm-here > span { overflow: hidden; white-space: nowrap; padding-left: 9px; font-size: 15px; font-weight: 500; color: var(--muted); }
 html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; }
 
 .sm-sheet { position: fixed; inset: 0 auto 0 0; margin: 0; width: min(360px, 88vw); height: 100dvh; max-height: none; max-width: none; padding: 0; color: var(--ink); background: rgba(251, 246, 236, .84); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); border: 0; border-right: 2px solid var(--ink); border-radius: 0 var(--r-l) var(--r-l) 0; overflow: hidden; z-index: 70; }
@@ -563,7 +552,7 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 .sm-sheet.slim { width: var(--dock); }
 /* where the page has no free margin for the strip, it moves aside so nothing is covered */
 @media (max-width: 1359px) {
-  html.sm-dock body { padding-left: var(--dock); }
+  body { padding-left: var(--dock); }
 }
 .slim .sm-head { flex-direction: column; padding: 14px 0 6px; }
 .slim .sm-scroll { padding: 4px 0; scrollbar-width: none; overscroll-behavior: auto; }
@@ -575,13 +564,6 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 .slim .sm-foot { padding: 8px 0; display: grid; place-items: center; }
 
 @media (max-width: 820px) {
-  .sm-tab { bottom: 18px; min-height: 48px; padding: 6px 14px 6px 12px; box-shadow: 3px 3px 0 var(--ink); }
-  /* before the visitor scrolls, the button sits in the header beside the logo and leaves the page's own buttons free */
-  .sm-tab.first { position: absolute; left: auto; right: 24px; top: 15px; bottom: auto; border-left: 2px solid var(--ink); border-radius: var(--r-pill); }
-  .sm-tab.first.away { transform: none; }
-  .sm-tab.first .sm-here, .sm-tab.first .sm-dots { display: none; }
-  .sm-tab.first { padding: 6px 20px; }
-  .sm-tab.first b { margin-left: 0; }
   :root { --dock: 60px; }
   .slim .sm-chip { width: 42px; }
   .slim .sm-line.current .sm-chip { width: 54px; }
@@ -589,14 +571,10 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
 }
 /* a phone with the strip open: its Work chip already goes back to all work, so the header keeps the logo and the main button */
 @media (max-width: 480px) {
-  html.sm-dock .case-nav .back { display: none; }
-  html.sm-dock .contact, html.sm-dock .site-foot { overflow-x: clip; }
-  html.sm-dock .phone { width: min(250px, 100%); }
-  html.sm-dock .colophon { padding: 28px 14px; }
-}
-@media (max-width: 1560px) {
-  .sm-tab.tucked:not(:hover) .sm-here { grid-template-columns: 0fr; }
-  .sm-tab.tucked:not(:hover) .sm-here > span { padding-left: 0; }
+  .case-nav .back { display: none; }
+  .contact, .site-foot { overflow-x: clip; }
+  .phone { width: min(250px, 100%); }
+  .colophon { padding: 28px 14px; }
 }
 
 @media (max-width: 420px) {
@@ -637,7 +615,7 @@ html.sm-lock { overflow: hidden; scrollbar-gutter: stable; background: #B2ADA5; 
   .gd-toggle { right: 14px; bottom: 18px; box-shadow: 3px 3px 0 var(--ink); font-size: 17px; gap: 8px; padding: 6px 8px 6px 13px; }
   .gd-bubble p { font-size: 15px; }
 }
-@media print { .sm-tab, .gd, .gd-mark, .gd-toggle { display: none; } }
+@media print { .sm-sheet, .gd, .gd-mark, .gd-toggle { display: none; } }
 
 /* A client's own words, in their brand's colours */
 .words-sec { padding-top: 70px; padding-bottom: 10px; }

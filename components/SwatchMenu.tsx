@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { IconType } from 'react-icons';
 import {
   LuBrush, LuChevronDown, LuSend, LuCopy, LuCheck, LuHammer, LuHand, LuLayers, LuMessageCircle, LuSunrise, LuTreePalm,
-  LuPanelLeftClose, LuPanelLeftOpen, LuSearch, LuSmile, LuX,
+  LuPanelLeftClose, LuPanelLeftOpen, LuSearch, LuSmile,
 } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { retreatService, travelService } from '@/data/services';
@@ -30,7 +30,6 @@ const SERVICES = [
   { ...travelService, Icon: LuTreePalm },
   { ...retreatService, Icon: LuSunrise },
 ];
-const SLIM_KEY = 'solo-menu-slim';
 
 const stripes = (colors: string[]) =>
   `linear-gradient(90deg, ${colors.map((c, i) => `${c} ${(i / colors.length) * 100}% ${((i + 1) / colors.length) * 100}%`).join(', ')})`;
@@ -39,16 +38,13 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
   const path = usePathname();
   const home = path === '/';
   const dialog = useRef<HTMLDialogElement>(null);
-  const tab = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
-  const [slim, setSlim] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  // The menu is always on screen: the colors-only strip by default, opened to the full menu with the panel button.
+  const [slim, setSlim] = useState(true);
   const [section, setSection] = useState('top');
   const [workOpen, setWorkOpen] = useState(true);
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
-  const [tucked, setTucked] = useState(false);
-  const [atEnd, setAtEnd] = useState(false);
-  const [atTop, setAtTop] = useState(true);
   const guide = useSyncExternalStore(subscribeGuide, guideOn, () => true);
   const pinned = slim; // the slim strip stands beside the page, which keeps scrolling
 
@@ -56,21 +52,11 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
   const here = home ? SECTIONS.find((s) => s.id === section)?.label ?? 'Start'
     : project ? 'Work' : SERVICES.find((s) => s.path === path)?.menuLabel ?? null;
 
-  useEffect(() => {
-    try { setSlim(localStorage.getItem(SLIM_KEY) === '1'); } catch {}
-  }, []);
-
-  // Which section the visitor is in, and whether the tab should tuck in (scrolling down on a small screen) or leave (end of the page).
+  // Which section the visitor is in.
   useEffect(() => {
     let frame = 0;
-    let last = window.scrollY;
     const read = () => {
       frame = 0;
-      const y = window.scrollY;
-      if (Math.abs(y - last) > 8) { setTucked(y > last && y > 200); last = y; }
-      setAtTop(y < 160);
-      const end = document.querySelector('.foot-bottom');
-      setAtEnd(!!end && end.getBoundingClientRect().top < window.innerHeight);
       if (!home) return;
       let now = 'top';
       for (const s of SECTIONS) {
@@ -94,7 +80,6 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
-    if (!open) { if (d.open) d.close(); return; }
     if (d.open) d.close();
     if (pinned) d.show();
     else d.showModal();
@@ -105,26 +90,18 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
       root.remove('sm-dock', 'sm-lock');
       if (pinned) window.dispatchEvent(new Event('resize'));
     };
-  }, [open, pinned]);
+  }, [pinned]);
 
+  // Closing the full menu folds it back to the colors-only strip.
   const close = useCallback((moving = false) => {
-    setOpen(false);
+    setSlim(true);
     setQuery('');
-    if (!moving) window.setTimeout(() => tab.current?.focus({ preventScroll: true }), 0);
+    if (!moving) window.setTimeout(() => toggle.current?.focus({ preventScroll: true }), 0);
   }, []);
 
-  useEffect(() => {
-    if (!open || !pinned) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, pinned, close]);
-
   const toggleSlim = () => {
-    const next = !slim;
-    setSlim(next);
+    setSlim(!slim);
     setQuery('');
-    try { localStorage.setItem(SLIM_KEY, next ? '1' : '0'); } catch {}
   };
 
   const picked = () => { if (!pinned) close(true); };
@@ -156,35 +133,19 @@ export function SwatchMenu({ projects, questions, email, whatsapp }: Props) {
 
   return (
     <>
-      <button
-        ref={tab}
-        type="button"
-        className={`sm-tab${home && atTop ? ' first' : ''}${tucked ? ' tucked' : ''}${open || atEnd ? ' away' : ''}`}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-label={here ? `Menu. You are at: ${here}` : 'Menu'}
-        inert={open || atEnd}
-        onClick={() => setOpen(true)}
-      >
-        <span className="sm-dots" aria-hidden="true"><i /><i /><i /></span>
-        <b aria-hidden="true">Menu</b>
-        <span className="sm-here" aria-hidden="true"><span>{here}</span></span>
-      </button>
-
       <dialog
         ref={dialog}
         className={`sm-sheet${slim ? ' slim' : ''}`}
         aria-label="Site menu"
-        onCancel={(e) => { e.preventDefault(); close(); }}
+        onCancel={(e) => { e.preventDefault(); if (!slim) close(); }}
         onClick={(e) => { if (e.target === dialog.current) close(); }}
       >
         <div className="sm-page">
           <div className="sm-head">
             {!slim && <Link {...go('/', true)} className="sm-logo" aria-label="Solo by Kareem Rashad, home"><Image src="/img/logo.webp" alt="" width={152} height={44} /></Link>}
-            <button type="button" className="sm-tool" onClick={toggleSlim} aria-label={slim ? 'Show names' : 'Show colors only'} title={slim ? 'Show names' : 'Show colors only'}>
+            <button type="button" ref={toggle} className="sm-tool" onClick={toggleSlim} aria-label={slim ? 'Show names' : 'Show colors only'} title={slim ? 'Show names' : 'Show colors only'}>
               {slim ? <LuPanelLeftOpen aria-hidden="true" /> : <LuPanelLeftClose aria-hidden="true" />}
             </button>
-            <button type="button" className="sm-tool" onClick={() => close()} aria-label="Close the menu" title="Close the menu"><LuX aria-hidden="true" /></button>
           </div>
 
           {!slim && (
